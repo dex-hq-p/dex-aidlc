@@ -1,56 +1,85 @@
 # Project AI Context
 
-Kho tài liệu ngữ cảnh để AI và thành viên dự án tra cứu theo đúng phạm vi công việc. Bắt đầu từ `CONTEXT.md` của repo tương ứng, sau đó chỉ mở các tài liệu chi tiết liên quan đến task.
+A curated business and system knowledge layer for AI-assisted engineering across multiple product repositories.
 
-## Cách sử dụng
+## Goals
 
-1. Xác định loại tài liệu: domain, service điều phối, job nền, hay hạ tầng.
-2. Đọc `CONTEXT.md` trong thư mục tương ứng.
-3. Mở các tài liệu được liên kết trong đó, giới hạn ở domain/sub-domain hoặc job đang làm.
-4. Khi cập nhật code làm thay đổi API, nghiệp vụ, dependency hay lịch chạy, cập nhật tài liệu liên quan cùng lúc.
-5. Dùng `_templates/` để khởi tạo context cho repo mới; thay nội dung hướng dẫn bằng thông tin đã xác minh từ code và chủ sở hữu hệ thống.
+- Explain business domains, sub-domains, services, jobs and infrastructure.
+- Identify repository ownership and system relationships.
+- Provide traceable context for AI agents before they inspect or change code.
+- Keep business knowledge human-governed and implementation facts evidence-based.
 
-## Danh mục
+## What this repository is — and is not
 
-### Tài liệu dùng chung
+**It is:** a maintained knowledge base containing business context, system context, repository metadata, relationship maps and operational references.
 
-- [_shared/architecture-overview.md](./_shared/architecture-overview.md): luồng tổng quan giữa Nginx, Gateway, Aggregation và Domain.
-- [_shared/global-glossary.md](./_shared/global-glossary.md): thuật ngữ dùng chung.
-- [_shared/security-headers.md](./_shared/security-headers.md): header định danh và tenant cần được xác minh tại biên tin cậy.
+**It is not:** a replacement for source code, API specifications, approved product requirements, infrastructure configuration or production observability. When information conflicts, follow the source-of-truth policy in `governance/source-of-truth.md` and record the conflict.
 
-### Templates
+## Top-level structure
 
-- [_templates/domain-template/](./_templates/domain-template/): domain và sub-domain.
-- [_templates/service-template/](./_templates/service-template/): service điều phối.
-- [_templates/job-template/](./_templates/job-template/): worker chạy nền.
+```text
+project-ai-context/
+├── README.md
+├── _shared/                 # Cross-domain and system-wide knowledge
+├── _templates/              # Reusable templates for new context records
+├── domains/                 # Business domains and sub-domains
+├── services/                # Logical/application services
+├── jobs/                    # Batch, scheduled and asynchronous jobs
+├── repositories/            # Product repository inventory and context
+├── system-map/              # Typed nodes, relationships and visual views
+├── infrastructure/          # Platform, deployment and operations context
+└── governance/              # Ownership, evidence, lifecycle and change rules
+```
 
-### Domains
+## How to navigate
 
-- [domains/benefit/](./domains/benefit/): domain phúc lợi nhân viên.
-  - [sub-benefits/coupon/](./domains/benefit/sub-benefits/coupon/): mã giảm giá/voucher.
-  - [sub-benefits/birth/](./domains/benefit/sub-benefits/birth/): hỗ trợ sinh con.
-  - [sub-benefits/family-event/](./domains/benefit/sub-benefits/family-event/): kết hôn, tang chế.
-  - [sub-benefits/childcare/](./domains/benefit/sub-benefits/childcare/): hỗ trợ gửi trẻ.
+1. Start with `_shared/architecture-overview.md` and `_shared/global-glossary.md`.
+2. Find the relevant domain under `domains/`.
+3. Follow references to services and jobs.
+4. Identify candidate source repositories in `repositories/catalog.yaml` and their `CONTEXT.md` files.
+5. Use `system-map/relationships.yaml` to inspect verified cross-component relationships.
+6. Consult `infrastructure/` for deployment and operational context.
+7. Verify implementation details against the actual product repository, API contract or configuration before making code decisions.
 
-### Services
+## Adding or updating knowledge
 
-- [services/aggregation/](./services/aggregation/): BFF điều phối dữ liệu cho frontend.
+- Copy the closest template from `_templates/`.
+- Give every entity a stable ID (for example `domain:benefit`, `service:benefit-aggregation`, `repo:aggregation`).
+- Cite evidence for implementation and relationship claims.
+- Mark uncertain claims as `inferred` or `unknown`; do not present them as facts.
+- Update the canonical graph edge in `system-map/relationships.yaml` when adding or changing a relationship.
+- Record owner, status and verification metadata.
+- Follow `governance/change-management.md` before publishing changes.
 
-### Jobs
+## Knowledge status
 
-- [jobs/jobs-benefit/](./jobs/jobs-benefit/): worker batch cho Benefit.
+Use these statuses consistently:
 
-### Infrastructure
+- `draft`: newly written and not reviewed.
+- `verified`: checked against an authoritative source or confirmed by the responsible owner.
+- `inferred`: plausible but not yet confirmed.
+- `unknown`: not currently known.
+- `deprecated`: retained for history but should not guide new work.
 
-- [infrastructure/](./infrastructure/): runbook và context vận hành cho AWS, pipeline/cluster và known issues.
-  - [_templates/infrastructure-template/runbook-template.md](./_templates/infrastructure-template/runbook-template.md): khuôn runbook cho một sự cố.
-  - [aws-services/](./infrastructure/aws-services/): tài liệu AWS.
-  - [devops-pipeline/](./infrastructure/devops-pipeline/): Kubernetes, CI/CD và pipeline.
-  - [server-issues/known-issues.md](./infrastructure/server-issues/known-issues.md): mục lục sự cố đã xác minh.
+A document's `verified` status does not mean every statement in it is verified. Important statements and graph edges must carry their own evidence.
 
-## Nguyên tắc duy trì
+## Graph levels
 
-- Không suy đoán hợp đồng API, cấu trúc DB, quyền truy cập hoặc quy tắc nghiệp vụ; ghi rõ mục nào cần xác minh.
-- Giữ luật nghiệp vụ trong domain sở hữu luật đó. Service điều phối không thay thế domain để quyết định nghiệp vụ cốt lõi.
-- Chỉ đưa thông tin tổng quan vào `CONTEXT.md`; chuyển chi tiết theo nghiệp vụ vào tài liệu được liên kết.
-- Không đưa secret, token, dữ liệu cá nhân hoặc thông tin production nhạy cảm vào kho context.
+- **L0 — Repository map:** repository identity, purpose, technology and lifecycle.
+- **L1 — System map:** domains, services, jobs, APIs, events, databases, libraries and infrastructure relationships.
+- **L2 — Code map:** classes, methods, call chains and tests. Keep detailed code indexing in Kiro's code intelligence/workspace capabilities; record only task-relevant code references here when useful. Do not manually maintain a full method-level graph in this repository.
+
+## Scope and scale
+
+The repository may describe approximately 20 product repositories, but only include repositories that are actually discovered or explicitly provided. A name in a plan or old document is not proof that a repository exists or is active.
+
+## Validation checklist
+
+- [ ] Every entity has a stable, unique ID.
+- [ ] Every graph edge points to existing nodes.
+- [ ] Every material relationship has evidence and a status.
+- [ ] No inferred relationship is presented as verified.
+- [ ] Repository paths and names are checked against the actual workspace/catalog.
+- [ ] Business rules link to an approved source or named owner.
+- [ ] YAML and Mermaid files parse/render successfully where tooling is available.
+- [ ] Deprecated or stale information is clearly marked.

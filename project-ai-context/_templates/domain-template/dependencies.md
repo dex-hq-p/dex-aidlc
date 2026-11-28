@@ -1,18 +1,13 @@
-# Dependencies: <Tên domain>
+# <Domain Name> Dependencies
 
-## Dependency vào
+This file explains why the domain depends on or interacts with other domains. The canonical machine-readable relationships remain in `system-map/relationships.yaml`.
 
-| Bên gọi | Giao diện | Mục đích | Nguồn xác minh |
-|---|---|---|---|
-| <Service/repo> | <API/event/khác> | <Lý do gọi> | <Link hoặc đường dẫn code> |
+| Related entity ID | Relationship | Reason / business interaction | Direction | Evidence | Status |
+|---|---|---|---|---|---|
+| TBD | depends_on / exchanges_data_with | TBD | upstream/downstream/bidirectional | TBD | unknown |
 
-## Dependency ra
+## Constraints
 
-| Thành phần được gọi | Giao diện | Dữ liệu/ý nghĩa | Timeout hoặc lỗi |
-|---|---|---|---|
-| <Domain/service> | <API/event/khác> | <Mô tả> | <Đã xác minh hoặc cần xác minh> |
-
-## Lưu ý
-
-- Không ghi secret hoặc thông tin xác thực.
-- Ghi phiên bản/đường dẫn hợp đồng nếu có; không suy đoán từ tên endpoint.
+- Describe ownership boundaries.
+- Do not imply shared ownership merely because data is consumed by multiple domains.
+- Identify the owner of the source data and the owner of derived data.

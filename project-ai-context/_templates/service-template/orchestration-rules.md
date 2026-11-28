@@ -1,15 +1,18 @@
-# Orchestration Rules: <Tên service>
+# <Service Name> Orchestration Rules
 
-## Gọi dependency
+Describe the verified sequence and decision logic for coordinating components.
 
-- <Thứ tự hoặc khả năng gọi song song, theo hành vi đã xác minh.>
+## Flow
 
-## Timeout và lỗi
+1. Trigger: TBD
+2. Input validation: TBD
+3. Calls / events: TBD
+4. Business decisions: TBD
+5. Persistence / side effects: TBD
+6. Response / completion: TBD
 
-- Timeout: <giá trị/cấu hình hoặc "cần xác minh">.
-- Retry: <quy tắc hoặc "cần xác minh">.
-- Fallback: <hành vi hoặc "không có/ cần xác minh">.
+## Failure and recovery
 
-## Observability
-
-- <Trace, log và metric liên quan; không ghi dữ liệu nhạy cảm.>
+| Failure | Observed behavior | Retry / timeout | Compensation / recovery | Evidence | Status |
+|---|---|---|---|---|---|
+| TBD | TBD | TBD | TBD | TBD | unknown |

@@ -1,33 +1,62 @@
-# Architecture Overview
+---
+id: shared:architecture-overview
+title: System Architecture Overview
+status: draft
+owner: TBD
+last_verified: null
+sources: []
+---
 
-## Mục đích
+# System Architecture Overview
 
-Mô tả luồng request tổng quan để định hướng việc đọc context. Sơ đồ dưới đây phản ánh mô hình mục tiêu trong tài liệu thiết kế; cần đối chiếu với triển khai thực tế trước khi dùng làm căn cứ thay đổi hệ thống.
+## 1. Purpose
 
-## Luồng tổng quan
+Summarize the system landscape so engineers and AI agents can understand the major business capabilities, applications, integrations, data stores and runtime boundaries.
 
-```text
-Client / Frontend
-       |
-       v
-     Nginx
-       |
-       v
-    Gateway
-       |
-       v
- Aggregation (BFF)
-       |
-       +------> Benefit Domain
-       +------> Wage Domain
-       +------> Authen Domain
-```
+## 2. System boundary
 
-## Ranh giới trách nhiệm
+- Product/system name: TBD
+- Business purpose: TBD
+- Internal users/consumers: TBD
+- External systems: TBD
+- Explicitly out of scope: TBD
 
-- **Nginx/Gateway:** điểm vào hệ thống và định tuyến/xác thực theo cấu hình thực tế.
-- **Aggregation:** tổng hợp phản hồi từ các domain và định dạng dữ liệu phù hợp cho frontend.
-- **Domain:** sở hữu dữ liệu và quyết định nghiệp vụ của domain đó.
-- **Jobs:** xử lý batch nền theo lịch; không mặc định expose API.
+## 3. Major business capabilities
 
-Tên thành phần, giao thức, sơ đồ triển khai và trách nhiệm bảo mật cụ thể cần được xác minh với repo triển khai tương ứng.
+| Capability | Description | Owning domain | Evidence | Status |
+|---|---|---|---|---|
+| TBD | TBD | TBD | TBD | unknown |
+
+## 4. Major runtime components
+
+| Component | Type | Responsibility | Repository/entity ID | Status |
+|---|---|---|---|---|
+| TBD | service/job/frontend/external | TBD | TBD | unknown |
+
+## 5. Integration landscape
+
+Describe verified synchronous APIs, asynchronous events, batch exchanges and external integrations. Link each relationship to `system-map/relationships.yaml`.
+
+## 6. Data landscape
+
+| Data store | Owner | Main data | Producers/consumers | Evidence | Status |
+|---|---|---|---|---|---|
+| TBD | TBD | TBD | TBD | TBD | unknown |
+
+## 7. Deployment and environments
+
+Describe environments, deployment boundaries and relevant infrastructure. Link to `infrastructure/` records.
+
+## 8. Key architectural constraints
+
+- TBD
+
+## 9. Open questions
+
+- TBD
+
+## 10. Sources and verification
+
+| Source | What it supports | Checked on | Status |
+|---|---|---|---|
+| TBD | TBD | TBD | unknown |

@@ -1,0 +1,68 @@
+version: 1
+
+node_types:
+  - domain
+  - subdomain
+  - service
+  - job
+  - repository
+  - module
+  - api
+  - event
+  - database
+  - library
+  - infrastructure
+
+relationship_types:
+  - CONTAINS
+  - OWNS
+  - IMPLEMENTED_BY
+  - DEPENDS_ON
+  - CALLS
+  - PROVIDES
+  - CONSUMES
+  - PRODUCES
+  - SUBSCRIBES_TO
+  - READS_FROM
+  - WRITES_TO
+  - DEPLOYED_ON
+
+verification_status:
+  - verified
+  - inferred
+  - unknown
+  - deprecated
+
+node_required_fields:
+  - id
+  - type
+  - name
+  - status
+
+edge_required_fields:
+  - id
+  - from
+  - relation
+  - to
+  - status
+  - evidence
+
+evidence_fields:
+  required:
+    - source_type
+    - source_ref
+  optional:
+    - locator
+    - commit_sha
+    - verified_by
+    - verified_at
+    - note
+
+rules:
+  - Node IDs must be globally unique and stable.
+  - Edge IDs must be globally unique and stable.
+  - Edge endpoints must reference existing node IDs.
+  - Relationship names must belong to relationship_types.
+  - Every edge must include evidence and verification status.
+  - Inferred edges must never be presented as verified.
+  - Do not create code-level method nodes for the entire estate in this curated graph.

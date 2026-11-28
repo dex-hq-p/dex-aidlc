@@ -1,0 +1,17 @@
+# Repository inventory. Add only repositories actually discovered or explicitly confirmed.
+version: 1
+repositories: []
+
+# Example record shape (keep commented until verified):
+# repositories:
+#   - id: repo:aggregation
+#     name: aggregation
+#     path: ../product-repositories/aggregation
+#     lifecycle: active
+#     owner: TBD
+#     primary_language: Java
+#     framework: Spring Boot
+#     context_ref: repositories/aggregation/CONTEXT.md
+#     last_seen_commit: <actual-commit-sha>
+#     last_indexed_at: <ISO-8601-timestamp>
+#     status: draft

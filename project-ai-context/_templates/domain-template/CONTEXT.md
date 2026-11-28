@@ -1,18 +1,69 @@
-# Domain Context: <Tên domain>
+---
+id: domain:<domain-id>
+title: <Domain Name>
+entity_type: domain
+status: draft
+owner: TBD
+last_verified: null
+sources: []
+---
 
-## 1. Tổng quan
+# <Domain Name> Domain Context
 
-<Domain sở hữu dữ liệu và năng lực nghiệp vụ nào? Những thành phần nào gọi domain này?>
+## 1. Purpose and business capability
 
-## 2. Sub-domains
+What business capability does this domain own? Describe outcomes, not just software modules.
 
-- [Sub-domain template](./sub-domain-template/CONTEXT.md): dùng làm khung cho từng sub-domain.
+## 2. Scope and boundaries
 
-## 3. Luật chung
+### In scope
+- TBD
 
-- <Luật áp dụng cho toàn domain; chỉ ghi nội dung đã xác minh.>
-- Chi tiết: [domain-rules.md](./domain-rules.md).
+### Out of scope
+- TBD
 
-## 4. Tài liệu liên quan
+## 3. Business actors and stakeholders
 
-- Hợp đồng và dependency: [dependencies.md](./dependencies.md).
+| Actor / stakeholder | Responsibility or interest | Source | Status |
+|---|---|---|---|
+| TBD | TBD | TBD | unknown |
+
+## 4. Core concepts and terminology
+
+| Concept | Definition | Related sub-domain | Source | Status |
+|---|---|---|---|---|
+| TBD | TBD | TBD | TBD | unknown |
+
+## 5. Business lifecycle and key flows
+
+Describe the major lifecycle stages and link to approved process specifications where available.
+
+## 6. Business rules summary
+
+Summarize only high-level rules here. Detailed rules belong in `domain-rules.md` or sub-domain `rules.md`.
+
+## 7. Sub-domains
+
+| Sub-domain ID | Name | Purpose | Context path | Status |
+|---|---|---|---|---|
+| subdomain:<domain-id>.<subdomain-id> | TBD | TBD | TBD | unknown |
+
+## 8. Dependencies and interactions
+
+Describe business-level relationships. Record canonical typed edges in `system-map/relationships.yaml`.
+
+## 9. KPIs and business constraints
+
+| KPI / constraint | Definition | Target / threshold | Owner | Source | Status |
+|---|---|---|---|---|---|
+| TBD | TBD | TBD | TBD | TBD | unknown |
+
+## 10. Open questions and decisions
+
+- TBD
+
+## 11. Sources
+
+| Source | Relevant section / locator | Supports | Status |
+|---|---|---|---|
+| TBD | TBD | TBD | unknown |

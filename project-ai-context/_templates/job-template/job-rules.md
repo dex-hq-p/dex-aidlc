@@ -1,15 +1,21 @@
-# Job Rules: <Tên job service>
+# <Job Name> Job Rules
 
-## Quy tắc xử lý
+## Input validation
+- TBD
 
-- <Thứ tự xử lý, điều kiện lọc và cập nhật trạng thái đã xác minh.>
+## Processing rules
+- TBD
 
-## Lịch và vận hành
+## Retry and recovery
+- TBD
 
-- Lịch: <cấu hình hoặc "cần xác minh">.
-- Idempotency/retry: <hành vi hoặc "cần xác minh">.
-- Logging/alerting: <cấu hình liên quan>.
+## Idempotency and duplicate handling
+- TBD
 
-## An toàn dữ liệu
+## Completion and reconciliation
+- TBD
 
-- <Phạm vi dữ liệu, tenant isolation và cách tránh xử lý trùng nếu áp dụng.>
+## Operational constraints
+- TBD
+
+Record the approved source and owner for each non-obvious business rule.

@@ -1,0 +1,17 @@
+version: 1
+relationships: []
+
+# Example edge shape (do not copy as a real fact):
+# relationships:
+#   - id: rel:example-001
+#     from: domain:example
+#     relation: OWNS
+#     to: service:example-service
+#     status: inferred
+#     evidence:
+#       source_type: documentation
+#       source_ref: domains/example/CONTEXT.md
+#       locator: "Section: Service ownership"
+#       verified_by: null
+#       verified_at: null
+#       note: "Illustrative only; confirm with domain owner."

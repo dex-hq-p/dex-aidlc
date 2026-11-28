@@ -1,20 +1,47 @@
-# Job Context: <Tên job service>
+---
+id: job:<job-id>
+title: <Job Name>
+entity_type: job
+status: draft
+owner: TBD
+last_verified: null
+sources: []
+---
 
-## 1. Vai trò
+# <Job Name> Context
 
-<Công việc nền được xử lý; có expose API hay không cần ghi theo triển khai thực tế.>
+## 1. Purpose
 
-## 2. Jobs
+## 2. Trigger and schedule
 
-| Job | Lịch/kích hoạt | Tác động dữ liệu |
-|---|---|---|
-| `<JobName>` | <Lịch hoặc cơ chế kích hoạt đã xác minh> | <Mô tả> |
+- Trigger type: scheduled/event/manual/other
+- Schedule / cron: TBD
+- Time zone: TBD
+- Start condition: TBD
 
-## 3. Dependency và dữ liệu
+## 3. Input and output
 
-- Database/service: <nêu phạm vi và nguồn xác minh>.
+| Item | Description / schema | Source / destination | Evidence | Status |
+|---|---|---|---|---|
+| Input | TBD | TBD | TBD | unknown |
+| Output | TBD | TBD | TBD | unknown |
 
-## 4. Tài liệu bắt buộc đọc
+## 4. Processing steps
 
-- <Domain rule liên quan>.
-- <Sub-domain rule liên quan nếu task giới hạn theo nghiệp vụ>.
+## 5. Idempotency and concurrency
+
+## 6. Retry, timeout and failure handling
+
+## 7. SLA and operational expectations
+
+| Metric | Target | Measurement source | Owner | Status |
+|---|---|---|---|---|
+| TBD | TBD | TBD | TBD | unknown |
+
+## 8. Dependencies
+
+## 9. Monitoring and runbook
+
+## 10. Repository and implementation references
+
+## 11. Sources and open questions

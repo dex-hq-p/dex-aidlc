@@ -1,13 +1,36 @@
-# Domain Rules: <Tên domain>
+---
+id: rules:<domain-id>
+title: <Domain Name> Business Rules
+status: draft
+owner: TBD
+last_verified: null
+sources: []
+---
 
-## Phạm vi
+# <Domain Name> Business Rules
 
-Các quy tắc áp dụng cho toàn domain. Quy tắc chỉ áp dụng cho một sub-domain nên đặt trong `rules.md` của sub-domain đó.
+Each rule should have a stable ID and traceability to an approved requirement, policy or business owner.
 
-## Quy tắc nghiệp vụ
+## Rule register
 
-- <Mô tả quy tắc, điều kiện áp dụng, ngoại lệ và nguồn xác minh.>
+| Rule ID | Rule name | Statement / condition | Applies to | Source / locator | Owner | Status |
+|---|---|---|---|---|---|---|
+| BR-<DOMAIN>-001 | TBD | TBD | TBD | TBD | TBD | draft |
 
-## Trạng thái cần xác minh
+## Rule detail template
 
-- <Câu hỏi còn mở hoặc đường dẫn tới nơi cần đối chiếu trong code.>
+### BR-<DOMAIN>-001 — <Rule name>
+
+- **Intent:** TBD
+- **When it applies:** TBD
+- **Conditions:** TBD
+- **Expected outcome:** TBD
+- **Exceptions:** TBD
+- **Validation / message:** TBD
+- **Source:** TBD
+- **Owner confirmation:** pending
+- **Status:** draft
+
+## Conflicts and open questions
+
+- TBD

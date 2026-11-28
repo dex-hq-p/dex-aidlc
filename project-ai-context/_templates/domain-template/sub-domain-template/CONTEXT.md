@@ -1,17 +1,32 @@
-# Sub-domain Context: <Tên sub-domain>
+---
+id: subdomain:<domain-id>.<subdomain-id>
+title: <Sub-domain Name>
+entity_type: subdomain
+parent: domain:<domain-id>
+status: draft
+owner: TBD
+last_verified: null
+sources: []
+---
 
-## 1. Tổng quan
+# <Sub-domain Name> Context
 
-<Phạm vi nghiệp vụ và entity chính.>
+## 1. Purpose
 
-## 2. Giao diện
+## 2. Parent domain and boundary
 
-- API/event: <đường dẫn tới hợp đồng đã xác minh hoặc ghi "cần xác minh">.
+## 3. Actors and business concepts
 
-## 3. Quy tắc
+## 4. Main business flow
 
-- Chi tiết: [rules.md](./rules.md).
+## 5. Rules
 
-## 4. Code liên quan
+Link to `rules.md`.
 
-- <Package/module/model/test liên quan trong repo triển khai.>
+## 6. Related services, jobs, APIs and data
+
+Use stable entity IDs and record canonical edges in `system-map/relationships.yaml`.
+
+## 7. Exceptions and edge cases
+
+## 8. Sources and open questions

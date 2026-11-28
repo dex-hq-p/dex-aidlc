@@ -1,19 +1,29 @@
-# [Tên sự cố / Dịch vụ]
+# Runbook: <Operation / Incident>
 
-## 1. Triệu chứng (Symptoms)
+- **Component:** TBD
+- **Environment:** TBD
+- **Owner / on-call:** TBD
+- **Last verified:** TBD
+- **Related alert / dashboard:** TBD
 
-- [Mô tả lỗi: mã lỗi HTTP, log hoặc thông báo exception. Đã loại bỏ secret/PII.]
+## Symptoms
 
-## 2. Nguyên nhân (Root Cause)
+## Impact
 
-- [Nguyên nhân đã xác minh: cấu hình, giới hạn hạ tầng, code hay tải cao.]
-- [Nêu bằng chứng và phân biệt rõ giả thuyết chưa xác minh.]
+## Preconditions and safety checks
 
-## 3. Cách khắc phục (Resolution)
+## Diagnosis
 
-- [Các bước xử lý đã thực hiện hoặc đã xác minh.]
-- [File/cấu hình thay đổi và cách rollback nếu có.]
+1. TBD
 
-## 4. Cách phòng ngừa (Prevention)
+## Mitigation / resolution
 
-- [Monitoring, alert, test hoặc thay đổi giúp ngăn sự cố tái diễn.]
+1. TBD
+
+## Verification
+
+## Rollback / recovery
+
+## Escalation
+
+## Evidence and change history
