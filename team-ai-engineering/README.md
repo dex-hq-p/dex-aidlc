@@ -15,9 +15,9 @@ Bộ cấu hình dùng chung để các agent hỗ trợ phân tích, thiết k�
 - `.kiro/agents/`: vai trò và phạm vi của từng agent.
 - `.kiro/steering/`: chính sách dùng chung và quy trình bắt buộc.
 - `.kiro/hooks/`: ESLint sau khi sửa file và cổng kiểm tra push.
-- `workflows/`: các giai đoạn AIDLC và checkpoint.
-- `skills/`: hướng dẫn chuyên môn có thể tái sử dụng.
-- `templates/`: mẫu analysis, solution, approval, task note và bug report.
+- `.kiro/workflows/`: các giai đoạn AIDLC và checkpoint.
+- `.kiro/skills/`: hướng dẫn chuyên môn có thể tái sử dụng.
+- `templates/`: mẫu analysis, solution, approval, task note, bug report, steering, custom agent, hook và skill.
 - `profiles/`: cấu hình mở rộng theo team.
 - `notes/`: ghi chú offline, bị Git ignore mặc định.
 
@@ -28,5 +28,5 @@ Phiên bản hiện tại: xem [VERSION](./VERSION) và [CHANGELOG.md](./CHANGEL
 ## An toàn
 
 - Không commit secret, token, dữ liệu cá nhân hoặc log chưa được làm sạch.
-- Không tự ý push. Quy định chi tiết tại [03-approval-and-push.md](./.kiro/steering/03-approval-and-push.md).
+- Không tự ý push. Quy định chi tiết tại [approval-and-push-policy.md](./.kiro/steering/approval-and-push-policy.md).
 - Hook push là một lớp bảo vệ bổ sung; vẫn cần review lệnh và xác nhận tương tác của người dùng.
