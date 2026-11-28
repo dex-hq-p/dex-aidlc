@@ -1,0 +1,89 @@
+---
+name: new-feature
+description: >
+  End‑to‑end workflow for a new feature development: analysis, solution proposal,
+  approval checkpoint, implementation, code push and final review.
+
+inputs:
+  task_id: string    # Identifier of the feature task (e.g., DEX‑123)
+  output_dir: string # Directory where step artifacts will be written
+
+steps:
+  # -------------------------------------------------
+  # STEP 1 – ANALYZE
+  # -------------------------------------------------
+  - type: step
+    id: analyze
+    agent: wf-planner
+    prompt: |
+      Analyze the feature request.
+      • Task ID: {{task_id}}
+      • Gather requirements, acceptance criteria, and existing code context.
+      Write the analysis to {{output_dir}}/01-analyze.md.
+    artifacts:
+      analysis_report: "{{output_dir}}/01-analyze.md"
+
+  # -------------------------------------------------
+  # STEP 2 – PROPOSE SOLUTION
+  # -------------------------------------------------
+  - type: step
+    id: propose_solution
+    agent: wf-design-reviewer
+    prompt: |
+      Based on the analysis, propose a concrete solution (design, patterns,
+      implementation approach). Include any architectural impacts.
+      Write the proposal to {{output_dir}}/02-propose-solution.md.
+    artifacts:
+      solution_proposal: "{{output_dir}}/02-propose-solution.md"
+
+  # -------------------------------------------------
+  # STEP 3 – CHECKPOINT APPROVAL
+  # -------------------------------------------------
+  - type: step
+    id: checkpoint_approve
+    agent: wf-approver
+    prompt: |
+      Present the solution proposal to the owner and request explicit approval.
+      Include task ID, summary, and potential impact.
+      When approved, write a confirmation note to {{output_dir}}/03-approval.md.
+    artifacts:
+      approval_note: "{{output_dir}}/03-approval.md"
+
+  # -------------------------------------------------
+  # STEP 4 – IMPLEMENT
+  # -------------------------------------------------
+  - type: step
+    id: implement
+    agent: wf-implementer
+    prompt: |
+      After approval, implement the proposed solution.
+      Record the implementation details, changed files and any testing performed.
+      Write the implementation log to {{output_dir}}/04-implement.md.
+    artifacts:
+      implementation_log: "{{output_dir}}/04-implement.md"
+
+  # -------------------------------------------------
+  # STEP 5 – PUSH CODE
+  # -------------------------------------------------
+  - type: step
+    id: push_code
+    agent: wf-pusher
+    prompt: |
+      Follow the push‑policy: create a push‑log note (using the note‑generator
+      skill) and push the commit to the remote branch.
+      Write the push log to {{output_dir}}/05-push-code.md.
+    artifacts:
+      push_log: "{{output_dir}}/05-push-code.md"
+
+  # -------------------------------------------------
+  # STEP 6 – FINAL REVIEW
+  # -------------------------------------------------
+  - type: step
+    id: final_review
+    agent: wf-reviewer
+    prompt: |
+      Perform a final code review of the changes, ensuring all criteria from
+      the analysis and approval steps are satisfied.
+      Write the review findings to {{output_dir}}/06-review.md.
+    artifacts:
+      review_report: "{{output_dir}}/06-review.md"

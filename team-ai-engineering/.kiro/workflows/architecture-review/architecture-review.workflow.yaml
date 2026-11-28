@@ -1,0 +1,233 @@
+name: architecture-review
+description: >
+  Perform an evidence-based architecture review covering
+  system boundaries, workload, SLO, dependencies, scalability,
+  reliability, data ownership and operability.
+
+inputs:
+  review_target: string
+  review_objective: prompt
+  constraints: prompt
+  output_dir: string
+
+steps:
+  # ------------------------------------------
+  # STEP 1: DISCOVER ARCHITECTURE CONTEXT
+  # ------------------------------------------
+  - type: step
+    id: discover_context
+    agent: wf-planner
+    prompt: |
+      Perform a focused architecture investigation.
+
+      Review target:
+      {{review_target}}
+
+      Review objective:
+      {{review_objective}}
+
+      Constraints:
+      {{constraints}}
+
+      Tasks:
+      1. Identify system boundaries and affected components.
+      2. Understand workload, SLO and business constraints.
+      3. Read architecture documentation and relevant ADRs.
+      4. Inspect related source code and configurations.
+      5. Identify dependencies, communication and data flows.
+      6. Identify data ownership and operational context.
+      7. Record evidence and unresolved questions.
+
+      Rules:
+      - Use focused investigation.
+      - Do not scan unrelated repositories.
+      - Distinguish documented architecture from verified implementation.
+      - Do not modify source code or infrastructure.
+      - Do not invent missing information.
+
+      Write the context report to:
+      {{output_dir}}/01-architecture-context.md
+
+      Return a concise summary with evidence and file references.
+
+    artifacts:
+      architecture_context: "{{output_dir}}/01-architecture-context.md"
+
+  # ------------------------------------------
+  # STEP 2: INDEPENDENT ARCHITECTURE REVIEWS
+  # ------------------------------------------
+  - type: parallel
+    id: architecture_reviews
+    joinPolicy: allSettled
+    branches:
+
+      # Reliability and Scalability
+      - type: step
+        id: reliability_scalability_review
+        agent: wf-design-reviewer
+        prompt: |
+          Review the existing architecture focusing on
+          reliability, resilience, performance and scalability.
+
+          Review objective:
+          {{review_objective}}
+
+          Architecture context:
+          {{discover_context.output}}
+
+          Evaluate:
+          - Workload and capacity assumptions.
+          - Bottlenecks and resource constraints.
+          - Single points of failure.
+          - Failure isolation and recovery.
+          - Retry, timeout and circuit breaker behavior.
+          - Availability and SLO implications.
+
+          Provide evidence for every finding.
+
+          Do not modify source code or infrastructure.
+          Write findings to:
+          {{output_dir}}/02-reliability-scalability.md
+
+        artifacts:
+          reliability_report: "{{output_dir}}/02-reliability-scalability.md"
+
+      # Data and Integration
+      - type: step
+        id: data_integration_review
+        agent: wf-design-reviewer
+        prompt: |
+          Review the architecture focusing on data ownership,
+          service boundaries and integration patterns.
+
+          Architecture context:
+          {{discover_context.output}}
+
+          Evaluate:
+          - Data ownership and bounded contexts.
+          - Service coupling and dependency direction.
+          - Synchronous and asynchronous communication.
+          - Transaction boundaries and consistency.
+          - Idempotency and duplicate processing.
+          - API and event contract compatibility.
+          - Data migration and lifecycle concerns.
+
+          Provide evidence for every finding.
+
+          Do not modify source code or infrastructure.
+          Write findings to:
+          {{output_dir}}/03-data-integration.md
+
+        artifacts:
+          data_report: "{{output_dir}}/03-data-integration.md"
+
+      # Security and Operability
+      - type: step
+        id: security_operations_review
+        agent: wf-design-reviewer
+        prompt: |
+          Review architecture focusing on security boundaries
+          and operational maintainability.
+
+          Architecture context:
+          {{discover_context.output}}
+
+          Evaluate:
+          - Authentication and authorization boundaries.
+          - Secrets and sensitive data handling.
+          - Relevant trust boundaries.
+          - Logging, metrics and distributed tracing.
+          - Monitoring and alerting.
+          - Deployment and rollback.
+          - Incident diagnosis and recovery.
+          - Operational complexity.
+
+          Keep security review within the architecture scope.
+          Do not perform an unrelated full security audit.
+
+          Provide evidence for every finding.
+
+          Do not modify source code or infrastructure.
+          Write findings to:
+          {{output_dir}}/04-security-operations.md
+
+        artifacts:
+          operations_report: "{{output_dir}}/04-security-operations.md"
+
+  # ------------------------------------------
+  # STEP 3: CONSOLIDATE FINDINGS
+  # ------------------------------------------
+  - type: step
+    id: consolidate_review
+    agent: wf-review-aggregator
+    prompt: |
+      Consolidate the independent architecture review findings.
+
+      Review target:
+      {{review_target}}
+
+      Original objective:
+      {{review_objective}}
+
+      Constraints:
+      {{constraints}}
+
+      Architecture context:
+      {{discover_context.output}}
+
+      Reliability review:
+      {{reliability_scalability_review.output}}
+
+      Data and integration review:
+      {{data_integration_review.output}}
+
+      Security and operations review:
+      {{security_operations_review.output}}
+
+      Tasks:
+      1. Deduplicate overlapping findings.
+      2. Identify conflicting assessments.
+      3. Separate confirmed facts from inferences.
+      4. Evaluate impact and severity.
+      5. Prioritize architectural risks.
+      6. Compare solution alternatives.
+      7. Explain trade-offs.
+      8. Identify decisions requiring system owner approval.
+
+      Expected report structure:
+
+      # Architecture Review Report
+
+      1. Executive Summary
+      2. Review Scope and Objectives
+      3. Existing Architecture Context
+      4. Architecture Findings
+      5. Risk and Severity Assessment
+      6. Recommended Improvements
+      7. Alternative Solutions and Trade-offs
+      8. Open Questions
+      9. Decisions Requiring Owner Approval
+
+      Finding severity:
+      - Critical
+      - High
+      - Medium
+      - Low
+
+      Every finding must include:
+      - Finding ID
+      - Description
+      - Evidence
+      - Affected components
+      - Technical impact
+      - Recommendation
+
+      Do not invent evidence or silently discard conflicting findings.
+      Clearly identify any reviewer that failed or produced
+      incomplete information.
+
+      Write the final report to:
+      {{output_dir}}/architecture-review-report.md
+
+    artifacts:
+      final_report: "{{output_dir}}/architecture-review-report.md"

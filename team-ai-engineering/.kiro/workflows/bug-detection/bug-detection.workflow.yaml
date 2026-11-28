@@ -1,0 +1,31 @@
+---
+name: bug-detection
+description: >
+  Detect bugs in specified code areas, record findings with evidence and
+  without modifying source. The workflow gathers context, runs a bug detection
+  agent, and outputs a structured bug‑report.
+
+inputs:
+  target_path: string   # Path or pattern of files to analyze
+  output_dir: string    # Directory where reports will be written
+
+steps:
+  - type: step
+    id: discover_context
+    agent: wf-planner
+    prompt: |
+      Gather the relevant code context for the target path.
+      Target: {{target_path}}
+      Write the context summary to {{output_dir}}/01-context.md.
+    artifacts:
+      context_file: "{{output_dir}}/01-context.md"
+
+  - type: step
+    id: detect_bugs
+    agent: wf-bug-detector
+    prompt: |
+      Analyse the provided context and identify bugs, security issues or
+      potential regressions. Provide evidence (file, line number, snippet) for
+      each finding. Write the report to {{output_dir}}/02-bug-report.md.
+    artifacts:
+      bug_report: "{{output_dir}}/02-bug-report.md"

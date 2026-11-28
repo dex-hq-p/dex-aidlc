@@ -1,0 +1,90 @@
+---
+name: maintenance
+description: >
+  Workflow for routine maintenance tasks: reproduce issue, identify root cause,
+  propose minimal fix, get approval, apply fix with regression testing, and
+  hand off according to push policy.
+
+inputs:
+  task_id: string    # Identifier of the maintenance task (e.g., DEX-123)
+  output_dir: string # Directory where all generated reports will be stored
+
+steps:
+  # -------------------------------------------------
+  # STEP 1 – DISCOVER CONTEXT
+  # -------------------------------------------------
+  - type: step
+    id: discover_context
+    agent: wf-planner
+    prompt: |
+      Gather all relevant information for the maintenance task.
+      • Task ID: {{task_id}}
+      • Symptoms, expected behavior, and observed behavior.
+      Write a concise context report to {{output_dir}}/01-context.md.
+    artifacts:
+      context: "{{output_dir}}/01-context.md"
+
+  # -------------------------------------------------
+  # STEP 2 – ROOT‑CAUSE ANALYSIS
+  # -------------------------------------------------
+  - type: step
+    id: analyze_cause
+    agent: wf-bug-detector
+    prompt: |
+      Using the context from step `discover_context`, analyse the code and
+      configuration to determine the root cause of the issue.
+      Produce a structured analysis report at {{output_dir}}/02-cause-analysis.md.
+    artifacts:
+      cause_report: "{{output_dir}}/02-cause-analysis.md"
+
+  # -------------------------------------------------
+  # STEP 3 – PROPOSE MINIMAL FIX
+  # -------------------------------------------------
+  - type: step
+    id: propose_fix
+    agent: wf-design-reviewer
+    prompt: |
+      Based on the cause analysis, propose the smallest safe fix that resolves
+      the problem while preserving existing behaviour.
+      Document the proposal in {{output_dir}}/03-proposed-fix.md.
+    artifacts:
+      proposal: "{{output_dir}}/03-proposed-fix.md"
+
+  # -------------------------------------------------
+  # STEP 4 – SEEK APPROVAL
+  # -------------------------------------------------
+  - type: step
+    id: request_approval
+    agent: wf-approver
+    prompt: |
+      Present the proposed fix to the owner and request explicit approval.
+      Include the task ID, summary of the change, and any impact analysis.
+      When approved, write a confirmation note to {{output_dir}}/04-approval.md.
+    artifacts:
+      approval_note: "{{output_dir}}/04-approval.md"
+
+  # -------------------------------------------------
+  # STEP 5 – APPLY FIX & REGRESSION TEST
+  # -------------------------------------------------
+  - type: step
+    id: apply_fix
+    agent: wf-implementer
+    prompt: |
+      After receiving approval, apply the fix to the codebase, run the minimal
+      regression test suite, and record the results.
+      Write the implementation log to {{output_dir}}/05-implementation.md.
+    artifacts:
+      impl_log: "{{output_dir}}/05-implementation.md"
+
+  # -------------------------------------------------
+  # STEP 6 – HAND‑OVER / PUSH LOG
+  # -------------------------------------------------
+  - type: step
+    id: handover
+    agent: wf-pusher
+    prompt: |
+      Follow the push‑policy: create a push‑log note (using the note‑generator
+      skill) and, if the team agrees, push the commit to the remote branch.
+      Write the hand‑over summary to {{output_dir}}/06-handover.md.
+    artifacts:
+      handover_summary: "{{output_dir}}/06-handover.md"
