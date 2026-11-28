@@ -3,7 +3,7 @@ name: bug-detection
 description: >
   Detect bugs in specified code areas, record findings with evidence and
   without modifying source. The workflow gathers context, runs a bug detection
-  agent, and outputs a structured bug‑report.
+  analysis, and outputs a structured bug‑report.
 
 inputs:
   target_path: string   # Path or pattern of files to analyze
@@ -16,16 +16,37 @@ steps:
     prompt: |
       Gather the relevant code context for the target path.
       Target: {{target_path}}
+
+      Tasks:
+      1. Identify the domain and service boundaries for the target.
+      2. Load relevant CONTEXT.md and domain-rules from project-ai-context/.
+      3. Scan related source files, tests, and configurations.
+      4. Document the architectural context and dependencies.
+
       Write the context summary to {{output_dir}}/01-context.md.
     artifacts:
       context_file: "{{output_dir}}/01-context.md"
 
   - type: step
     id: detect_bugs
-    agent: wf-bug-detector
+    agent: wf-design-reviewer
     prompt: |
       Analyse the provided context and identify bugs, security issues or
       potential regressions. Provide evidence (file, line number, snippet) for
-      each finding. Write the report to {{output_dir}}/02-bug-report.md.
+      each finding.
+
+      Context from previous step:
+      {{discover_context.output}}
+
+      Review criteria:
+      1. Logic errors, null handling, boundary conditions
+      2. Security vulnerabilities (SQLi, XSS, hardcoded secrets, missing @PreAuthorize)
+      3. Tenant isolation violations (missing tenant_id filtering)
+      4. Resource leaks, concurrency issues
+      5. Regression risks from recent changes
+
+      Classify each finding as CRITICAL, WARNING, or INFO.
+
+      Write the report to {{output_dir}}/02-bug-report.md.
     artifacts:
       bug_report: "{{output_dir}}/02-bug-report.md"

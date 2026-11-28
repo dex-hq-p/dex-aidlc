@@ -1,0 +1,155 @@
+---
+name: refactor
+description: >
+  Workflow for code refactoring tasks: analyze current code quality issues,
+  propose refactoring strategy with trade-offs, get approval, apply refactoring
+  with regression testing, review, and deliver.
+
+inputs:
+  task_id: string    # Identifier of the refactoring task (e.g., DEX‑123)
+  output_dir: string # Directory where step artifacts will be written
+
+steps:
+  # -------------------------------------------------
+  # STEP 1 – ANALYZE CURRENT STATE
+  # -------------------------------------------------
+  - type: step
+    id: analyze_current
+    agent: wf-planner
+    prompt: |
+      Analyze the current state of the code targeted for refactoring.
+      • Task ID: {{task_id}}
+      • Load domain context from project-ai-context/ following context-loading-protocol.
+      • Identify code smells, complexity hotspots, duplication, and coupling issues.
+      • Scan existing test coverage for the affected areas.
+      • Document the current architecture and dependency graph.
+
+      Write the analysis to {{output_dir}}/01-analysis.md.
+    artifacts:
+      analysis_report: "{{output_dir}}/01-analysis.md"
+
+  # -------------------------------------------------
+  # STEP 2 – PROPOSE REFACTORING STRATEGY
+  # -------------------------------------------------
+  - type: step
+    id: propose_refactoring
+    agent: wf-design
+    prompt: |
+      Based on the analysis, propose a refactoring strategy.
+
+      Current state analysis:
+      {{analyze_current.output}}
+
+      Include:
+      • Specific refactoring patterns to apply (Extract Method, Strategy, etc.)
+      • Step-by-step transformation plan (smallest safe increments)
+      • Impact analysis: affected services, APIs, and consumers
+      • Backward compatibility strategy (Expand/Contract if needed)
+      • Risk assessment and rollback plan
+      • Testing strategy to ensure no behavioral changes
+
+      IMPORTANT: Refactoring MUST NOT change external behavior.
+
+      Write the proposal to {{output_dir}}/02-solution.md.
+    artifacts:
+      solution_proposal: "{{output_dir}}/02-solution.md"
+
+  # -------------------------------------------------
+  # STEP 3 – CHECKPOINT APPROVAL (Human gate)
+  # -------------------------------------------------
+  - type: step
+    id: checkpoint_approve
+    agent: wf-planner
+    prompt: |
+      Present the refactoring strategy to the owner and request explicit approval.
+
+      Refactoring proposal:
+      {{propose_refactoring.output}}
+
+      Display a clear summary including:
+      • Task ID: {{task_id}}
+      • What will change (structure) vs what will NOT change (behavior)
+      • Risk level and mitigation plan
+      • Request explicit "APPROVED" confirmation from the engineer
+
+      IMPORTANT: Do NOT proceed without explicit human approval.
+      When approved, write a confirmation note to {{output_dir}}/03-approval.md.
+    artifacts:
+      approval_note: "{{output_dir}}/03-approval.md"
+
+  # -------------------------------------------------
+  # STEP 4 – IMPLEMENT REFACTORING
+  # -------------------------------------------------
+  - type: step
+    id: implement
+    agent: wf-coder
+    prompt: |
+      After approval, apply the refactoring following the approved strategy.
+
+      Approved refactoring plan:
+      {{propose_refactoring.output}}
+
+      Approval:
+      {{checkpoint_approve.output}}
+
+      Rules:
+      1. Apply refactoring in small, verifiable increments.
+      2. Preserve ALL existing external behavior and API contracts.
+      3. Run existing tests after each increment to verify no regressions.
+      4. Write additional tests if coverage gaps are found.
+      5. Record all structural changes and test results.
+
+      Write the implementation log to {{output_dir}}/04-implementation.md.
+    artifacts:
+      implementation_log: "{{output_dir}}/04-implementation.md"
+
+  # -------------------------------------------------
+  # STEP 5 – CODE REVIEW (before push)
+  # -------------------------------------------------
+  - type: step
+    id: code_review
+    agent: wf-design-reviewer
+    prompt: |
+      Review the refactored code to ensure correctness and behavioral preservation.
+
+      Original refactoring plan:
+      {{propose_refactoring.output}}
+
+      Implementation:
+      {{implement.output}}
+
+      Special focus:
+      1. External behavior is 100% preserved (no functional changes)
+      2. API contracts unchanged
+      3. All existing tests still pass
+      4. Code quality genuinely improved (not just moved around)
+      5. No security regressions
+      6. No unrelated changes sneaked in
+
+      Classify findings as CRITICAL (blocks push), WARNING, or INFO.
+      Write review findings to {{output_dir}}/05-review.md.
+    artifacts:
+      review_report: "{{output_dir}}/05-review.md"
+
+  # -------------------------------------------------
+  # STEP 6 – PUSH CODE (after review)
+  # -------------------------------------------------
+  - type: step
+    id: push_code
+    agent: wf-pr-submitter
+    prompt: |
+      Code review has passed. Follow the push policy to deliver the refactored code.
+
+      Review result:
+      {{code_review.output}}
+
+      Tasks:
+      1. Verify the review status is NOT REJECTED. If REJECTED, STOP.
+      2. Create a Conventional Commit message (type: refactor).
+      3. Request explicit push approval from the engineer.
+      4. Push the commit to the approved remote/branch.
+      5. Record push log with commit hash, remote, branch, and changed files.
+
+      Write the push log to {{output_dir}}/06-push-log.md.
+    artifacts:
+      push_log: "{{output_dir}}/06-push-log.md"

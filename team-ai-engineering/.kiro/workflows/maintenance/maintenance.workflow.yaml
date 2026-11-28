@@ -2,8 +2,8 @@
 name: maintenance
 description: >
   Workflow for routine maintenance tasks: reproduce issue, identify root cause,
-  propose minimal fix, get approval, apply fix with regression testing, and
-  hand off according to push policy.
+  propose minimal fix, get approval, apply fix with regression testing, review,
+  and hand off according to push policy.
 
 inputs:
   task_id: string    # Identifier of the maintenance task (e.g., DEX-123)
@@ -20,6 +20,7 @@ steps:
       Gather all relevant information for the maintenance task.
       • Task ID: {{task_id}}
       • Symptoms, expected behavior, and observed behavior.
+      • Load domain context from project-ai-context/ following context-loading-protocol.
       Write a concise context report to {{output_dir}}/01-context.md.
     artifacts:
       context: "{{output_dir}}/01-context.md"
@@ -29,10 +30,20 @@ steps:
   # -------------------------------------------------
   - type: step
     id: analyze_cause
-    agent: wf-bug-detector
+    agent: wf-design-reviewer
     prompt: |
-      Using the context from step `discover_context`, analyse the code and
+      Using the context from the previous step, analyse the code and
       configuration to determine the root cause of the issue.
+
+      Context:
+      {{discover_context.output}}
+
+      Tasks:
+      1. Reproduce or trace the issue through code paths.
+      2. Identify the exact root cause with evidence (file, line, snippet).
+      3. Assess impact scope and affected components.
+      4. Distinguish confirmed root cause from hypotheses.
+
       Produce a structured analysis report at {{output_dir}}/02-cause-analysis.md.
     artifacts:
       cause_report: "{{output_dir}}/02-cause-analysis.md"
@@ -42,23 +53,43 @@ steps:
   # -------------------------------------------------
   - type: step
     id: propose_fix
-    agent: wf-design-reviewer
+    agent: wf-design
     prompt: |
       Based on the cause analysis, propose the smallest safe fix that resolves
       the problem while preserving existing behaviour.
+
+      Root cause analysis:
+      {{analyze_cause.output}}
+
+      Include:
+      • Exact changes needed (files, methods, logic)
+      • Backward compatibility assessment
+      • Regression risk analysis
+      • Testing strategy for the fix
+
       Document the proposal in {{output_dir}}/03-proposed-fix.md.
     artifacts:
       proposal: "{{output_dir}}/03-proposed-fix.md"
 
   # -------------------------------------------------
-  # STEP 4 – SEEK APPROVAL
+  # STEP 4 – SEEK APPROVAL (Human checkpoint)
   # -------------------------------------------------
   - type: step
     id: request_approval
-    agent: wf-approver
+    agent: wf-planner
     prompt: |
       Present the proposed fix to the owner and request explicit approval.
-      Include the task ID, summary of the change, and any impact analysis.
+
+      Proposed fix:
+      {{propose_fix.output}}
+
+      Display a clear summary including:
+      • Task ID: {{task_id}}
+      • Root cause summary
+      • Proposed fix and its impact
+      • Request explicit "APPROVED" confirmation from the engineer
+
+      IMPORTANT: Do NOT proceed without explicit human approval.
       When approved, write a confirmation note to {{output_dir}}/04-approval.md.
     artifacts:
       approval_note: "{{output_dir}}/04-approval.md"
@@ -68,23 +99,72 @@ steps:
   # -------------------------------------------------
   - type: step
     id: apply_fix
-    agent: wf-implementer
+    agent: wf-coder
     prompt: |
       After receiving approval, apply the fix to the codebase, run the minimal
       regression test suite, and record the results.
+
+      Approved fix:
+      {{propose_fix.output}}
+
+      Approval:
+      {{request_approval.output}}
+
+      Tasks:
+      1. Apply the minimal fix as proposed.
+      2. Write targeted tests for the fix.
+      3. Run regression tests to verify no side effects.
+      4. Record all changes and test results.
+
       Write the implementation log to {{output_dir}}/05-implementation.md.
     artifacts:
       impl_log: "{{output_dir}}/05-implementation.md"
 
   # -------------------------------------------------
-  # STEP 6 – HAND‑OVER / PUSH LOG
+  # STEP 6 – CODE REVIEW (before push)
+  # -------------------------------------------------
+  - type: step
+    id: review_fix
+    agent: wf-design-reviewer
+    prompt: |
+      Review the applied fix to ensure correctness and safety.
+
+      Proposed fix:
+      {{propose_fix.output}}
+
+      Implementation:
+      {{apply_fix.output}}
+
+      Verify:
+      1. Fix matches the approved proposal
+      2. No security regressions introduced
+      3. Tests are meaningful and cover the fix
+      4. No unrelated changes included
+
+      Classify findings as CRITICAL, WARNING, or INFO.
+      Write review findings to {{output_dir}}/06-review.md.
+    artifacts:
+      review_report: "{{output_dir}}/06-review.md"
+
+  # -------------------------------------------------
+  # STEP 7 – HAND‑OVER / PUSH LOG (after review)
   # -------------------------------------------------
   - type: step
     id: handover
-    agent: wf-pusher
+    agent: wf-pr-submitter
     prompt: |
-      Follow the push‑policy: create a push‑log note (using the note‑generator
-      skill) and, if the team agrees, push the commit to the remote branch.
-      Write the hand‑over summary to {{output_dir}}/06-handover.md.
+      Code review has passed. Follow the push policy to deliver the fix.
+
+      Review result:
+      {{review_fix.output}}
+
+      Tasks:
+      1. Verify the review status is NOT REJECTED. If REJECTED, STOP.
+      2. Create a Conventional Commit message.
+      3. Request explicit push approval from the engineer.
+      4. If approved, push the commit to the remote branch.
+      5. Record push log with commit hash, remote, branch, and changed files.
+
+      Write the hand‑over summary to {{output_dir}}/07-handover.md.
     artifacts:
-      handover_summary: "{{output_dir}}/06-handover.md"
+      handover_summary: "{{output_dir}}/07-handover.md"

@@ -17,7 +17,7 @@ Bộ cấu hình dùng chung để các agent hỗ trợ phân tích, thiết k�
 - `.kiro/hooks/`: ESLint sau khi sửa file và cổng kiểm tra push.
 - `.kiro/workflows/`: các giai đoạn AIDLC và checkpoint.
 - `.kiro/skills/`: hướng dẫn chuyên môn có thể tái sử dụng.
-- `templates/`: mẫu analysis, solution, approval, task note, bug report, steering, custom agent, hook và skill.
+- `.kiro/templates/`: mẫu analysis, solution, approval, task note, bug report, steering, custom agent, hook và skill.
 - `profiles/`: cấu hình mở rộng theo team.
 - `notes/`: ghi chú offline, bị Git ignore mặc định.
 
