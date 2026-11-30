@@ -1,0 +1,14 @@
+version: 1
+databases: []
+
+# Discovery schema:
+# databases:
+#   - id: database:<stable-name>
+#     name: <actual-name>
+#     technology: postgresql|mysql|mongodb|other|unknown
+#     owner: service:<owner>|domain:<domain>|unknown
+#     schemas: []
+#     producers: []
+#     consumers: []
+#     evidence: []
+#     status: unknown

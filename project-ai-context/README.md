@@ -1,5 +1,7 @@
 # Project AI Context
 
+A reusable architecture knowledge template for documenting unfamiliar software estates.
+
 A curated business and system knowledge layer for AI-assisted engineering across multiple product repositories.
 
 ## Goals
@@ -13,33 +15,41 @@ A curated business and system knowledge layer for AI-assisted engineering across
 
 **It is:** a maintained knowledge base containing business context, system context, repository metadata, relationship maps and operational references.
 
-**It is not:** a replacement for source code, API specifications, approved product requirements, infrastructure configuration or production observability. When information conflicts, follow the source-of-truth policy in `governance/source-of-truth.md` and record the conflict.
+**It is not:** a replacement for source code, API specifications, approved product requirements, infrastructure configuration or production observability. When information conflicts, follow `00-governance/source-of-truth.md` and record the conflict.
 
 ## Top-level structure
 
 ```text
 project-ai-context/
 ├── README.md
-├── _shared/                 # Cross-domain and system-wide knowledge
-├── _templates/              # Reusable templates for new context records
-├── domains/                 # Business domains and sub-domains
-├── services/                # Logical/application services
-├── jobs/                    # Batch, scheduled and asynchronous jobs
-├── repositories/            # Product repository inventory and context
-├── system-map/              # Typed nodes, relationships and visual views
-├── infrastructure/          # Platform, deployment and operations context
-└── governance/              # Ownership, evidence, lifecycle and change rules
+├── PROJECT.md
+├── CHANGELOG.md
+├── 00-governance/
+├── 01-project-overview/
+├── 02-architecture/
+├── 03-domains/
+├── 04-components/
+├── 05-repositories/
+├── 06-integrations/
+├── 07-data/
+├── 08-business-flows/
+├── 09-infrastructure/
+├── 10-system-map/
+├── 11-architecture-decisions/
+├── 12-open-questions/
+└── _templates/
 ```
 
 ## How to navigate
 
-1. Start with `_shared/architecture-overview.md` and `_shared/global-glossary.md`.
-2. Find the relevant domain under `domains/`.
-3. Follow references to services and jobs.
-4. Identify candidate source repositories in `repositories/catalog.yaml` and their `CONTEXT.md` files.
-5. Use `system-map/relationships.yaml` to inspect verified cross-component relationships.
-6. Consult `infrastructure/` for deployment and operational context.
-7. Verify implementation details against the actual product repository, API contract or configuration before making code decisions.
+1. Start with `PROJECT.md` and `01-project-overview/project-summary.md`.
+2. Review evidence rules in `00-governance/source-of-truth.md`.
+3. Find a domain under `03-domains/`.
+4. Identify repositories in `05-repositories/repository-catalog.yaml`.
+5. Inspect integrations in `06-integrations/`.
+6. Use `10-system-map/relationships.yaml` to inspect canonical relationships.
+7. Consult `09-infrastructure/` and `07-data/`.
+8. Verify implementation details against the actual product repository, API contract or configuration before making code decisions.
 
 ## Adding or updating knowledge
 
@@ -49,7 +59,7 @@ project-ai-context/
 - Mark uncertain claims as `inferred` or `unknown`; do not present them as facts.
 - Update the canonical graph edge in `system-map/relationships.yaml` when adding or changing a relationship.
 - Record owner, status and verification metadata.
-- Follow `governance/change-management.md` before publishing changes.
+- Follow `00-governance/change-management.md` before publishing changes.
 
 ## Knowledge status
 

@@ -1,0 +1,14 @@
+version: 1
+data_stores: []
+
+# Example entry:
+# - id: data-store:example
+#   name: Example Store
+#   type: relational|document|cache|object-storage|search|message-log|other
+#   owning_domain: domain:example
+#   owning_component: component:example
+#   entities: []
+#   read_by: []
+#   written_by: []
+#   evidence: []
+#   status: unknown

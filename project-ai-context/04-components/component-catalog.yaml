@@ -1,0 +1,15 @@
+version: 1
+components: []
+
+# Example entry:
+# - id: component:example
+#   name: Example Component
+#   type: service|library|gateway|application|batch|frontend|other
+#   responsibility: "[ILLUSTRATIVE]"
+#   domain: domain:example
+#   repositories: [repo:example]
+#   runtime_interfaces: []
+#   data_stores: []
+#   deployment_units: []
+#   evidence: []
+#   status: unknown

@@ -1,0 +1,21 @@
+version: 1
+illustrative: true
+repositories:
+  - id: repo:hrm-gateway
+    name: hrm-gateway
+    repository_type: application
+    technologies: [example-runtime]
+    components: ["component:hrm-gateway"]
+    status: illustrative
+  - id: repo:hrm-aggregation
+    name: hrm-aggregation
+    repository_type: application
+    technologies: [example-runtime]
+    components: ["component:hrm-aggregation"]
+    status: illustrative
+  - id: repo:hrm-shared-library
+    name: hrm-shared-library
+    repository_type: library
+    technologies: [build-module]
+    components: ["component:hrm-shared-library"]
+    status: illustrative

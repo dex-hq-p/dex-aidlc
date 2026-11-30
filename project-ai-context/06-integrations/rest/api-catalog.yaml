@@ -1,0 +1,17 @@
+version: 1
+apis: []
+
+# Discovery schema:
+# apis:
+#   - id: api:<stable-name>
+#     provider: service:<provider>
+#     consumer: service:<consumer>
+#     method: GET|POST|PUT|PATCH|DELETE
+#     path: /actual/path
+#     request_model: <type or unknown>
+#     response_model: <type or unknown>
+#     authentication: <mechanism or unknown>
+#     source_type: code|api_spec
+#     source_ref: <controller/client path>
+#     locator: <symbol or line range>
+#     status: verified|inferred|unknown

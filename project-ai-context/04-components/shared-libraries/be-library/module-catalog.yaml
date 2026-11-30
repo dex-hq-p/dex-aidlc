@@ -1,0 +1,6 @@
+version: 1
+modules: []
+
+# Only add modules discovered from build files and source code.
+# Each module should include id, name, parent, purpose, type, domain,
+# direct_dependencies, consumers, exported_packages, evidence and status.

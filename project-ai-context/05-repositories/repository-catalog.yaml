@@ -1,0 +1,15 @@
+version: 1
+repositories: []
+
+# Example entry:
+# - id: repo:example
+#   name: example
+#   path: "[UNKNOWN]"
+#   description: "[ILLUSTRATIVE]"
+#   repository_type: application|library|contract|infrastructure|frontend|batch|other
+#   technologies: []
+#   components: []
+#   domains: []
+#   dependencies: []
+#   evidence: []
+#   status: unknown

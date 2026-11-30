@@ -1,0 +1,48 @@
+version: 1
+node_types:
+  - domain
+  - subdomain
+  - service
+  - job
+  - repository
+  - module
+  - api
+  - event
+  - database
+  - library
+  - infrastructure
+relationship_types:
+  - runtime
+  - build-time
+  - data
+  - business
+  - deployment
+  - contract
+verification_status:
+  - verified
+  - inferred
+  - unknown
+  - deprecated
+node_required_fields:
+  - id
+  - type
+  - name
+  - status
+edge_required_fields:
+  - id
+  - from
+  - to
+  - type
+  - description
+  - evidence
+  - confidence
+evidence_fields:
+  required:
+    - source_type
+    - source_ref
+  optional:
+    - locator
+    - commit_sha
+    - verified_by
+    - verified_at
+    - note

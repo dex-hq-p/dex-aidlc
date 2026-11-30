@@ -1,0 +1,13 @@
+version: 1
+relationships: []
+
+# Example (illustrative; not a project fact):
+# - id: relationship:example-runtime
+#   source: component:aggregation
+#   target: component:employee-service
+#   type: runtime
+#   protocol: REST
+#   description: "[ILLUSTRATIVE]"
+#   direction: source-to-target
+#   evidence: []
+#   confidence: unknown

@@ -1,0 +1,14 @@
+version: 1
+integrations: []
+
+# Example entry:
+# - id: integration:example
+#   source_component: component:source
+#   target_component: component:target
+#   integration_type: runtime|contract|business|external
+#   protocol: REST|gRPC|Kafka|RPC|unknown
+#   contract: "[UNKNOWN]"
+#   authentication: "[UNKNOWN]"
+#   error_handling: "[UNKNOWN]"
+#   evidence: []
+#   status: unknown

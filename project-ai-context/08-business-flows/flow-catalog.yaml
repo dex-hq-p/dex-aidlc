@@ -1,0 +1,12 @@
+version: 1
+flows: []
+
+# Example entry:
+# - id: flow:example-operation
+#   name: Example Operation
+#   purpose: "[ILLUSTRATIVE]"
+#   trigger: "[UNKNOWN]"
+#   participants: []
+#   repositories: []
+#   evidence: []
+#   status: unknown

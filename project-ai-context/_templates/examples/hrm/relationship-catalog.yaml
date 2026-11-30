@@ -1,0 +1,21 @@
+version: 1
+illustrative: true
+relationships:
+  - id: relationship:hrm-gateway-aggregation
+    source: component:hrm-gateway
+    target: component:hrm-aggregation
+    type: runtime
+    protocol: HTTP
+    description: Illustrative request routing
+    direction: source-to-target
+    evidence: []
+    confidence: illustrative
+  - id: relationship:hrm-aggregation-library
+    source: component:hrm-aggregation
+    target: component:hrm-shared-library
+    type: build-time
+    protocol: package-manager
+    description: Illustrative shared-module dependency
+    direction: source-to-target
+    evidence: []
+    confidence: illustrative

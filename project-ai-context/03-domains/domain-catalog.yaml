@@ -1,0 +1,13 @@
+version: 1
+domains: []
+
+# Example entry:
+# - id: domain:example
+#   name: Example Domain
+#   description: "[ILLUSTRATIVE]"
+#   business_capabilities: []
+#   related_components: []
+#   business_rules: []
+#   domain_events: []
+#   evidence: []
+#   status: unknown
