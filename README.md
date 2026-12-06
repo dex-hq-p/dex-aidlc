@@ -28,4 +28,4 @@ Input (Text / Ảnh / Jira)
 ## Khởi chạy nhanh
 
 - Mở [`dex-aidlc.code-workspace`](./dex-aidlc.code-workspace) trong VS Code / Kiro IDE (hoặc mount thêm cụm repo domain `service` + `jobs-*` + `flyway-*` vào cùng workspace).
-- Chi tiết: [Project Design Overview](./team-ai-engineering/docs/project-design-overview.md) · [Kiro Structure Review](./kiro-structure-review.md).
+- Chi tiết: [Project Design Overview](./team-ai-engineering/docs/project-design-overview.md) · [Integration Guide](./INTEGRATION-GUIDE.md) · [Kiro Structure Review](./kiro-structure-review.md).

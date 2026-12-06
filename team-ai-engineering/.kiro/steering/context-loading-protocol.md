@@ -37,7 +37,7 @@ Standardize progressive, just-in-time context loading from `project-ai-context/`
 
 - **MUST:** Follow this order when starting a task:
   1. **Locate Root:** Verify actual workspace path to `project-ai-context/`; never guess relative paths.
-  2. **System Overview (if needed):** Read `02-architecture/architecture-overview.md` and `01-project-overview/glossary.md` only when cross-system understanding is required.
+  2. **System Overview & Tech Stack (if needed):** Read `02-architecture/architecture-overview.md`, `02-architecture/tech-stack.md`, and `01-project-overview/glossary.md` when cross-system context or pinned framework versions are required.
   3. **Domain / Component Context:** Read `CONTEXT.md` of the target domain (`03-domains/<domain>/CONTEXT.md`) or component (`04-components/<component>/CONTEXT.md`), check `05-repositories/repository-catalog.yaml` for repo mapping (e.g., `flyway-<domain>`, `jobs-<domain>`), and check `team-ai-engineering/profiles/<team>/README.md` if a team profile applies.
   4. **Scoped Deep Rules:** Read only affected sub-domain `rules.md`, `dependencies.md`, or `10-system-map/relationships.yaml` edges.
   5. **Infrastructure (if relevant):** Read `09-infrastructure/` only for deployment, AWS, or server incident tasks.
