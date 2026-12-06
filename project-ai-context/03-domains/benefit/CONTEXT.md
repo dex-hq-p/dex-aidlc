@@ -1,3 +1,13 @@
+---
+id: domain:benefit
+title: Benefit
+entity_type: domain
+status: draft
+owner: TBD
+last_verified: null
+sources: []
+---
+
 # Domain Context: Benefit
 
 ## 1. Overview

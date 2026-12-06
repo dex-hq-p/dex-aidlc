@@ -26,6 +26,22 @@ code dex-aidlc.code-workspace
 1. Mở `team-ai-engineering/` trong VS Code / Kiro IDE.
 2. `File > Add Folder to Workspace...` → chọn `project-ai-context/`.
 
+### Cách 3: Workspace cho Dev nhận cụm Domain (20-repo setup)
+
+Mỗi dev chỉ cần mount `team-ai-engineering` + `project-ai-context` + cụm repo của domain mình phụ trách (service, batch job, flyway migration):
+
+```json
+{
+  "folders": [
+    { "name": "team-ai-engineering", "path": "../dex-aidlc/team-ai-engineering" },
+    { "name": "project-ai-context",  "path": "../dex-aidlc/project-ai-context" },
+    { "name": "attendance",          "path": "../attendance" },
+    { "name": "job-attendance",      "path": "../job-attendance" },
+    { "name": "flyway-attendance",   "path": "../flyway-attendance" }
+  ]
+}
+```
+
 ## Tài liệu
 
 - [Tổng quan thiết kế](./team-ai-engineering/docs/project-design-overview.md)

@@ -25,7 +25,7 @@ Link to `rules.md`.
 
 ## 6. Related services, jobs, APIs and data
 
-Use stable entity IDs and record canonical edges in `system-map/relationships.yaml`.
+Use stable entity IDs and record canonical edges in `10-system-map/relationships.yaml`.
 
 ## 7. Exceptions and edge cases
 

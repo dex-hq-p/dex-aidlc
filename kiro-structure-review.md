@@ -1,254 +1,114 @@
 # 📋 Review Cấu Trúc Kiro Docs — `dex-aidlc`
 
-> **Ngày review:** 2026-11-28
+> **Cập nhật lần cuối:** 2026-12-06
 > **So sánh chuẩn:** Kiro Official Docs (`kiro.dev/docs`)
 
 ---
 
 ## Tổng Quan Cấu Trúc Hiện Tại
 
-```
+```text
 dex-aidlc/
-├── kiro-workspace.json          ⚠️ Non-standard (Kiro không nhận file này)
-├── README.md                    ⚠️ Gần như trống
-├── team-ai-engineering/
+├── dex-aidlc.code-workspace          ✅ Multi-root workspace chuẩn Kiro
+├── README.md                         ✅ Đã bổ sung hướng dẫn setup & liên kết
+├── kiro-structure-review.md          📄 Tài liệu review & theo dõi cải tiến
+├── team-ai-engineering/              ✅ 78 files — 100% tiếng Anh súc tích
 │   ├── .kiro/
-│   │   ├── agents/              ✅ 9 agents
-│   │   ├── steering/            ✅ 9 steering files
-│   │   ├── skills/              ✅ 15 skills (1 stub)
-│   │   ├── workflows/           ⚠️ 4 workflows (1 thư mục rỗng)
-│   │   ├── hooks/               ✅ 2 hooks + guard script
-│   │   ├── specs/               ✅ README placeholder
-│   │   ├── settings/            ✅ mcp.json (rỗng)
-│   │   └── templates/           ✅ 13 templates
-│   ├── docs/                    ✅ project-design-overview
-│   ├── integrations/            ✅ 4 integration docs
-│   ├── notes/                   ✅ Gitignored task notes
-│   └── profiles/                ⚠️ Chưa wire vào Kiro
-└── project-ai-context/
-    ├── _shared/                 ✅ 3 files (đều TBD)
-    ├── _templates/              ✅ 13 templates chuẩn
-    ├── domains/                 ✅ benefit + 4 sub-benefits
-    ├── services/                ✅ aggregation
-    ├── jobs/                    ✅ jobs-benefit
-    ├── infrastructure/          ✅ Scaffold
-    ├── governance/              ✅ 3 governance docs
-    ├── system-map/              ✅ Schema + empty graph
-    ├── repositories/            ✅ Empty catalog
-    └── prompts/                 ✅ Bootstrap prompt
+│   │   ├── agents/                   ✅ 9 agents
+│   │   ├── steering/                 ✅ 9 steering files (3 always, 3 auto, 3 fileMatch)
+│   │   ├── skills/                   ✅ 15 skills + README (đều đủ 11 sections chuẩn)
+│   │   ├── workflows/                ✅ 5 workflows + 2 shared docs (7 files)
+│   │   ├── hooks/                    ✅ 2 hooks + require_push_approval.py + README
+│   │   ├── specs/                    ✅ README + giải thích rõ specs/ vs notes/
+│   │   ├── settings/                 ✅ mcp.json (rỗng, không chứa secret)
+│   │   └── templates/                ✅ 18 templates (gồm analysis/, confluence/, custom/, notes/, prompts/, steering/)
+│   ├── docs/                         ✅ project-design-overview.md
+│   ├── integrations/                 ✅ 4 integration docs (bitbucket, confluence, jira, sonarqube)
+│   ├── notes/                        ✅ Gitignored offline task notes
+│   └── profiles/                     ✅ Đã có profiles/README.md & liên kết vào context-loading
+└── project-ai-context/               ✅ 110 files — 100% tiếng Anh, cấu trúc 00..12
+    ├── 00-governance/                ✅ 8 governance & evidence docs (đã đồng bộ 10-system-map/)
+    ├── 01-project-overview/          ✅ Summary, business-context, glossary, stakeholders, scope
+    ├── 02-architecture/              ✅ Đã đồng bộ link sang 10-system-map/ & 09-infrastructure/
+    ├── 03-domains/                   ✅ benefit/ đã có frontmatter & đăng ký vào domain-catalog.yaml
+    ├── 04-components/                ✅ aggregation/, jobs-benefit/, be-library/ đã đăng ký catalog
+    ├── 05-repositories/              ✅ Gộp còn 1 repository-catalog.yaml chuẩn (có db-migration cho flyway-*)
+    ├── 06-integrations/              ✅ REST & Kafka catalogs
+    ├── 07-data/                      ✅ Ownership, database & entity catalogs
+    ├── 08-business-flows/            ✅ flow-catalog.yaml
+    ├── 09-infrastructure/            ✅ AWS, DevOps pipeline, known issues
+    ├── 10-system-map/                ✅ Schema, empty graph & views
+    ├── 11-architecture-decisions/    ✅ ADRs README
+    ├── 12-open-questions/            ✅ Assumptions, unknowns, verification backlog
+    ├── _shared/                      ✅ security-standards.md
+    ├── _templates/                   ✅ Đã bổ sung _templates/README.md phân biệt 2 bộ template
+    └── prompts/                      ✅ bootstrap-prompt đã đồng bộ path 00..12 & graph-schema.yaml
 ```
 
 ---
 
-## 🏆 Đánh Giá Tổng Thể
+## 🏆 Đánh Giá Hiện Trạng (Sau Các Đợt Fix)
 
-| Tiêu chí | Điểm | Nhận xét |
-|---|:---:|---|
-| **Cấu trúc thư mục `.kiro/`** | ✅ 8/10 | Đúng chuẩn Kiro (agents, steering, skills, hooks, specs, settings, workflows) |
-| **Agent definitions** | ⚠️ 7/10 | Frontmatter đúng chuẩn, nội dung chất lượng cao, nhưng có lỗi path + tool gaps |
-| **Steering rules** | ⚠️ 7/10 | Inclusion mode đúng chuẩn, nội dung rất tốt, nhưng broken refs + token bloat |
-| **Skills** | ⚠️ 7/10 | 14/15 skills đầy đủ 11 sections, 1 stub (`sonarqube-run`) |
-| **Workflows** | 🔴 4/10 | Lỗi nghiêm trọng: agent IDs không tồn tại, step ordering sai, 1 folder rỗng |
-| **Hooks** | ⚠️ 6/10 | Logic `require_push_approval.py` tốt, nhưng schema bug + CWD fragility |
-| **Project AI Context** | ✅ 9/10 | Governance, templates, bootstrap prompt xuất sắc |
-| **Workspace setup** | 🔴 3/10 | `kiro-workspace.json` không được Kiro nhận, root README trống |
-
----
-
-## 🔴 LỖI NGHIÊM TRỌNG (Critical — Cần Fix Ngay)
-
-### 1. Workflow `new-feature.workflow.yaml` — Step Ordering SAI
-
-> [!CAUTION]
-> Code được push (Step 5) **TRƯỚC KHI** review (Step 6)! Vi phạm trực tiếp `development-lifecycle-process.md` và approval policy.
-
-```yaml
-# Hiện tại (SAI):
-Step 5: push_code    → git push
-Step 6: final_review → code review  ← review SAU push???
-
-# Phải sửa:
-Step 5: final_review → code review
-Step 6: push_code    → git push (sau khi review pass)
-```
-
-### 2. Workflow Agent IDs Không Tồn Tại
-
-Các workflow sử dụng agent IDs **không phải built-in Kiro** và cũng **không có trong** `.kiro/agents/`:
-
-| Agent ID dùng trong workflow | Tồn tại? | Ghi chú |
-|---|---|---|
-| `wf-planner` | ✅ | Kiro built-in |
-| `wf-design-reviewer` | ✅ | Kiro built-in |
-| `wf-review-aggregator` | ✅ | Kiro built-in |
-| `wf-bug-detector` | ❌ | **Không tồn tại** |
-| `wf-approver` | ❌ | **Không tồn tại** |
-| `wf-implementer` | ❌ | **Không tồn tại** |
-| `wf-pusher` | ❌ | **Không tồn tại** |
-| `wf-reviewer` | ❌ | **Không tồn tại** |
-
-> [!IMPORTANT]
-> 9 custom agents trong `.kiro/agents/` (orchestrator, backend-engineer, etc.) **hoàn toàn không được connect** vào bất kỳ workflow nào!
-
-### 3. `refactor/` Workflow — Thư Mục Rỗng
-
-[`refactor/`](file:///Users/tranminhhieu/Downloads/dex-hq-p/dex-aidlc/team-ai-engineering/.kiro/workflows/refactor) trống hoàn toàn, nhưng được reference bởi `orchestrator.md` và `development-lifecycle-process.md`.
-
-### 4. Workspace Config Không Chuẩn Kiro
-
-[`kiro-workspace.json`](file:///Users/tranminhhieu/Downloads/dex-hq-p/dex-aidlc/kiro-workspace.json) **không phải format Kiro nhận**. Kiro dùng:
-- `.code-workspace` (VS Code multi-root) hoặc
-- Mở folder trực tiếp (`.kiro/` phải ở root)
-
-Hiện tại mở `dex-aidlc/` → Kiro **sẽ không detect** `team-ai-engineering/.kiro/`.
+| Tiêu chí | Trước (2026-11-28) | Hiện tại (2026-12-06) | Nhận xét |
+|---|:---:|:---:|---|
+| **Cấu trúc thư mục `.kiro/`** | 8/10 | ✅ **9.5/10** | Đúng chuẩn Kiro (`agents`, `steering`, `skills`, `hooks`, `specs`, `settings`, `workflows`, `templates`) |
+| **Agent definitions** | 7/10 | ✅ **9/10** | Tool/resource đầy đủ, hỗ trợ Code-Edit Preview, nhận biết `flyway-*` & `jobs-*` |
+| **Steering rules** | 7/10 | ✅ **9/10** | Giảm xuống còn 3 `always` + 3 `auto` + 3 `fileMatch`; đồng bộ path sang `project-ai-context/` mới |
+| **Skills** | 7/10 | ✅ **9.5/10** | 15/15 skills đủ 11 sections, chuẩn hóa Confluence & ESLint `--fix` consent |
+| **Workflows** | 4/10 | ✅ **8.5/10** | Sửa step ordering (Review trước Push), dùng built-in `wf-*`, có `refactor.workflow.yaml` & hỏi template/lưu trữ |
+| **Hooks** | 6/10 | ✅ **8.5/10** | Đã sửa `timeout` ra ngoài `action`, hỗ trợ `.ts/.tsx/.js/.jsx`; cần lưu ý CWD khi mở nhiều repo |
+| **Project AI Context** | 9/10 | ✅ **9.5/10** | Khung `00..12` đồng bộ hoàn chỉnh cho 20 repo DDD; sẵn sàng chạy bootstrap |
+| **Workspace setup** | 3/10 | ✅ **9/10** | Đã có `dex-aidlc.code-workspace`, xóa `kiro-workspace.json`, root `README.md` rõ ràng |
 
 ---
 
-## ⚠️ LỖI QUAN TRỌNG (Major — Nên Fix Sớm)
+## ✅ Các Hạng Mục Đã Fix Xong
 
-### 5. Hook Schema Bug — `timeout` Sai Vị Trí
+### P0 — Critical (Đã hoàn thành)
+1. ✅ **Workflow step ordering:** Trong `new-feature.workflow.yaml`, bước `code_review` (Step 5) đã chuyển lên **trước** `push_code` (Step 6) và bổ sung data handoffs `{{step_id.output}}`.
+2. ✅ **Workflow agent IDs:** Thay toàn bộ agent ID không tồn tại (`wf-bug-detector`, `wf-approver`, `wf-implementer`, `wf-pusher`, `wf-reviewer`) bằng Kiro built-in (`wf-planner`, `wf-design`, `wf-coder`, `wf-design-reviewer`, `wf-pr-submitter`).
+3. ✅ **Tạo `refactor.workflow.yaml`:** Đủ 6 bước AIDLC, đồng bộ data handoffs.
+4. ✅ **Workspace config:** Tạo [`dex-aidlc.code-workspace`](file:///Users/tranminhhieu/Downloads/dex-hq-p/dex-aidlc/dex-aidlc.code-workspace), cập nhật [`README.md`](file:///Users/tranminhhieu/Downloads/dex-hq-p/dex-aidlc/README.md), và xóa `kiro-workspace.json` không chuẩn.
 
-Trong [`before-git-push.json`](file:///Users/tranminhhieu/Downloads/dex-hq-p/dex-aidlc/team-ai-engineering/.kiro/hooks/before-git-push.json), [`hook-template.json`](file:///Users/tranminhhieu/Downloads/dex-hq-p/dex-aidlc/team-ai-engineering/.kiro/templates/hook-template.json), và [`author-hook-prompt-template.md`](file:///Users/tranminhhieu/Downloads/dex-hq-p/dex-aidlc/team-ai-engineering/.kiro/templates/prompts/author-hook-prompt-template.md):
+### P1 — Major (Đã hoàn thành)
+5. ✅ **Hook schema:** Đưa `"timeout"` ra cấp item trong `hooks[]` ở [`before-git-push.json`](file:///Users/tranminhhieu/Downloads/dex-hq-p/dex-aidlc/team-ai-engineering/.kiro/hooks/before-git-push.json), [`hook-template.json`](file:///Users/tranminhhieu/Downloads/dex-hq-p/dex-aidlc/team-ai-engineering/.kiro/templates/hook-template.json) và [`author-hook-prompt-template.md`](file:///Users/tranminhhieu/Downloads/dex-hq-p/dex-aidlc/team-ai-engineering/.kiro/templates/prompts/author-hook-prompt-template.md).
+6. ✅ **Confluent → Confluence:** Đổi [`confluence-publish/SKILL.md`](file:///Users/tranminhhieu/Downloads/dex-hq-p/dex-aidlc/team-ai-engineering/.kiro/skills/confluence-publish/SKILL.md), [`integrations/confluence.md`](file:///Users/tranminhhieu/Downloads/dex-hq-p/dex-aidlc/team-ai-engineering/integrations/confluence.md) và đồng bộ toàn bộ steering, agents, workflows, docs.
+7. ✅ **Broken paths & thư mục rỗng:** Xóa `team-ai-engineering/templates/` rỗng; sửa toàn bộ đường dẫn `templates/...` → `.kiro/templates/...`, `_shared/security-headers.md` → `project-ai-context/_shared/security-standards.md`, và đồng bộ path sang cấu trúc `00..12` mới của `project-ai-context/`.
+8. ✅ **Agent tool/resource gaps:** Bỏ `"@mcp"` không hợp lệ ở `task-coordinator.md`; bổ sung skills/steering cho `solution-architect.md`, `devops-engineer.md`, `frontend-engineer.md`; làm rõ read-only ở `code-reviewer.md`; ủy quyền tạo note ở `orchestrator.md`.
+9. ✅ **Thống nhất ESLint `--fix`:** Toàn bộ agent/skill/hook liên quan đều chạy lint check trước và hỏi xác nhận người dùng trước khi `--fix`.
 
-```jsonc
-// ❌ Hiện tại (SAI) — timeout TRONG action:
-{ "action": { "type": "command", "command": "...", "timeout": 10 } }
+### P2 & Cải Tiến Mở Rộng (Đã hoàn thành)
+10. ✅ **Giảm token steering:** Chuyển `code-quality-standards.md`, `development-lifecycle-process.md`, `context-loading-protocol.md` sang `inclusion: auto` (giữ 3 file an toàn cốt lõi ở `always`).
+11. ✅ **Hoàn thiện `sonarqube-run/SKILL.md`:** Mở rộng từ stub 12 dòng thành đủ 11 sections chuẩn.
+12. ✅ **Cập nhật `after-file-edit.json`:** Matcher mở rộng thành `\.(ts|tsx|js|jsx)$`.
+13. ✅ **Nâng cấp workflow tương tác thực tế:**
+    - Hỗ trợ input đa dạng (text, hình ảnh, trao đổi miệng).
+    - Hỏi chọn template phân tích trong [`.kiro/templates/analysis/`](file:///Users/tranminhhieu/Downloads/dex-hq-p/dex-aidlc/team-ai-engineering/.kiro/templates/analysis/README.md) (hoặc không dùng template) và hỏi nơi lưu các bước làm.
+    - Sau khi user duyệt phân tích, hỏi publish Confluence kèm chọn template trong [`.kiro/templates/confluence/`](file:///Users/tranminhhieu/Downloads/dex-hq-p/dex-aidlc/team-ai-engineering/.kiro/templates/confluence/README.md) (hoặc không dùng template).
+    - Yêu cầu **Code-Edit Preview** (liệt kê file + đoạn code sẽ sửa) để user review trước khi chỉnh sửa mã nguồn.
+14. ✅ **Chuyển 100% sang tiếng Anh súc tích:** Cả `team-ai-engineering/` (78 files, giảm ~44.5% số từ) và `project-ai-context/` (110 files) đều không còn tiếng Việt trong instruction/context, trong khi vẫn giữ quy tắc AI giao tiếp với developer bằng tiếng Việt.
 
-// ✅ Chuẩn Kiro — timeout ở NGOÀI action:
-{ "action": { "type": "command", "command": "..." }, "timeout": 10 }
-```
-
-### 6. Confluent vs Confluence — Nhầm Tên Toàn Hệ Thống
-
-| File | Dùng tên | Thực tế target |
-|---|---|---|
-| `skills/confluent-publish/SKILL.md` | Confluent | **Confluence** (Space Key, Page ID, Storage Format) |
-| `integrations/confluent.md` | Confluent | **Kafka/Confluent** (topic, payload) |
-| `approval-and-push-policy.md` | Lẫn cả hai | Ambiguous |
-| `approval-protocol.md` | Confluent | Ambiguous |
-
-> [!WARNING]
-> Confluent = Apache Kafka platform. Confluence = Atlassian wiki/docs. Hai hệ thống hoàn toàn khác nhau!
-
-**Đề xuất:** Rename `confluent-publish` → `confluence-publish` nếu target là Atlassian Confluence.
-
-### 7. Broken Path References (20+ chỗ)
-
-Hầu hết agents, steering, skills đều trỏ đến `templates/...` nhưng thực tế đã move vào `.kiro/templates/...`:
-
-| File | Reference sai | Path đúng |
-|---|---|---|
-| `solution-architect.md` | `templates/analysis-template.md` | `.kiro/templates/custom/analysis-template.md` |
-| `solution-architect.md` | `_shared/security-headers.md` | `_shared/security-standards.md` (**hoặc tạo file mới**) |
-| `task-coordinator.md` | `templates/task-note-template.md` | `.kiro/templates/notes/task-note-template.md` |
-| `development-lifecycle-process.md` | `../workflows/new-feature/01-analyze.md` | **File không tồn tại** |
-| `approval-and-push-policy.md` | `../workflows/new-feature/05-push-code.md` | **File không tồn tại** |
-| `hooks/README.md` | `../../templates/hook-template.json` | `../templates/hook-template.json` |
-| `note-generator/SKILL.md` | `templates/task-note-template.md` | `.kiro/templates/notes/task-note-template.md` |
-| `security-policy.md` (4 chỗ) | `_shared/security-headers.md` | `_shared/security-standards.md` |
-
-Thêm vào đó, thư mục [`team-ai-engineering/templates/`](file:///Users/tranminhhieu/Downloads/dex-hq-p/dex-aidlc/team-ai-engineering/templates) là **rỗng** (đã move xong nhưng chưa xóa).
-
-### 8. Agent Tool/Resource Gaps
-
-| Agent | Vấn đề |
-|---|---|
-| `task-coordinator.md` | `tools: ["@mcp"]` — Kiro yêu cầu `"@<server_name>"` hoặc `"*"` |
-| `code-reviewer.md` | Chỉ có `tools: [read]`, không có `shell` → không thể chạy `git diff` |
-| `solution-architect.md` | Thiếu `jira-fetch` và `note-generator` trong resources |
-| `devops-engineer.md` | Thiếu `sonarqube-run` và `performance-check` skills |
-| `frontend-engineer.md` | Thiếu `security-policy.md` trong resources |
-| `orchestrator.md` | Có step "init `notes/<TASK-ID>/`" nhưng thiếu `write` tool |
-
-### 9. Policy Conflict: ESLint `--fix`
-
-| File | Hành vi |
-|---|---|
-| [`eslint-check/SKILL.md`](file:///Users/tranminhhieu/Downloads/dex-hq-p/dex-aidlc/team-ai-engineering/.kiro/skills/eslint-check/SKILL.md) | ❌ **CẤM** `--fix` nếu chưa có user approval |
-| [`react/SKILL.md`](file:///Users/tranminhhieu/Downloads/dex-hq-p/dex-aidlc/team-ai-engineering/.kiro/skills/react/SKILL.md) | ✅ Chạy `npx eslint ... --fix` trực tiếp |
-| [`frontend-engineer.md`](file:///Users/tranminhhieu/Downloads/dex-hq-p/dex-aidlc/team-ai-engineering/.kiro/agents/frontend-engineer.md) | ✅ Chạy `npx eslint ... --fix` trực tiếp |
-
-### 10. Steering Token Bloat
-
-6 file `always` ≈ 44 KB (~7,000+ words) load **mỗi turn**:
-
-| File | Mode | Ghi chú |
-|---|---|---|
-| `global-operating-rules.md` | `always` | ✅ Hợp lý |
-| `security-policy.md` | `always` | ✅ Hợp lý |
-| `code-quality-standards.md` | `always` | ⚠️ Cân nhắc `auto` |
-| `development-lifecycle-process.md` | `always` | ⚠️ Cân nhắc `auto` |
-| `context-loading-protocol.md` | `always` | ⚠️ Cân nhắc `auto` |
-| `approval-and-push-policy.md` | `always` | ⚠️ Cân nhắc `auto` |
-
-> [!TIP]
-> Giữ 2–3 file core (`global-operating-rules`, `security-policy`) ở `always`, chuyển phần còn lại sang `auto` (Kiro tự include khi relevant dựa vào `name` + `description`).
+15. ✅ **Dọn & đồng bộ `project-ai-context/`:**
+    - Gộp `05-repositories/` còn 1 file [`repository-catalog.yaml`](file:///Users/tranminhhieu/Downloads/dex-hq-p/dex-aidlc/project-ai-context/05-repositories/repository-catalog.yaml) (bổ sung `db-migration` cho `flyway-*`), sửa `repository-matrix.md`.
+    - Đồng bộ toàn bộ path cũ trong `bootstrap-prompt.md`, `README.md`, `02-architecture/architecture-overview.md`, `00-governance/documentation-standards.md`, `_templates/`.
+    - Thêm [`_templates/README.md`](file:///Users/tranminhhieu/Downloads/dex-hq-p/dex-aidlc/project-ai-context/_templates/README.md) phân định rõ single-file vs multi-file templates.
+    - Bổ sung YAML frontmatter (`status: draft`) cho `03-domains/benefit/*` & `04-components/{aggregation,jobs-benefit}/*` và đăng ký vào `domain-catalog.yaml` / `component-catalog.yaml`.
+16. ✅ **Hoàn thiện `team-ai-engineering/` & Root:**
+    - Làm rõ `.kiro/specs/` vs `notes/<TASK-ID>/` trong [`.kiro/specs/README.md`](file:///Users/tranminhhieu/Downloads/dex-hq-p/dex-aidlc/team-ai-engineering/.kiro/specs/README.md).
+    - Thêm [`profiles/README.md`](file:///Users/tranminhhieu/Downloads/dex-hq-p/dex-aidlc/team-ai-engineering/profiles/README.md) và nối vào `context-loading-protocol.md` + `orchestrator.md`.
+    - Bổ sung mẫu `.code-workspace` cho cụm repo theo domain (`<domain>`, `jobs-<domain>`, `flyway-<domain>`) trong [`README.md`](file:///Users/tranminhhieu/Downloads/dex-hq-p/dex-aidlc/README.md).
 
 ---
 
-## 📝 LỖI NHỎ / CẢI THIỆN (Minor)
+## 📌 Việc Tiếp Theo (Khi Triển Khai Với 20 Repo Thật)
 
-### 11. `sonarqube-run/SKILL.md` — Stub 12 Dòng
-Chỉ có 4 bullet points, không theo chuẩn 11-section `skill-template.md` như 14 skills khác.
-
-### 12. `project-ai-context` Files Chưa Theo Template
-`domains/benefit/*`, `services/aggregation/*`, `jobs/jobs-benefit/*` viết bằng prose, thiếu YAML frontmatter (`id`, `status`, `owner`, `last_verified`, `sources`) và Rule IDs (`BR-BENEFIT-001`) mà `_templates/` yêu cầu.
-
-### 13. Mâu Thuẫn Verified vs TBD
-`team-ai-engineering/.kiro/steering/` coi Java 17, Spring Boot 3.x, React 18, PostgreSQL 14+ là **confirmed facts**, trong khi `project-ai-context/` mark tất cả là `TBD`/`unknown`.
-
-### 14. `specs/` vs `notes/` Chưa Giải Thích Quan Hệ
-Hai hệ thống artifact song song:
-- `.kiro/specs/<feature>/` → Kiro native (requirements.md, design.md, tasks.md)
-- `notes/<TASK-ID>/` → AIDLC custom (01-analysis.md..04-push-log.md)
-
-Chưa có doc nào giải thích khi nào dùng cái nào.
-
-### 15. `profiles/` Chưa Wire Vào Kiro
-[`profiles/team-hr/`](file:///Users/tranminhhieu/Downloads/dex-hq-p/dex-aidlc/team-ai-engineering/profiles/team-hr) và [`profiles/team-payment/`](file:///Users/tranminhhieu/Downloads/dex-hq-p/dex-aidlc/team-ai-engineering/profiles/team-payment) không có cơ chế loading nào (không có steering ref, không có `AGENTS.md`).
-
-### 16. Root `README.md` Trống
-Chỉ có `# dex-aidlc` — không hướng dẫn setup multi-root workspace.
-
-### 17. `IMPLEMENTATION-NOTES.md` — Numbered List Bắt Đầu Từ `2.`
-
-### 18. `after-file-edit.json` Hook — Thiếu `.ts` Matcher
-Matcher `\.(tsx|jsx)$` bỏ sót `.ts` files, trong khi `eslint-check/SKILL.md` cover `.ts/.tsx/.js/.jsx`.
+- **Chạy Bootstrap `project-ai-context/`:** Nạp dữ liệu L0/L1 thật từ 20 repo (`aggregation`, `be-library`, `wage`, `tax`, `attendance`, `benefit`, `jobs-*`, `flyway-*`) vào `05-repositories/repository-catalog.yaml`, `03-domains/`, `04-components/`, `10-system-map/` để chuyển trạng thái từ `draft`/`unknown` sang `verified`.
+- **Đối chiếu Steering vs Thực tế:** Xác minh lại các giả định tech stack trong `.kiro/steering/` (`spring-boot-conventions`, `react-typescript-conventions`, `database-design`) khớp với 20 repo thực tế.
 
 ---
 
-## 🎯 Kế Hoạch Fix Theo Độ Ưu Tiên
+## ✅ Điểm Tốt Đang Duy Trì
 
-### P0 — ~~Fix Ngay (Blocking)~~ ✅ ĐÃ FIX
-
-1. ✅ **Fixed workflow step ordering** — Review (Step 5) giờ chạy TRƯỚC Push (Step 6)
-2. ✅ **Fixed invalid workflow agent IDs** — Thay thế tất cả bằng Kiro built-in (`wf-planner`, `wf-design`, `wf-coder`, `wf-design-reviewer`, `wf-pr-submitter`)
-3. ✅ **Tạo `refactor.workflow.yaml`** — 6 steps đầy đủ AIDLC
-4. ✅ **Tạo `dex-aidlc.code-workspace`** + cập nhật root `README.md` với hướng dẫn setup
-
-### P1 — Fix Sớm (Major Impact)
-5. Fix `timeout` schema trong hooks + templates (3 files)
-6. Resolve Confluent vs Confluence naming (5+ files)
-7. Fix tất cả broken path references (20+ chỗ)
-8. Fix agent tool/resource gaps (6 agents)
-9. Thống nhất ESLint `--fix` policy
-
-### P2 — Cải Thiện (Nice to Have)
-10. Chuyển steering sang `auto` mode để giảm token
-11. Expand `sonarqube-run/SKILL.md`
-12. Align `project-ai-context` files với template format
-13. Document `specs/` vs `notes/` relationship
-14. Wire `profiles/` vào Kiro
-15. Viết root `README.md` đầy đủ
-
----
-
-## ✅ Điểm Tốt Cần Giữ
-
-- 🏗️ **Cấu trúc tổng thể** rất rõ ràng, tách biệt rõ team config vs project knowledge
-- 📝 **Template system** (`skill-template.md`, `agent-template.md`, `steering-template.md`) xuất sắc — đảm bảo tính nhất quán
-- 🔒 **Security-first mindset** xuyên suốt (approval gates, push guard, PII redaction, tenant isolation)
-- 📖 **`project-ai-context/` governance** (source-of-truth hierarchy, anti-hallucination, knowledge status) rất chặt chẽ
-- 🤖 **Bootstrap prompt** (`project-ai-context-bootstrap-prompt.md`) thiết kế bài bản
-- 🛡️ **`require_push_approval.py`** guard script logic rất tốt (anti-injection, time-bound, atomic unlink)
-- 🎯 **Agent separation of concerns** rõ ràng (read-only reviewer, no-write architect, shell-restricted orchestrator)
+- 🏗️ Kiến trúc tách `team-ai-engineering/` (quy trình/agent) và `project-ai-context/` (`00..12`, tách `03-domains/` – `04-components/` – `05-repositories/` – `10-system-map/`).
+- 🔒 Cơ chế an toàn nhiều lớp: Code-Edit Preview trước khi sửa code, tách quyền commit vs push, `require_push_approval.py` chặn push khi thiếu approval token.
+- 💰 Tối ưu chi phí token: 100% file hệ thống viết tiếng Anh súc tích, chỉ giữ 3 steering files ở chế độ `always`.

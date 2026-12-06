@@ -33,15 +33,20 @@ Do not assume that an expected repository exists merely because it is mentioned 
 
 Establish or adapt the following structure. Do not duplicate files that already serve the same purpose.
 
-- `_shared/`: system-wide architecture, glossary and shared standards.
-- `_templates/`: domain, sub-domain, service, job, repository and infrastructure templates.
-- `domains/`: business domains and sub-domains.
-- `services/`: logical/application service context.
-- `jobs/`: batch and asynchronous workload context.
-- `repositories/`: repository catalog and per-repository context.
-- `system-map/`: graph schema, nodes, relationships and Mermaid views.
-- `infrastructure/`: runtime, deployment, operations and runbooks.
-- `governance/`: source-of-truth, evidence, ownership, lifecycle and quality policies.
+- `00-governance/`: source-of-truth, evidence, ownership, lifecycle, and quality policies.
+- `01-project-overview/`: project summary, business context, glossary, stakeholders, scope.
+- `02-architecture/`: system-wide architecture overview, logical/runtime/data/security views.
+- `03-domains/`: business domains, sub-domains, and `domain-catalog.yaml`.
+- `04-components/`: services, aggregation, batch jobs, shared libraries (`be-library`), and `component-catalog.yaml`.
+- `05-repositories/`: `repository-catalog.yaml`, per-repository context, and build-time dependency matrix.
+- `06-integrations/`: REST APIs, Kafka topics, and external integrations.
+- `07-data/`: data ownership, databases, and entities.
+- `08-business-flows/`: cross-domain business flows.
+- `09-infrastructure/`: runtime, deployment, operations, and runbooks.
+- `10-system-map/`: graph schema, nodes, relationships, and Mermaid views.
+- `11-architecture-decisions/`: approved ADRs.
+- `12-open-questions/`: assumptions, unknowns, and verification backlog.
+- `_templates/`: single-file and multi-file context templates.
 
 Use the provided `project-ai-context` templates where available. Adapt them to existing valid conventions rather than blindly replacing the repository.
 
@@ -62,25 +67,19 @@ Node types:
 - library
 - infrastructure
 
-Relationship types:
-- CONTAINS
-- OWNS
-- IMPLEMENTED_BY
-- DEPENDS_ON
-- CALLS
-- PROVIDES
-- CONSUMES
-- PRODUCES
-- SUBSCRIBES_TO
-- READS_FROM
-- WRITES_TO
-- DEPLOYED_ON
+Relationship types (per `10-system-map/graph-schema.yaml`):
+- `runtime`
+- `build-time`
+- `data`
+- `business`
+- `deployment`
+- `contract`
 
-Use `system-map/graph-schema.yaml` as the schema authority.
+Use `10-system-map/graph-schema.yaml` as the schema authority.
 
 The canonical graph data belongs in:
-- `system-map/nodes.yaml`
-- `system-map/relationships.yaml`
+- `10-system-map/nodes.yaml`
+- `10-system-map/relationships.yaml`
 
 Mermaid files are visual projections only; do not treat them as the canonical source.
 
@@ -88,8 +87,8 @@ Mermaid files are visual projections only; do not treat them as the canonical so
 
 For each repository actually discovered:
 
-1. Add or update one record in `repositories/catalog.yaml`.
-2. Create or update `repositories/<repo-id>/CONTEXT.md` using the repository template.
+1. Add or update one record in `05-repositories/repository-catalog.yaml` (using `repository_type`: `gateway|orchestration|api-contract|domain-service|batch-job|db-migration|shared-library|frontend|infrastructure|other`).
+2. Create or update per-repository context using `_templates/repository.template.md` (or `_templates/repository-template/CONTEXT.md`).
 3. Record purpose, technology, build system, major modules, domain/service associations, provided/consumed contracts, events, data stores and deployment context where evidence exists.
 4. Record the repository path and commit SHA when available.
 5. Add nodes and relationships only when the relationship is supported by evidence.
@@ -145,17 +144,17 @@ If two sources conflict, document both sources, describe the conflict and leave 
 Create or update, as appropriate:
 
 1. `README.md` — purpose, navigation, workflows and governance summary.
-2. `_shared/architecture-overview.md`.
-3. `_shared/global-glossary.md`.
-4. `repositories/catalog.yaml`.
-5. Per-repository `CONTEXT.md` files for discovered repositories.
-6. Domain/service/job context documents for entities that are supported by evidence.
-7. `system-map/graph-schema.yaml`.
-8. `system-map/nodes.yaml`.
-9. `system-map/relationships.yaml`.
-10. Scoped Mermaid views under `system-map/views/`.
-11. `governance/` documents and quality rules.
-12. `coverage-report.md` describing what was and was not analyzed.
+2. `02-architecture/architecture-overview.md`.
+3. `01-project-overview/glossary.md`.
+4. `05-repositories/repository-catalog.yaml`.
+5. Per-repository context files for discovered repositories.
+6. Domain/component/job/migration context documents (`03-domains/`, `04-components/`, `07-data/`) supported by evidence.
+7. `10-system-map/graph-schema.yaml`.
+8. `10-system-map/nodes.yaml`.
+9. `10-system-map/relationships.yaml`.
+10. Scoped Mermaid views under `10-system-map/views/`.
+11. `00-governance/` documents and quality rules.
+12. `12-open-questions/` records for unknowns/assumptions and a coverage report describing what was and was not analyzed.
 
 Do not create every possible document merely to make the tree look complete. Create records only when there is evidence or an explicit request; otherwise leave the entity uncreated or mark a clearly identified draft.
 

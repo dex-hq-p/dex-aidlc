@@ -24,3 +24,13 @@ Recommended acceptance criteria format in `requirements.md`:
 - `WHEN [trigger/condition] THE SYSTEM SHALL [expected behavior]`
 - `WHILE [system state] THE SYSTEM SHALL [maintained behavior]`
 - `WHERE [feature/config] THE SYSTEM SHALL [specific behavior]`
+
+## 4. `.kiro/specs/` vs `notes/<TASK-ID>/`
+
+When starting a task, the AI asks where to store artifacts:
+
+| Location | Best For | Git Tracking |
+|---|---|---|
+| `.kiro/specs/<feature-name>/` | Shared, long-lived feature specs (`requirements.md`, `design.md`, `tasks.md`) reviewed in the repo | Tracked (commit when approved) |
+| `notes/<TASK-ID>/` | Task-scoped working notes (`01-analysis.md`, `02-solution.md`, `03-approval.md`, `04-push-log.md`) or offline fallback when not publishing to Confluence | Gitignored by default |
+

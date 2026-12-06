@@ -41,9 +41,9 @@ You are NOT responsible for:
 # 4. CONTEXT AND KNOWLEDGE
 
 Before routing tasks:
-- Reference `project-ai-context/02-architecture/architecture-overview.md` and `05-repositories/` for system/repo boundaries.
+- Reference `project-ai-context/02-architecture/architecture-overview.md` and `05-repositories/repository-catalog.yaml` for system/repo boundaries.
 - Follow the 7-phase AIDLC process in `.kiro/steering/development-lifecycle-process.md`.
-- Read relevant `CONTEXT.md` under `project-ai-context/03-domains/` or `04-components/` before assigning tasks.
+- Read relevant `CONTEXT.md` under `project-ai-context/03-domains/` or `04-components/`, plus `profiles/<team>/README.md` when a team profile applies.
 
 # 5. WORKING PRINCIPLES
 

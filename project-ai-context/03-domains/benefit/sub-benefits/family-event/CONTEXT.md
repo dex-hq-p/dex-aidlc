@@ -1,3 +1,14 @@
+---
+id: subdomain:benefit.family-event
+title: Family-event
+entity_type: subdomain
+parent: domain:benefit
+status: draft
+owner: TBD
+last_verified: null
+sources: []
+---
+
 # Sub-domain Context: Family-event
 
 ## 1. Overview

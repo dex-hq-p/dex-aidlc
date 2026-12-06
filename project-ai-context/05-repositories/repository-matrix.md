@@ -4,4 +4,4 @@
 |---|---|---|---|---|---|---|
 | No repositories confirmed | unknown | unknown | unknown | unknown | none | unknown |
 
-Populate this table only from `04-repositories/catalog.yaml`.
+Populate this table only from `05-repositories/repository-catalog.yaml`.

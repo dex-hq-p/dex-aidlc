@@ -1,15 +1,25 @@
 version: 1
 repositories: []
 
-# Example entry:
-# - id: repo:example
-#   name: example
-#   path: "[UNKNOWN]"
-#   description: "[ILLUSTRATIVE]"
-#   repository_type: application|library|contract|infrastructure|frontend|batch|other
-#   technologies: []
-#   components: []
+# Discovery & Inventory Schema (use one record per discovered Git repository):
+# - id: repo:<name>
+#   name: <actual-repo-name>
+#   repository_type: gateway|orchestration|api-contract|domain-service|batch-job|db-migration|shared-library|frontend|infrastructure|other
+#   description: "[TODO]"
+#   bounded_context: <domain:<name> or null>
 #   domains: []
+#   components: []
+#   technologies: []
 #   dependencies: []
-#   evidence: []
-#   status: unknown
+#   runtime: true|false
+#   deployment: independent|embedded|not-applicable|unknown
+#   path: <workspace-relative-path>
+#   remote: <URL>
+#   default_branch: <branch>
+#   commit_sha: <sha>
+#   lifecycle: active|maintenance|deprecated|unknown
+#   owner: <owner or TBD>
+#   evidence:
+#     - source_type: code|config|approved_doc|owner_confirmation
+#       source_ref: <path or document>
+#   status: verified|inferred|unknown

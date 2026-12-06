@@ -1,3 +1,13 @@
+---
+id: component:aggregation
+title: Aggregation (BFF)
+entity_type: service
+status: draft
+owner: TBD
+last_verified: null
+sources: []
+---
+
 # Service Context: Aggregation (BFF)
 
 ## 1. Role

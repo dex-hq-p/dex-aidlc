@@ -1,3 +1,14 @@
+---
+id: subdomain:benefit.childcare
+title: Childcare
+entity_type: subdomain
+parent: domain:benefit
+status: draft
+owner: TBD
+last_verified: null
+sources: []
+---
+
 # Sub-domain Context: Childcare
 
 ## 1. Overview

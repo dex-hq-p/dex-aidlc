@@ -1,3 +1,14 @@
+---
+id: component:jobs-benefit
+title: Jobs-Benefit
+entity_type: job
+domain: domain:benefit
+status: draft
+owner: TBD
+last_verified: null
+sources: []
+---
+
 # Job Context: Jobs-Benefit
 
 ## 1. Role

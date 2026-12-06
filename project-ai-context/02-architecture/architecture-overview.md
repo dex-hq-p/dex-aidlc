@@ -35,7 +35,7 @@ Summarize the system landscape so engineers and AI agents can understand the maj
 
 ## 5. Integration landscape
 
-Describe verified synchronous APIs, asynchronous events, batch exchanges and external integrations. Link each relationship to `system-map/relationships.yaml`.
+Describe verified synchronous APIs, asynchronous events, batch exchanges and external integrations. Link each relationship to `10-system-map/relationships.yaml`.
 
 ## 6. Data landscape
 
@@ -45,7 +45,7 @@ Describe verified synchronous APIs, asynchronous events, batch exchanges and ext
 
 ## 7. Deployment and environments
 
-Describe environments, deployment boundaries and relevant infrastructure. Link to `infrastructure/` records.
+Describe environments, deployment boundaries and relevant infrastructure. Link to `09-infrastructure/` records.
 
 ## 8. Key architectural constraints
 

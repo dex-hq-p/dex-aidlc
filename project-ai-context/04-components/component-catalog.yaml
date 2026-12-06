@@ -1,15 +1,22 @@
 version: 1
-components: []
+components:
+  - id: component:aggregation
+    name: Aggregation (BFF)
+    type: orchestration
+    responsibility: Orchestrate data across domains for Frontend consumers without owning core domain rules.
+    context_path: 04-components/aggregation/CONTEXT.md
+    domain: null
+    repositories: []
+    evidence: []
+    status: draft
+  - id: component:jobs-benefit
+    name: Jobs-Benefit
+    type: batch
+    responsibility: Scheduled batch jobs for Benefit domain (ExpireCouponJob, MonthlyChildcareJob).
+    context_path: 04-components/jobs-benefit/CONTEXT.md
+    domain: domain:benefit
+    repositories: []
+    evidence: []
+    status: draft
 
-# Example entry:
-# - id: component:example
-#   name: Example Component
-#   type: service|library|gateway|application|batch|frontend|other
-#   responsibility: "[ILLUSTRATIVE]"
-#   domain: domain:example
-#   repositories: [repo:example]
-#   runtime_interfaces: []
-#   data_stores: []
-#   deployment_units: []
-#   evidence: []
-#   status: unknown
+# Add discovered services, jobs, gateways, frontends, and be-library entries with verified repository links.

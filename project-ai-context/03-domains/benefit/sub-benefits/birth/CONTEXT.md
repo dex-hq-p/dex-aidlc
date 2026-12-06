@@ -1,3 +1,14 @@
+---
+id: subdomain:benefit.birth
+title: Birth
+entity_type: subdomain
+parent: domain:benefit
+status: draft
+owner: TBD
+last_verified: null
+sources: []
+---
+
 # Sub-domain Context: Birth
 
 ## 1. Overview

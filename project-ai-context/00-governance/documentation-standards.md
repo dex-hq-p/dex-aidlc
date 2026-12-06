@@ -34,8 +34,8 @@ Do not cite generated output or another AI summary as the primary source.
 
 ## Graph
 
-Canonical nodes and edges are defined in `07-system-map/nodes.yaml` and
-`07-system-map/relationships.yaml`. Mermaid views may be generated or curated from those records.
+Canonical nodes and edges are defined in `10-system-map/nodes.yaml` and
+`10-system-map/relationships.yaml`. Mermaid views may be generated or curated from those records.
 
 ## Documentation boundaries
 

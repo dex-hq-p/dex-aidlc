@@ -34,7 +34,7 @@ Describe major modules/packages. Avoid enumerating every class or method.
 
 ## 5. Domain and service association
 
-List stable IDs and cite evidence. Canonical edges belong in `system-map/relationships.yaml`.
+List stable IDs and cite evidence. Canonical edges belong in `10-system-map/relationships.yaml`.
 
 ## 6. Interfaces and dependencies
 

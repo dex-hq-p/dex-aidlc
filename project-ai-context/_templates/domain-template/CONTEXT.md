@@ -50,7 +50,7 @@ Summarize only high-level rules here. Detailed rules belong in `domain-rules.md`
 
 ## 8. Dependencies and interactions
 
-Describe business-level relationships. Record canonical typed edges in `system-map/relationships.yaml`.
+Describe business-level relationships. Record canonical typed edges in `10-system-map/relationships.yaml`.
 
 ## 9. KPIs and business constraints
 

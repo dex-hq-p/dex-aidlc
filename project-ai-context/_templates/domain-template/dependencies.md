@@ -1,6 +1,6 @@
 # <Domain Name> Dependencies
 
-This file explains why the domain depends on or interacts with other domains. The canonical machine-readable relationships remain in `system-map/relationships.yaml`.
+This file explains why the domain depends on or interacts with other domains. The canonical machine-readable relationships remain in `10-system-map/relationships.yaml`.
 
 | Related entity ID | Relationship | Reason / business interaction | Direction | Evidence | Status |
 |---|---|---|---|---|---|

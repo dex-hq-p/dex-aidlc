@@ -1,13 +1,18 @@
 version: 1
-domains: []
+domains:
+  - id: domain:benefit
+    name: Benefit
+    description: Employee benefit programs (birth, childcare, coupon, family-event). Design draft; verify against repositories.
+    context_path: 03-domains/benefit/CONTEXT.md
+    sub_domains:
+      - subdomain:benefit.birth
+      - subdomain:benefit.childcare
+      - subdomain:benefit.coupon
+      - subdomain:benefit.family-event
+    related_components:
+      - component:aggregation
+      - component:jobs-benefit
+    evidence: []
+    status: draft
 
-# Example entry:
-# - id: domain:example
-#   name: Example Domain
-#   description: "[ILLUSTRATIVE]"
-#   business_capabilities: []
-#   related_components: []
-#   business_rules: []
-#   domain_events: []
-#   evidence: []
-#   status: unknown
+# Add newly discovered domains (e.g., domain:wage, domain:tax, domain:attendance) with evidence.

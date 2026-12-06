@@ -1,3 +1,14 @@
+---
+id: subdomain:benefit.coupon
+title: Coupon
+entity_type: subdomain
+parent: domain:benefit
+status: draft
+owner: TBD
+last_verified: null
+sources: []
+---
+
 # Sub-domain Context: Coupon
 
 ## 1. Overview

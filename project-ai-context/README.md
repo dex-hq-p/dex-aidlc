@@ -57,7 +57,7 @@ project-ai-context/
 - Give every entity a stable ID (for example `domain:benefit`, `service:benefit-aggregation`, `repo:aggregation`).
 - Cite evidence for implementation and relationship claims.
 - Mark uncertain claims as `inferred` or `unknown`; do not present them as facts.
-- Update the canonical graph edge in `system-map/relationships.yaml` when adding or changing a relationship.
+- Update the canonical graph edge in `10-system-map/relationships.yaml` when adding or changing a relationship.
 - Record owner, status and verification metadata.
 - Follow `00-governance/change-management.md` before publishing changes.
 
