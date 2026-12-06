@@ -1,16 +1,16 @@
 # Orchestration Rules: Aggregation
 
-## Gọi dependency
+## Dependency Calls
 
-- Thiết kế yêu cầu cân nhắc gọi các domain song song khi độc lập; xác minh luồng gọi và giới hạn tài nguyên trong code hiện hành trước khi thay đổi.
-- Domain được nhắc đến: Benefit, Wage, Authen. Endpoint và schema chưa được ghi ở đây vì cần xác minh.
+- Design notes suggest calling independent domains in parallel; verify call flows and thread/resource limits in active code before editing.
+- Referenced domains: Benefit, Wage, Authen (endpoints/schemas unverified here).
 
-## Timeout, lỗi và fallback
+## Timeout, Error & Fallback
 
-- Timeout: cần xác minh theo cấu hình.
-- Retry: cần xác minh theo client và loại thao tác; không retry thao tác không idempotent nếu chưa đánh giá tác động.
-- Fallback: cần xác minh hành vi với từng dependency; không biến lỗi thành phản hồi thành công giả.
+- **Timeout:** Verify exact configured timeouts.
+- **Retry:** Verify per client and operation type; never retry non-idempotent operations without impact analysis.
+- **Fallback:** Verify per dependency; never mask failures as fake success responses.
 
 ## Observability
 
-- Duy trì trace/log để xác định dependency lỗi; không ghi token hoặc dữ liệu cá nhân nhạy cảm.
+- Preserve distributed traces/logs to pinpoint failing dependencies; never log tokens or PII.

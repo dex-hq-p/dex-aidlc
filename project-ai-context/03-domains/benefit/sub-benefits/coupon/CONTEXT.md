@@ -1,13 +1,13 @@
 # Sub-domain Context: Coupon
 
-## 1. Tổng quan
+## 1. Overview
 
-Quản lý mã giảm giá/voucher thuộc Benefit. Entity, vòng đời và API cụ thể cần đối chiếu với repo triển khai.
+Manages discount codes/vouchers within Benefit. Cross-check entity, lifecycle, and APIs against implementation repositories.
 
-## 2. Giao diện
+## 2. Interface
 
-- API được nhắc đến trong thiết kế: `/apply` (method, schema và phiên bản cần xác minh).
+- Design notes mention API `/apply` (verify HTTP method, schema, and version).
 
-## 3. Quy tắc
+## 3. Rules
 
-- Xem [rules.md](./rules.md), đặc biệt các lưu ý về cách lưu số tiền.
+- See [rules.md](./rules.md), especially monetary sign conventions.

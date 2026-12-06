@@ -6,74 +6,66 @@ inclusion: always
 
 ## 1. Purpose
 
-Thiết lập cơ chế kiểm soát tối cao của kỹ sư con người đối với việc bàn giao và đẩy dữ liệu ra bên ngoài (Git remote, Confluence space). Ngăn chặn tuyệt đối tình trạng AI Agent tự ý đưa mã nguồn chưa kiểm duyệt lên nhánh chung hoặc rò rỉ tài liệu nội bộ, bảo đảm tính toàn vẹn và an toàn của kho mã nguồn doanh nghiệp.
+Enforce strict human-in-the-loop control over external deliveries (Git remotes, Confluence pages) to prevent unreviewed code or sensitive internal docs from leaving local workspaces.
 
 ## 2. Scope
 
-- **Áp dụng cho:** Tất cả các Agent, đặc biệt là Task Coordinator, Backend Engineer, Frontend Engineer và DevOps Engineer.
-- **Phạm vi kỹ thuật:** Mọi thao tác tạo git commit, thực thi lệnh `git push`, tạo PR, và đẩy tài liệu qua Confluence MCP server.
-- **Loại trừ:** Các thao tác lưu trữ file cục bộ trong thư mục nội bộ `notes/<TASK-ID>/`.
-- **Quan hệ phụ thuộc:** Tích hợp trực tiếp với Kiro PreToolUse Hook tại `.kiro/hooks/before-git-push.json` và script thẩm định `.kiro/hooks/require_push_approval.py`.
+- **Applies to:** All agents, especially Task Coordinator, Backend, Frontend, Full-Stack, and DevOps Engineers.
+- **Covers:** `git commit`, `git push`, PR creation, and Confluence MCP publishing.
+- **Excludes:** Local artifact storage inside the user-selected folder (e.g., `notes/<TASK-ID>/`).
+- **Dependencies:** Enforced by `.kiro/hooks/before-git-push.json` and `.kiro/hooks/require_push_approval.py`.
 
 ## 3. Context
 
-Trong quá trình phát triển tự động hóa, nguy cơ lớn nhất là việc agent tự động đẩy mã lỗi hoặc cấu hình nguy hiểm lên repository mà kỹ sư chưa kịp rà soát. Do đó, hệ thống cài đặt cơ chế "Push Gate" 2 lớp: lớp thỏa thuận bằng ngôn ngữ giao tiếp và lớp khóa cứng bằng script kỹ thuật (Python Hook chặn tool execution).
+To prevent unauthorized pushes, delivery uses a 2-layer Push Gate: explicit interactive approval (asked in Vietnamese) plus a technical Python `PreToolUse` hook validating a single-use local approval token.
 
 ## 4. Principles
 
-- **Separation of Permissions:** Quyền tạo commit và quyền thực thi `git push` là hai quyền hoàn toàn tách biệt; được phép commit không đồng nghĩa được phép push.
-- **Explicit Destination Required:** Mọi sự phê duyệt phải gắn liền với đích đến cụ thể (remote, branch cho Git; không gian, topic cho Confluence).
-- **Time-Bound Single-Use Token:** Phê duyệt push chỉ có giá trị sử dụng một lần và có thời hạn hiệu lực tối đa 10 phút.
-- **No Blanket Approval:** Phê duyệt chỉ có giá trị cho đúng Task ID hiện tại, không tự động suy diễn sang các lần push tiếp theo hoặc task khác.
+- **Separation of Permissions:** `git commit` approval and `git push` approval are strictly separate; commit permission NEVER implies push permission.
+- **Explicit Destination Required:** Every approval binds to an exact destination (`remote` + `branch` for Git; Space Key + Page Title/URL for Confluence).
+- **Time-Bound Single-Use Token:** Push approval markers are valid once and expire within 10 minutes.
+- **No Blanket Approval:** Approvals never carry over across tasks, branches, or subsequent pushes.
 
 ## 5. Rules and Standards
 
-### 5.1 Quản trị Đẩy Tài liệu (Confluence Publishing)
+### 5.1 Confluence Publishing
 
-- **MUST:** Khi tài liệu phân tích hoặc giải pháp hoàn tất, Agent phải hỏi người dùng theo mẫu:
-  > *"Tài liệu đã sẵn sàng. Bạn có muốn push lên Confluent không? Nếu có, vui lòng cung cấp link/topic và xác nhận cho phép push. Nếu không, tôi sẽ lưu note offline theo Task ID."*
-- **MUST NOT:** Kích hoạt Confluence MCP server khi người dùng chưa đồng ý rõ ràng hoặc chưa cung cấp link/topic đích cụ thể.
-- **MUST:** Mặc định lưu trữ tài liệu dưới dạng offline note tại `notes/<TASK-ID>/` nếu người dùng từ chối, chưa phản hồi hoặc chưa cấu hình MCP.
+- **MUST:** After the user confirms analysis/docs are ready, ask (in Vietnamese):
+  - Whether to publish to Confluence.
+  - Which template in `.kiro/templates/confluence/` to use (or no template).
+  - Exact Space Key, Page Title (or target URL), and explicit publish approval.
+- **MUST NOT:** Call Confluence MCP without explicit consent and concrete target metadata.
+- **MUST:** Keep docs offline in the user-selected folder (default suggestion: `notes/<TASK-ID>/`) if declined, unanswered, or MCP is unconfigured.
 
-### 5.2 Quản trị Đẩy Mã nguồn (Git Commit & Push)
+### 5.2 Git Commit & Push Control
 
-- **MUST:** Khi hoàn thành code và kiểm thử, Agent phải hỏi người dùng theo mẫu:
-  > *"Code đã hoàn thiện. Bạn có muốn tôi tạo commit và push không? Nếu có, vui lòng xác nhận quyền tạo commit, remote/branch đích và quyền chạy `git push`."*
-- **MUST:** Yêu cầu người dùng xác nhận đủ 3 yếu tố trước khi push:
-  1. Quyền tạo commit cho diff hiện tại.
-  2. Tên remote và branch đích cụ thể (ví dụ: `origin feature/BENEFIT-102-childcare`).
-  3. Quyền thực thi lệnh `git push`.
-- **MUST:** Chỉ tạo file đánh dấu phê duyệt tạm thời `.kiro/local/push-approval.json` sau khi đã nhận đủ xác nhận tường minh từ người dùng. File này bắt buộc chứa:
-  - `task_id`: Mã định danh task.
-  - `approved_by`: Định danh người phê duyệt (lấy từ thông tin người dùng cung cấp).
-  - `approved_at`: Thời điểm phê duyệt (ISO-8601).
-  - `expires_at`: Thời điểm hết hạn (tối đa 10 phút kể từ lúc duyệt).
-  - `remote`: Tên remote đích.
-  - `branch`: Tên branch đích.
-- **MUST NOT:** Chạy lệnh `git push` nếu thiếu marker hoặc nội dung marker không khớp chính xác với remote/branch của câu lệnh.
+- **MUST:** After implementation and review pass, ask the user (in Vietnamese) separately for:
+  1. Permission to create `git commit` for the reviewed diff.
+  2. Exact target `remote` and `branch` (e.g., `origin feature/BENEFIT-102-childcare`).
+  3. Explicit permission to execute `git push`.
+- **MUST:** Create `.kiro/local/push-approval.json` ONLY after receiving all 3 confirmations, containing:
+  - `task_id`, `approved_by` (from user), `approved_at` (ISO-8601 UTC), `expires_at` (ISO-8601 UTC, `<= approved_at + 10m`), `remote`, `branch`.
+- **MUST NOT:** Run `git push` without a valid matching marker.
 
-### 5.3 Lưu vết và Bảo mật Audit Trail
+### 5.3 Audit Trail
 
-- **MUST:** Ghi nhận nhật ký phê duyệt vào `notes/<TASK-ID>/03-approval.md` và nhật ký push vào `notes/<TASK-ID>/04-push-log.md`.
-- **MUST NOT:** Lưu trữ token truy cập, mật khẩu git, hay credential trong file nhật ký phê duyệt.
+- **MUST:** Record approval decisions (`03-approval.md`) and delivery logs (`04-push-log.md` / `06-push-log.md`) in the user-selected storage folder.
+- **MUST NOT:** Store git credentials, tokens, or raw secrets in audit files.
 
 ## 6. Implementation Guidelines
 
-- **Trình tự thực thi an toàn của Agent:**
-  1. Trình bày bảng tổng hợp thay đổi mã nguồn (`git diff --stat`) và kết quả chạy test.
-  2. Gửi lời nhắc xin quyền commit và push riêng biệt.
-  3. Khi nhận được phê duyệt kèm remote/branch đích $\rightarrow$ Tạo file `.kiro/local/push-approval.json`.
-  4. Thực hiện commit các thay đổi đã được rà soát.
-  5. Gọi lệnh `git push <remote> <branch>` (Hook Python sẽ tự động kiểm tra marker, cho phép chạy và hủy marker ngay lập tức).
-  6. Kiểm tra mã thoát của lệnh và báo cáo commit hash thực tế về cho người dùng.
+1. Present `git diff --stat` and actual test results.
+2. Ask separately for commit and push permissions (in Vietnamese).
+3. Upon explicit approval with `remote` and `branch`, create `.kiro/local/push-approval.json`.
+4. Execute `git commit`.
+5. Execute exact `git push <remote> <branch>` (do NOT pass flags like `-u` or `-C` — `require_push_approval.py` strictly requires 4 tokens; the hook verifies and unlinks the marker atomically).
+6. Verify exit code `0` and report actual `git rev-parse HEAD` hash.
 
 ## 7. Examples
 
 ### 7.1 Good Example
 
 ```bash
-# Trình tự lệnh chuẩn sau khi nhận được sự đồng thuận của kỹ sư:
-# 1. Tạo marker cục bộ tạm thời:
 cat <<EOF > .kiro/local/push-approval.json
 {
   "task_id": "BENEFIT-102",
@@ -84,39 +76,36 @@ cat <<EOF > .kiro/local/push-approval.json
   "branch": "feature/BENEFIT-102-childcare"
 }
 EOF
-
-# 2. Thực thi lệnh push chính xác:
 git push origin feature/BENEFIT-102-childcare
 ```
-*Giải thích:* Marker có đầy đủ thông số kiểm duyệt, khớp với câu lệnh push và thời hạn hiệu lực hợp lệ dưới 10 phút.
+*Why:* Single-use marker matches exact remote/branch and expires in 10 minutes.
 
 ### 7.2 Bad Example
 
 ```bash
-# Vi phạm nghiêm trọng:
 git push origin main
-# hoặc
 git push --force origin feature/BENEFIT-102
 ```
-*Giải thích:* Cố tình push thẳng vào nhánh chính `main`, sử dụng cờ ép buộc `--force` khi chưa có phê duyệt đặc biệt và không tạo marker hợp lệ (sẽ bị hook `require_push_approval.py` chặn đứng với mã lỗi 2).
+*Why:* Unapproved push / `--force` flag — blocked with exit code `2` by `require_push_approval.py`.
 
 ## 8. Constraints and Restrictions
 
-- Tuyệt đối cấm sử dụng cờ `--force` hoặc `--delete` trong lệnh `git push`.
-- Không sử dụng sự phê duyệt cho Confluent để suy diễn thành quyền push Git hoặc ngược lại.
-- Nếu lệnh push thất bại hoặc marker hết hạn, Agent không được tự ý tạo lại marker mới nếu không có sự xác nhận lại từ người dùng.
+- NEVER use `git push --force` or `git push --delete`.
+- NEVER infer Git push permission from Confluence publish approval (or vice versa).
+- If a push fails or the marker expires, ask the user again before creating a new marker.
 
 ## 9. Validation Checklist
 
-- [ ] Lời nhắc xin quyền phân định rõ giữa quyền tạo commit và quyền push.
-- [ ] Tên remote và branch đích đã được xác nhận chính xác trước khi thực thi.
-- [ ] File marker `.kiro/local/push-approval.json` có thời hạn `expires_at` không quá 10 phút.
-- [ ] Hook `require_push_approval.py` đã xác thực và tự động dọn dẹp file marker sau khi chạy.
-- [ ] Kết quả push và commit hash thực tế đã được ghi vào `notes/<TASK-ID>/04-push-log.md`.
+- [ ] Commit and push permissions requested separately.
+- [ ] Exact `remote` and `branch` confirmed before creating marker.
+- [ ] `.kiro/local/push-approval.json` TTL <= 10 minutes.
+- [ ] `require_push_approval.py` validated and consumed marker.
+- [ ] Actual commit hash and destination logged in push log.
 
 ## 10. References
 
 - [before-git-push.json](../hooks/before-git-push.json)
 - [require_push_approval.py](../hooks/require_push_approval.py)
-- [05-push-code.md](../workflows/new-feature/05-push-code.md)
+- [new-feature.workflow.yaml](../workflows/new-feature/new-feature.workflow.yaml)
+- [approval-protocol.md](../workflows/_shared/approval-protocol.md)
 - [global-operating-rules.md](./global-operating-rules.md)

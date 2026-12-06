@@ -6,8 +6,10 @@ description: >
   with regression testing, review, and deliver.
 
 inputs:
-  task_id: string    # Identifier of the refactoring task (e.g., DEX‑123)
-  output_dir: string # Directory where step artifacts will be written
+  task_id: string           # Identifier of the refactoring task (e.g., DEX‑123)
+  task_input: prompt        # Text description, screenshot/diagram, or verbal task context
+  analysis_template: string # Template in .kiro/templates/analysis/ or "none" (ask user if empty)
+  output_dir: string        # Where to save work steps & docs (ask user; e.g., notes/<TASK-ID>/)
 
 steps:
   # -------------------------------------------------
@@ -17,8 +19,12 @@ steps:
     id: analyze_current
     agent: wf-planner
     prompt: |
-      Analyze the current state of the code targeted for refactoring.
+      Analyze the current state of the code targeted for refactoring (from text, images, or verbal context).
       • Task ID: {{task_id}}
+      • Input: {{task_input}}
+      • Confirm with user:
+        1. Which template in `.kiro/templates/analysis/` to use (currently: {{analysis_template}}), or "none".
+        2. Where to save step artifacts (currently: {{output_dir}}).
       • Load domain context from project-ai-context/ following context-loading-protocol.
       • Identify code smells, complexity hotspots, duplication, and coupling issues.
       • Scan existing test coverage for the affected areas.
@@ -29,13 +35,18 @@ steps:
       analysis_report: "{{output_dir}}/01-analysis.md"
 
   # -------------------------------------------------
-  # STEP 2 – PROPOSE REFACTORING STRATEGY
+  # STEP 2 – PROPOSE REFACTORING STRATEGY & CODE-EDIT PREVIEW
   # -------------------------------------------------
   - type: step
     id: propose_refactoring
     agent: wf-design
     prompt: |
-      Based on the analysis, propose a refactoring strategy.
+      Once the user confirms the analysis is solid, ask whether to publish to Confluence
+      (and which template in `.kiro/templates/confluence/` or "none").
+
+      Based on the analysis, propose a refactoring strategy including an
+      **Exact Code-Edit Preview** (files, methods/blocks, current -> planned change)
+      so the user can review exact edits BEFORE any source file is modified.
 
       Current state analysis:
       {{analyze_current.output}}
@@ -43,6 +54,7 @@ steps:
       Include:
       • Specific refactoring patterns to apply (Extract Method, Strategy, etc.)
       • Step-by-step transformation plan (smallest safe increments)
+      • Exact files and code sections to modify
       • Impact analysis: affected services, APIs, and consumers
       • Backward compatibility strategy (Expand/Contract if needed)
       • Risk assessment and rollback plan
@@ -61,18 +73,19 @@ steps:
     id: checkpoint_approve
     agent: wf-planner
     prompt: |
-      Present the refactoring strategy to the owner and request explicit approval.
+      Present the refactoring strategy and exact Code-Edit Preview (files + code sections
+      to modify) to the owner and request explicit review and approval.
 
       Refactoring proposal:
       {{propose_refactoring.output}}
 
       Display a clear summary including:
       • Task ID: {{task_id}}
-      • What will change (structure) vs what will NOT change (behavior)
+      • What will change (structure & exact code sections) vs what will NOT change (behavior)
       • Risk level and mitigation plan
       • Request explicit "APPROVED" confirmation from the engineer
 
-      IMPORTANT: Do NOT proceed without explicit human approval.
+      IMPORTANT: Do NOT edit source code without explicit human review & approval.
       When approved, write a confirmation note to {{output_dir}}/03-approval.md.
     artifacts:
       approval_note: "{{output_dir}}/03-approval.md"

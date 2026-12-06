@@ -1,15 +1,23 @@
 # Solution — [TASK-ID]
 
-## Đề xuất
+## Proposal
 
-## Files/layers dự kiến
+## Planned Files & Layers
 
-## Pattern và lý do
+## Code-Edit Preview (Review Before Editing Code)
 
-## Trade-offs / rủi ro
+> List every file, method/block, current behavior, and exact planned change so the developer can review **before** modifying source code.
 
-## Compatibility, data và rollout
+| File | Method / Location | Current | Planned Change |
+|---|---|---|---|
+| `[path/to/file]` | `[method/block]` | `[current behavior]` | `[exact change]` |
 
-## Test/verification
+## Patterns & Rationale
 
-## Cần developer quyết định
+## Trade-offs & Risks
+
+## Compatibility, Data & Rollout
+
+## Test / Verification Plan
+
+## Open Decisions for Developer

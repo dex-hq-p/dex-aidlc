@@ -1,3 +1,3 @@
 # Team HR Profile
 
-Profile khởi tạo cho team HR. Bổ sung owner, context path, service/domain sở hữu và quy ước đã được team xác nhận. Không lưu PII nhân viên, credential hoặc thông tin production.
+Starter profile for Team HR. Document owner, context paths, owned domains/services (e.g., `benefit`, `attendance`), and team-verified conventions. Never store employee PII, credentials, or production data.

@@ -1,6 +1,6 @@
 # SonarQube Integration
 
-- Cấu hình server/project/token ngoài repo.
-- Hỏi developer trước khi chạy scan; xác nhận phạm vi và dữ liệu được gửi.
-- Không đặt token trong URL, file tracked hoặc shell command history.
-- Ghi version, scope và kết quả thực tế; không khẳng định pass khi chưa chạy.
+- Keep server URL, project keys, and tokens outside the repository.
+- Ask the developer for explicit consent before running a scan and confirm scope/data sent.
+- Never place tokens in URLs, tracked files, or shell history.
+- Report actual version, scope, and results; never claim pass without execution evidence.

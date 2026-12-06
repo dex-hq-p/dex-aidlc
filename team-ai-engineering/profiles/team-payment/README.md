@@ -1,3 +1,3 @@
 # Team Payment Profile
 
-Profile khởi tạo cho team Payment. Bổ sung owner, context path, service/domain sở hữu và quy ước đã được team xác nhận. Không lưu cardholder data, credential hoặc thông tin production.
+Starter profile for Team Payment. Document owner, context paths, owned domains/services (e.g., `wage`, `tax`), and team-verified conventions. Never store cardholder data, credentials, or production data.

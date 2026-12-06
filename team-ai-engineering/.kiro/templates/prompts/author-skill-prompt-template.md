@@ -1,6 +1,6 @@
-# Prompt Template: Thiết kế và Tạo Kiro Agent Skill
+# Prompt Template: Design & Create Kiro Agent Skill
 
-> **Hướng dẫn sử dụng:** Sao chép nội dung prompt dưới đây, điền các giá trị vào các biến `{{...}}` theo yêu cầu kỹ năng chuyên môn cần đóng gói, sau đó gửi cho AI (hoặc Kiro Skill Architect) để tạo ra một gói Skill hoàn chỉnh, có cấu trúc chuẩn Kiro.
+> **Usage:** Copy the prompt below, fill in `{{...}}` placeholders, and send to a Kiro Skill Architect to create a compliant Skill package.
 
 ---
 

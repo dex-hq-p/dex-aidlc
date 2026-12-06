@@ -1,11 +1,11 @@
 # Rules: Birth
 
-## Quy tắc nghiệp vụ
+## Business Rules
 
-- Thiết kế được cung cấp nêu hạn mức 3 triệu/con. Cần xác minh đơn vị tiền tệ, điều kiện đủ tiêu chuẩn, thời điểm áp dụng và phiên bản chính sách trước khi dùng làm căn cứ triển khai.
+- Design notes mention a 3,000,000 VND/child cap. Verify currency unit, eligibility rules, effective date, and policy version before using as implementation truth.
 
-## Trạng thái cần xác minh
+## Unverified Items
 
-- Entity và luồng xử lý `BirthRecord`.
-- Hợp đồng API `/submit`.
-- Cách tính hạn mức và xử lý trường hợp nhiều con.
+- `BirthRecord` entity and processing flow.
+- `/submit` API contract.
+- Cap calculation and multi-child handling.

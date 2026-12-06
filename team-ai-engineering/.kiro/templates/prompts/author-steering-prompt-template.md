@@ -1,6 +1,6 @@
-# Prompt Template: Tạo hoặc Cập nhật Kiro Steering File
+# Prompt Template: Create or Update Kiro Steering File
 
-> **Hướng dẫn sử dụng:** Sao chép nội dung prompt dưới đây, điền các giá trị trong dấu ngoặc nhọn `{{...}}` theo nhu cầu cụ thể của bạn, và gửi cho AI Agent (hoặc nạp vào workflow/subagent) để tạo mới hoặc cập nhật một Steering File chuẩn Kiro.
+> **Usage:** Copy the prompt below, fill in `{{...}}` placeholders, and send to an AI Agent to create or update a Kiro Steering File.
 
 ---
 

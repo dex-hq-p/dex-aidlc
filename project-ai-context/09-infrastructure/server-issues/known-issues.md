@@ -1,7 +1,7 @@
 # Known Server Issues
 
-Danh sách tra cứu nhanh các sự cố đã xác minh. Thêm một mục ngắn khi có runbook mới; không ghi secret hoặc dữ liệu production nhạy cảm.
+Quick lookup index for verified incidents. Add a short entry whenever a new runbook is created; never record secrets or sensitive production data.
 
-| Sự cố | Tóm tắt | Runbook |
+| Incident | Summary | Runbook |
 |---|---|---|
-| Chưa có | Chưa có sự cố được xác minh | — |
+| None | No verified incidents yet | — |

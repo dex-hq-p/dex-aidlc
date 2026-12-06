@@ -1,10 +1,10 @@
 # Sub-domain Context: Childcare
 
-## 1. Tổng quan
+## 1. Overview
 
-Phạm vi hỗ trợ gửi trẻ trong Benefit. Entity, nguồn dữ liệu và API cụ thể cần xác minh trong repo triển khai.
+Childcare allowance scope within Benefit. Verify exact entities, data sources, and APIs in implementation repositories.
 
-## 2. Quy tắc
+## 2. Rules
 
-- Xem [rules.md](./rules.md).
-- Job tính hạn mức hàng tháng được nhắc đến trong [Jobs-Benefit](../../../../04-components/jobs-benefit/CONTEXT.md); xác minh contract và ownership trước khi sửa.
+- See [rules.md](./rules.md).
+- Monthly allowance calculation job is noted in [Jobs-Benefit](../../../../04-components/jobs-benefit/CONTEXT.md); verify contract and ownership before editing.

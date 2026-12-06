@@ -1,9 +1,9 @@
 # Rules: Family-event
 
-## Quy tắc nghiệp vụ
+## Business Rules
 
-- <Bổ sung sau khi xác minh quy tắc kết hôn, tang chế và các trường hợp liên quan.>
+- `<Populate after verifying marriage, bereavement, and related event rules.>`
 
-## Trạng thái cần xác minh
+## Unverified Items
 
-- Điều kiện eligibility, hồ sơ, hạn mức, thời hạn và cách xử lý ngoại lệ.
+- Eligibility, required documents, allowance caps, deadlines, and exception handling.

@@ -1,6 +1,6 @@
-# Prompt Template: Thiết kế và Tạo Kiro Hook Configuration
+# Prompt Template: Design & Create Kiro Hook Configuration
 
-> **Hướng dẫn sử dụng:** Sao chép nội dung prompt dưới đây, điền các giá trị vào các biến `{{...}}` theo nhu cầu tự động hóa mong muốn, sau đó gửi cho AI (hoặc Kiro Automation Engineer) để tạo ra một file cấu hình Hook chuẩn Kiro Hooks v1.
+> **Usage:** Copy the prompt below, fill in `{{...}}` placeholders, and send to an AI Automation Engineer to generate a Kiro Hooks v1 JSON config.
 
 ---
 
@@ -39,10 +39,10 @@ Before creating the Hook:
 1. Inspect the workspace structure and existing files in `.kiro/hooks/`.
 2. Understand the exact automation flow and verify that no duplicate hook exists.
 3. Identify the narrowest appropriate Kiro trigger:
-   - `PreToolUse`: Chặn hoặc thẩm định TRƯỚC KHI một công cụ (shell, write, read) được thực thi.
-   - `PostToolUse`: Phản hồi hoặc dọn dẹp SAU KHI một công cụ thực thi xong.
-   - `PostFileSave`: Kích hoạt tự động ngay sau khi một tệp tin mã nguồn được lưu.
-   - `Stop`: Kích hoạt khi agent hoàn thành phiên làm việc hoặc bị dừng.
+   - `PreToolUse`: Block or validate BEFORE a tool (`shell`, `write`, `read`) executes.
+   - `PostToolUse`: React or clean up AFTER a tool executes.
+   - `PostFileSave`: Trigger automatically right after a source file is saved.
+   - `Stop`: Trigger when an agent completes or stops a session.
 4. Determine the Action Type:
    - Choose `command` for deterministic, programmatic, non-AI automations (linters, test scripts, security gates).
    - Choose `agent` for AI reasoning, context checks, or reminder prompts to the active agent.
@@ -81,13 +81,13 @@ Create the JSON configuration file using the standard schema:
       "action": {
         "type": "{{ACTION_TYPE}}",
         {{#if ACTION_TYPE == "command"}}
-        "command": "{{COMMAND_STRING}}",
-        "timeout": {{TIMEOUT_SECONDS}}
+        "command": "{{COMMAND_STRING}}"
         {{/if}}
         {{#if ACTION_TYPE == "agent"}}
         "prompt": "{{AGENT_PROMPT_INSTRUCTION}}"
         {{/if}}
-      }
+      }{{#if ACTION_TYPE == "command"}},
+      "timeout": {{TIMEOUT_SECONDS}}{{/if}}
     }
   ]
 }

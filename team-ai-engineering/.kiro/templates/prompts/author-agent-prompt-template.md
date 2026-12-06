@@ -1,6 +1,6 @@
-# Prompt Template: Thiết kế và Tạo Kiro Custom Agent
+# Prompt Template: Design & Create Kiro Custom Agent
 
-> **Hướng dẫn sử dụng:** Sao chép toàn bộ nội dung trong khung code dưới đây, điền các giá trị vào các biến `{{...}}` theo yêu cầu vai trò mong muốn, sau đó gửi cho AI Agent Architect (hoặc dùng làm system prompt cho subagent thiết kế agent) để tạo ra một Kiro Custom Agent hoàn chỉnh, sẵn sàng đưa vào vận hành.
+> **Usage:** Copy the prompt below, fill in `{{...}}` placeholders, and send to an AI Agent Architect to create a production-ready Kiro Custom Agent.
 
 ---
 
@@ -30,7 +30,7 @@ Your task is to analyze the requested role and create a production-ready Custom 
 
 Before creating the Agent:
 1. Analyze the existing repository structure and `.kiro/` layout.
-2. Read the official Agent Template at `.kiro/templates/agent-template.md` (or `templates/agent-template.md`).
+2. Read the official Agent Template at `.kiro/templates/agent-template.md`.
 3. Inspect existing Custom Agents in `.kiro/agents/` to maintain architectural consistency.
 4. Inspect relevant Steering Files in `.kiro/steering/` to identify mandatory guardrails.
 5. Identify existing Skills in `.kiro/skills/` and verify their exact relative paths.

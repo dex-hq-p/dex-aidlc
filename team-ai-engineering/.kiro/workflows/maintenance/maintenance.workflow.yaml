@@ -6,8 +6,10 @@ description: >
   and hand off according to push policy.
 
 inputs:
-  task_id: string    # Identifier of the maintenance task (e.g., DEX-123)
-  output_dir: string # Directory where all generated reports will be stored
+  task_id: string           # Identifier of the maintenance task (e.g., DEX-123)
+  task_input: prompt        # Text description, screenshot/logs, or verbal task context
+  analysis_template: string # Template in .kiro/templates/analysis/ or "none" (ask user if empty)
+  output_dir: string        # Where to save work steps & reports (ask user; e.g., notes/<TASK-ID>/)
 
 steps:
   # -------------------------------------------------
@@ -17,8 +19,12 @@ steps:
     id: discover_context
     agent: wf-planner
     prompt: |
-      Gather all relevant information for the maintenance task.
+      Gather all relevant information for the maintenance task (text, images/screenshots, logs, or verbal context).
       • Task ID: {{task_id}}
+      • Input: {{task_input}}
+      • Confirm with user:
+        1. Which template in `.kiro/templates/analysis/` to use (currently: {{analysis_template}}), or "none".
+        2. Where to save step artifacts (currently: {{output_dir}}).
       • Symptoms, expected behavior, and observed behavior.
       • Load domain context from project-ai-context/ following context-loading-protocol.
       Write a concise context report to {{output_dir}}/01-context.md.
@@ -45,11 +51,13 @@ steps:
       4. Distinguish confirmed root cause from hypotheses.
 
       Produce a structured analysis report at {{output_dir}}/02-cause-analysis.md.
+      Once user confirms the analysis is solid, ask whether to publish to Confluence
+      (and which template in `.kiro/templates/confluence/` or "none").
     artifacts:
       cause_report: "{{output_dir}}/02-cause-analysis.md"
 
   # -------------------------------------------------
-  # STEP 3 – PROPOSE MINIMAL FIX
+  # STEP 3 – PROPOSE MINIMAL FIX & CODE-EDIT PREVIEW
   # -------------------------------------------------
   - type: step
     id: propose_fix
@@ -62,7 +70,8 @@ steps:
       {{analyze_cause.output}}
 
       Include:
-      • Exact changes needed (files, methods, logic)
+      • Exact Code-Edit Preview (files, methods/lines, current code -> planned change)
+        for user review BEFORE modifying source files
       • Backward compatibility assessment
       • Regression risk analysis
       • Testing strategy for the fix
@@ -78,7 +87,8 @@ steps:
     id: request_approval
     agent: wf-planner
     prompt: |
-      Present the proposed fix to the owner and request explicit approval.
+      Present the proposed fix and exact Code-Edit Preview (files + code sections
+      to modify) to the owner and request explicit review and approval.
 
       Proposed fix:
       {{propose_fix.output}}
@@ -86,10 +96,11 @@ steps:
       Display a clear summary including:
       • Task ID: {{task_id}}
       • Root cause summary
-      • Proposed fix and its impact
+      • Exact files and code sections to be modified
+      • Impact and risks
       • Request explicit "APPROVED" confirmation from the engineer
 
-      IMPORTANT: Do NOT proceed without explicit human approval.
+      IMPORTANT: Do NOT edit source code without explicit human review & approval.
       When approved, write a confirmation note to {{output_dir}}/04-approval.md.
     artifacts:
       approval_note: "{{output_dir}}/04-approval.md"

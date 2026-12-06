@@ -1,5 +1,5 @@
 # DevOps Pipeline Context
 
-Đặt context và runbook cho Kubernetes, Bitbucket Pipeline, Nginx và cấu hình triển khai tại đây. Dùng [runbook template](../../_templates/infrastructure-template/runbook-template.md).
+Store context and runbooks for Kubernetes, Bitbucket Pipelines, Nginx, and deployment configs here using [runbook template](../../_templates/infrastructure-template/runbook-template.md).
 
-Chưa có cấu hình cluster/pipeline cụ thể được xác minh trong context hiện tại. Không suy diễn resource limit, lịch chạy hoặc trạng thái runtime.
+No verified cluster or pipeline configurations are recorded yet. Never infer resource limits, schedules, or runtime states.

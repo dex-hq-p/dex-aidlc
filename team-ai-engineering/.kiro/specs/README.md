@@ -1,36 +1,26 @@
 # Kiro Specifications (Spec-Driven Development)
 
-Thư mục này là nơi lưu trữ các bộ tài liệu đặc tả kỹ thuật theo phương pháp **Spec-Driven Development (SDD)** của Kiro IDE.
+Storage for Kiro **Spec-Driven Development (SDD)** feature specifications.
 
----
+## 1. Feature Spec Layout
 
-## 1. Cấu trúc một Feature Spec
-
-Mỗi tính năng hoặc bản vá lỗi được tổ chức trong một thư mục con: `.kiro/specs/<feature-name>/`:
+Organize each feature or bugfix under `.kiro/specs/<feature-name>/`:
 
 ```text
 .kiro/specs/<feature-name>/
-├── requirements.md   # Yêu cầu chức năng viết theo cú pháp EARS (hoặc bugfix.md)
-├── design.md         # Bản thiết kế kiến trúc chi tiết, components, API contracts
-└── tasks.md          # Danh sách tác vụ thực thi tuần tự hoặc song song (parallel waves)
+├── requirements.md   # EARS-formatted requirements (or bugfix.md)
+├── design.md         # Architecture, components, API contracts
+└── tasks.md          # Sequential or parallel implementation tasks
 ```
 
----
+## 2. Supported Workflows
 
-## 2. Quy trình làm việc (Supported Workflows)
+1. **Requirements-First:** `requirements.md` -> `design.md` -> `tasks.md` -> Implementation.
+2. **Design-First:** `design.md` -> `requirements.md` -> `tasks.md` -> Implementation (when strict architectural constraints apply).
 
-1. **Requirements-First Workflow:**
-   * Phù hợp cho tính năng mới.
-   * `requirements.md` $\rightarrow$ `design.md` $\rightarrow$ `tasks.md` $\rightarrow$ Kích hoạt Agents thực thi code.
-2. **Design-First Workflow:**
-   * Phù hợp khi hệ thống có ràng buộc kỹ thuật cứng hoặc bắt đầu từ kiến trúc có sẵn.
-   * `design.md` $\rightarrow$ `requirements.md` $\rightarrow$ `tasks.md` $\rightarrow$ Kích hoạt Agents thực thi code.
+## 3. EARS Syntax
 
----
-
-## 3. Cú pháp EARS trong `requirements.md`
-
-Các tiêu chí chấp thuận (Acceptance Criteria) được khuyến nghị viết theo cú pháp chuẩn EARS:
-- `WHEN [sự kiện/điều kiện kích hoạt] THE SYSTEM SHALL [hành vi mong đợi]`
-- `WHILE [trạng thái hệ thống] THE SYSTEM SHALL [hành vi duy trì]`
-- `WHERE [tính năng được cấu hình] THE SYSTEM SHALL [hành vi đặc thù]`
+Recommended acceptance criteria format in `requirements.md`:
+- `WHEN [trigger/condition] THE SYSTEM SHALL [expected behavior]`
+- `WHILE [system state] THE SYSTEM SHALL [maintained behavior]`
+- `WHERE [feature/config] THE SYSTEM SHALL [specific behavior]`

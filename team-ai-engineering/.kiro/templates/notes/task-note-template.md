@@ -1,20 +1,21 @@
 # Task Note — [TASK-ID]
 
 - **Status:** [ANALYSIS | PROPOSED | APPROVED | IMPLEMENTED | VERIFIED | BLOCKED]
-- **Updated:** [thời gian thực tế]
+- **Updated:** [Actual timestamp]
+- **Storage path:** [User-selected directory]
 
 ## Analysis
 
-## Solution
+## Solution & Code-Edit Preview
 
-## Approval / decisions
+## Approval / Decisions
 
-## Changed files
+## Changed Files
 
-## Tests and results
+## Tests and Results
 
-## Delivery / push log
+## Delivery / Push Log
 
-## Open questions
+## Open Questions
 
-> Không ghi secret, token, PII hoặc log chưa được làm sạch.
+> Never record secrets, tokens, PII, or unsanitized logs.

@@ -2,13 +2,14 @@
   "version": "v1",
   "hooks": [
     {
-      "name": "ESLint after React file save",
-      "description": "Run the workspace ESLint fix command for changed React files; configure the command for the consuming repository.",
+      "name": "ESLint after TypeScript/React file save",
+      "description": "Run the workspace ESLint check for changed TypeScript/React files; request explicit user approval before running --fix.",
+      "enabled": true,
       "trigger": "PostFileSave",
-      "matcher": "\\.(tsx|jsx)$",
+      "matcher": "\\.(ts|tsx|js|jsx)$",
       "action": {
         "type": "agent",
-        "prompt": "A React source file was saved. Run the repository's configured ESLint check/fix only for the changed file if the package scripts and tooling are available. If they are not configured, report that rather than inventing a command."
+        "prompt": "A frontend source file was saved. Run the repository's configured ESLint check (without --fix) only for the changed file if the package scripts and tooling are available, and ask the user for explicit approval before applying --fix. If ESLint tooling is not configured, report that rather than inventing a command."
       }
     }
   ]

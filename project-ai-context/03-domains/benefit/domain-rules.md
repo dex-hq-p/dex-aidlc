@@ -1,10 +1,10 @@
 # Domain Rules: Benefit
 
-## Quy tắc nghiệp vụ chung
+## General Business Rules
 
-- Theo thiết kế được cung cấp, nhân viên thử việc (probation) không được hưởng các benefit.
-- Cần xác minh định nghĩa trạng thái probation, nguồn dữ liệu nhân viên, thời điểm kiểm tra và ngoại lệ trong code/đặc tả nghiệp vụ trước khi thay đổi logic.
+- Per design notes, employees on probation are ineligible for benefits.
+- Verify probation status definition, employee data source, check timing, and exceptions in code/approved specs before modifying logic.
 
-## Phạm vi
+## Scope
 
-Quy tắc riêng theo loại benefit nằm trong `sub-benefits/<name>/rules.md`.
+Sub-benefit-specific rules reside in `sub-benefits/<name>/rules.md`.

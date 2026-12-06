@@ -1,13 +1,13 @@
 # Sub-domain Context: Birth
 
-## 1. Tổng quan
+## 1. Overview
 
-Phạm vi hỗ trợ sinh con trong Benefit. Entity được nhắc đến trong thiết kế là `BirthRecord`; cần xác minh tên và cấu trúc thực tế trong code.
+Childbirth support scope within Benefit. Design notes mention entity `BirthRecord`; verify exact name and structure in source code.
 
-## 2. Giao diện
+## 2. Interface
 
-- API được nhắc đến trong thiết kế: `/submit` (method, schema và phiên bản cần xác minh).
+- Design notes mention API `/submit` (verify HTTP method, schema, and version).
 
-## 3. Quy tắc
+## 3. Rules
 
-- Xem [rules.md](./rules.md).
+- See [rules.md](./rules.md).

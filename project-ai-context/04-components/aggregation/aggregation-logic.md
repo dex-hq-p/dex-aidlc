@@ -1,15 +1,15 @@
 # Aggregation Logic: Aggregation
 
-## Nguồn dữ liệu
+## Data Sources
 
-| Domain | Vai trò dự kiến | Trạng thái |
+| Domain | Expected Role | Status |
 |---|---|---|
-| Benefit | Dữ liệu phúc lợi | Endpoint/schema cần xác minh |
-| Wage | Dữ liệu lương | Endpoint/schema cần xác minh |
-| Authen | Thông tin định danh/xác thực theo contract | Trách nhiệm và schema cần xác minh |
+| Benefit | Employee benefit data | Verify endpoint and schema |
+| Wage | Payroll/wage data | Verify endpoint and schema |
+| Authen | Identity/authentication claims | Verify responsibility and schema |
 
-## Quy tắc tổng hợp
+## Aggregation Rules
 
-- Có thể merge/format dữ liệu cho nhu cầu trình bày theo contract của frontend.
-- Tổng tiền hiển thị chỉ được tính từ dữ liệu và quy tắc đã được domain xác định; không tái hiện quy tắc nghiệp vụ cốt lõi tại BFF.
-- Schema DTO, xử lý field thiếu và định dạng ngày cần được đối chiếu với code/test hiện hành.
+- Merge/format payloads for Frontend display per BFF contract.
+- Compute display totals strictly from domain-verified data and rules; never duplicate core domain logic in BFF.
+- Cross-check DTO schemas, missing-field handling, and date formats against active code/tests.

@@ -1,11 +1,11 @@
 # Rules: Childcare
 
-## Quy tắc nghiệp vụ
+## Business Rules
 
-- Hạn mức và điều kiện hỗ trợ gửi trẻ cần được xác minh trong code/đặc tả hiện hành.
-- Thiết kế có nhắc đến job tính hạn mức vào ngày đầu tháng; xem [Jobs-Benefit](../../../../04-components/jobs-benefit/CONTEXT.md) và xác minh lịch chạy thực tế.
+- Verify childcare allowance caps and eligibility in active code and approved specs.
+- Design notes mention a 1st-of-month calculation job; see [Jobs-Benefit](../../../../04-components/jobs-benefit/CONTEXT.md) and verify actual schedule.
 
-## Trạng thái cần xác minh
+## Unverified Items
 
-- Công thức, chu kỳ, eligibility và cách xử lý thay đổi thông tin giữa kỳ.
-- Nguồn dữ liệu, timezone và hành vi chạy lại job.
+- Formula, billing cycle, eligibility, and mid-cycle profile change handling.
+- Data sources, timezone, and job rerun/idempotency behavior.

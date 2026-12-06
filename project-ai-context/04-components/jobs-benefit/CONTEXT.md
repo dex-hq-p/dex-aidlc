@@ -1,21 +1,21 @@
 # Job Context: Jobs-Benefit
 
-## 1. Vai trò
+## 1. Role
 
-Chạy các công việc batch cho domain Benefit. Theo thiết kế, service này không expose API; xác minh điều đó với triển khai thực tế.
+Executes batch jobs for the Benefit domain. Per design notes, this service exposes no public API; verify against actual implementation.
 
 ## 2. Jobs
 
-| Job | Lịch được nêu trong thiết kế | Công việc |
+| Job | Design Schedule | Responsibility |
 |---|---|---|
-| `ExpireCouponJob` | 00:00 hàng ngày | Quét coupon hết hạn |
-| `MonthlyChildcareJob` | Ngày 1 hàng tháng | Tính hạn mức childcare |
+| `ExpireCouponJob` | Daily at 00:00 | Mark expired coupons |
+| `MonthlyChildcareJob` | 1st of each month | Calculate monthly childcare allowances |
 
-Lịch, timezone, cơ chế kích hoạt và hành vi chạy lại cần được xác minh trong cấu hình/runtime.
+Verify exact cron schedules, timezone, triggers, and rerun behavior in config/runtime.
 
-## 3. Dependency và tài liệu bắt buộc đọc
+## 3. Dependencies & Required Reading
 
-- Database: thiết kế nêu dùng chung DB với Benefit; cần xác minh quyền sở hữu schema, credential và phạm vi truy cập thực tế.
-- Đọc [Benefit domain rules](../../03-domains/benefit/domain-rules.md) trước khi sửa logic.
-- Nếu task liên quan childcare, đọc [Childcare rules](../../03-domains/benefit/sub-benefits/childcare/rules.md).
-- Nếu task liên quan coupon, đọc [Coupon rules](../../03-domains/benefit/sub-benefits/coupon/rules.md).
+- **Database:** Design notes indicate shared DB with Benefit (schema managed via `flyway-benefit` if separated); verify schema ownership, credentials, and access scope.
+- Read [Benefit domain rules](../../03-domains/benefit/domain-rules.md) before modifying logic.
+- For childcare tasks, read [Childcare rules](../../03-domains/benefit/sub-benefits/childcare/rules.md).
+- For coupon tasks, read [Coupon rules](../../03-domains/benefit/sub-benefits/coupon/rules.md).

@@ -1,5 +1,5 @@
 # AWS Services Context
 
-Đặt runbook AWS tại đây, ví dụ RDS, S3, CloudWatch hoặc EC2. Dùng [runbook template](../../_templates/infrastructure-template/runbook-template.md) và đặt tên file theo dịch vụ/sự cố.
+Store AWS service runbooks here (e.g., RDS, S3, CloudWatch, ECS, EC2) using [runbook template](../../_templates/infrastructure-template/runbook-template.md), named by service/incident.
 
-Chưa có sự cố AWS nào được xác minh trong context hiện tại.
+No verified AWS incidents are recorded yet.

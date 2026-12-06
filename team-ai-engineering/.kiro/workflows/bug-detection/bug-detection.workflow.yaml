@@ -6,16 +6,23 @@ description: >
   analysis, and outputs a structured bug‑report.
 
 inputs:
-  target_path: string   # Path or pattern of files to analyze
-  output_dir: string    # Directory where reports will be written
+  target_path: string       # Path or pattern of files to analyze
+  task_input: prompt        # Optional text, screenshot/logs, or verbal context
+  analysis_template: string # Template in .kiro/templates/analysis/ or "none" (ask user if empty)
+  output_dir: string        # Where to save reports (ask user; e.g., notes/<TASK-ID>/)
 
 steps:
   - type: step
     id: discover_context
     agent: wf-planner
     prompt: |
-      Gather the relevant code context for the target path.
+      Gather the relevant code context for the target path and user input (text, screenshots, logs).
       Target: {{target_path}}
+      Input: {{task_input}}
+
+      Confirm with user before writing:
+      1. Which template in `.kiro/templates/analysis/` to use (currently: {{analysis_template}}), or "none".
+      2. Where to save step artifacts (currently: {{output_dir}}).
 
       Tasks:
       1. Identify the domain and service boundaries for the target.
@@ -33,7 +40,7 @@ steps:
     prompt: |
       Analyse the provided context and identify bugs, security issues or
       potential regressions. Provide evidence (file, line number, snippet) for
-      each finding.
+      each finding. Do NOT modify any source code.
 
       Context from previous step:
       {{discover_context.output}}
@@ -48,5 +55,7 @@ steps:
       Classify each finding as CRITICAL, WARNING, or INFO.
 
       Write the report to {{output_dir}}/02-bug-report.md.
+      Once user confirms the report is solid, ask whether to publish to Confluence
+      (and which template in `.kiro/templates/confluence/` or "none").
     artifacts:
       bug_report: "{{output_dir}}/02-bug-report.md"

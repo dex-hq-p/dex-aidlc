@@ -1,21 +1,21 @@
 # Domain Context: Benefit
 
-## 1. Tổng quan
+## 1. Overview
 
-Cung cấp các gói phúc lợi cho nhân viên. Trong mô hình thiết kế, request đến từ Aggregation. Cần xác minh luồng và hợp đồng thực tế trong các repo triển khai.
+Provides employee benefit packages. Per design notes, requests enter from Aggregation (BFF). Verify actual flows and API contracts in the implementation repositories.
 
 ## 2. Sub-benefits
 
-- [Coupon](./sub-benefits/coupon/CONTEXT.md): mã giảm giá/voucher.
-- [Birth](./sub-benefits/birth/CONTEXT.md): hỗ trợ sinh con.
-- [Family-event](./sub-benefits/family-event/CONTEXT.md): hỗ trợ kết hôn, tang chế.
-- [Childcare](./sub-benefits/childcare/CONTEXT.md): hỗ trợ gửi trẻ.
+- [Coupon](./sub-benefits/coupon/CONTEXT.md): discount codes / vouchers.
+- [Birth](./sub-benefits/birth/CONTEXT.md): childbirth allowance.
+- [Family-event](./sub-benefits/family-event/CONTEXT.md): marriage and bereavement benefits.
+- [Childcare](./sub-benefits/childcare/CONTEXT.md): childcare allowance.
 
-## 3. Luật chung
+## 3. General Rules
 
-- Theo thiết kế được cung cấp: nhân viên thử việc (probation) không được hưởng benefit.
-- Chi tiết: [domain-rules.md](./domain-rules.md).
+- Per design notes: employees on probation are ineligible for benefits.
+- Details: [domain-rules.md](./domain-rules.md).
 
 ## 4. Dependencies
 
-- Xem [dependencies.md](./dependencies.md); các hợp đồng cụ thể cần được xác minh với code/API hiện hành.
+- See [dependencies.md](./dependencies.md); verify exact contracts against active source code and APIs.

@@ -1,10 +1,10 @@
 # Sub-domain Context: Family-event
 
-## 1. Tổng quan
+## 1. Overview
 
-Phạm vi phúc lợi cho sự kiện gia đình, ví dụ kết hôn và tang chế theo thiết kế được cung cấp.
+Benefits for family events (e.g., marriage and bereavement per design notes).
 
-## 2. Quy tắc
+## 2. Rules
 
-- Chưa có quy tắc chi tiết trong tài liệu nguồn. Xác minh eligibility, hồ sơ, hạn mức và thời hạn với code/đặc tả nghiệp vụ trước khi thay đổi.
-- Ghi quy tắc đã xác minh tại [rules.md](./rules.md).
+- Detailed rules not yet documented from source. Verify eligibility, required documents, caps, and deadlines against code/specs before making changes.
+- Record verified rules in [rules.md](./rules.md).

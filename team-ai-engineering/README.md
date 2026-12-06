@@ -1,32 +1,32 @@
 # Team AI Engineering
 
-Bộ cấu hình dùng chung để các agent hỗ trợ phân tích, thiết kế, phát triển, kiểm thử và bàn giao phần mềm theo AIDLC. Cấu hình trong repo là khung dùng chung; thông tin nhạy cảm và cấu hình riêng môi trường phải được cấp bên ngoài repo.
+Shared Kiro configuration for AI agents supporting AIDLC analysis, design, development, testing, and delivery. Secrets and environment-specific settings MUST be stored outside this repository.
 
-## Bắt đầu
+## Getting Started
 
-1. Đọc [tổng quan thiết kế](./docs/project-design-overview.md).
-2. Chọn agent và workflow phù hợp với task.
-3. Cấu hình MCP theo hướng dẫn tại [integrations/](./integrations/) và giữ secret bên ngoài repo.
-4. Cung cấp Task ID. Nếu không push tài liệu, lưu kết quả cục bộ trong `notes/<TASK-ID>/`.
-5. Chỉ push tài liệu/code sau khi người dùng xác nhận rõ đích đến và quyền thực hiện.
+1. Read [Project Design Overview](./docs/project-design-overview.md).
+2. Select the appropriate agent and workflow for the task.
+3. Configure MCP per [integrations/](./integrations/) and keep credentials outside the repo.
+4. Provide a Task ID and choose where to store step artifacts (default suggestion: `notes/<TASK-ID>/`).
+5. Never publish docs or push code without explicit user approval and destination.
 
-## Thành phần
+## Structure
 
-- `.kiro/agents/`: vai trò và phạm vi của từng agent.
-- `.kiro/steering/`: chính sách dùng chung và quy trình bắt buộc.
-- `.kiro/hooks/`: ESLint sau khi sửa file và cổng kiểm tra push.
-- `.kiro/workflows/`: các giai đoạn AIDLC và checkpoint.
-- `.kiro/skills/`: hướng dẫn chuyên môn có thể tái sử dụng.
-- `.kiro/templates/`: mẫu analysis, solution, approval, task note, bug report, steering, custom agent, hook và skill.
-- `profiles/`: cấu hình mở rộng theo team.
-- `notes/`: ghi chú offline, bị Git ignore mặc định.
+- `.kiro/agents/`: Specialized agent roles, tools, and boundaries.
+- `.kiro/steering/`: Shared governance, security, and engineering conventions.
+- `.kiro/hooks/`: Post-save lint reminders and one-time push approval gate.
+- `.kiro/workflows/`: AIDLC workflow definitions and checkpoints.
+- `.kiro/skills/`: Reusable domain and tooling procedures.
+- `.kiro/templates/`: Analysis, Confluence, solution, approval, task note, steering, agent, hook, and skill templates.
+- `profiles/`: Team-specific extensions.
+- `notes/`: Offline task notes (gitignored by default).
 
-## Phiên bản
+## Version
 
-Phiên bản hiện tại: xem [VERSION](./VERSION) và [CHANGELOG.md](./CHANGELOG.md).
+See [VERSION](./VERSION) and [CHANGELOG.md](./CHANGELOG.md).
 
-## An toàn
+## Safety
 
-- Không commit secret, token, dữ liệu cá nhân hoặc log chưa được làm sạch.
-- Không tự ý push. Quy định chi tiết tại [approval-and-push-policy.md](./.kiro/steering/approval-and-push-policy.md).
-- Hook push là một lớp bảo vệ bổ sung; vẫn cần review lệnh và xác nhận tương tác của người dùng.
+- Never commit secrets, tokens, PII, or unsanitized logs.
+- Never push without explicit approval and target destination. See [approval-and-push-policy.md](./.kiro/steering/approval-and-push-policy.md).
+- Push hooks are an additional local guardrail; always review commands and obtain explicit user confirmation.

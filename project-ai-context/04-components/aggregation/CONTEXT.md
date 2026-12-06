@@ -1,15 +1,15 @@
 # Service Context: Aggregation (BFF)
 
-## 1. Vai trò
+## 1. Role
 
-Điều phối dữ liệu từ các domain (ví dụ Benefit, Wage, Authen) để trả về cho Frontend. Danh sách dependency và response thực tế cần xác minh trong code.
+Orchestrates data across domains (e.g., Benefit, Wage, Authen) for Frontend consumers. Verify exact dependencies and response contracts in source code.
 
-## 2. Ranh giới
+## 2. Boundaries
 
-- **Được phép:** gọi API domain, tổng hợp/merge dữ liệu, định dạng ngày tháng và tính tổng phục vụ hiển thị nếu không làm thay đổi ý nghĩa nghiệp vụ.
-- **Không được phép:** tự triển khai quyết định nghiệp vụ cốt lõi. Ví dụ: không tự tính quy tắc tiền coupon; gọi domain Benefit làm chủ nghiệp vụ đó.
+- **Allowed:** Call domain APIs, aggregate/merge payloads, format dates, and compute display totals without altering domain semantics.
+- **Prohibited:** Owning core business decisions (e.g., never compute coupon rules in BFF; delegate to the Benefit domain).
 
-## 3. Tài liệu chi tiết
+## 3. Detailed Docs
 
-- Gọi API, timeout, retry và fallback: [orchestration-rules.md](./orchestration-rules.md).
-- Gộp dữ liệu và format DTO: [aggregation-logic.md](./aggregation-logic.md).
+- API calls, timeouts, retries, and fallbacks: [orchestration-rules.md](./orchestration-rules.md).
+- Payload merging and DTO formatting: [aggregation-logic.md](./aggregation-logic.md).

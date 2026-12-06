@@ -1,10 +1,10 @@
 # Team Profile Template
 
-Tạo profile mới từ thư mục này và ghi:
+Copy this folder to create a team-specific profile and document:
 
-- Team owner và phạm vi repository.
-- Quy ước code/test/deployment đặc thù.
-- Context path và integration cần thiết.
-- Khác biệt so với steering chung.
+- Team owner and repository scope.
+- Team-specific code, testing, and deployment conventions.
+- Required `project-ai-context/` paths and integrations.
+- Deviations from baseline `.kiro/steering/`.
 
-Không override approval, security hoặc push policy chung bằng profile riêng.
+NEVER override baseline security, approval, or push policies via team profiles.

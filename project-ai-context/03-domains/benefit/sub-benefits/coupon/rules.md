@@ -1,12 +1,12 @@
 # Rules: Coupon
 
-## Quy tắc áp dụng
+## Application Rules
 
-- Điều kiện áp dụng coupon cụ thể cần được xác minh từ code và đặc tả nghiệp vụ.
-- Theo lưu ý trong thiết kế, cần kiểm tra kỹ quy ước dấu khi lưu số tiền: có thể có trường hợp DB lưu số âm. Không đảo dấu hoặc diễn giải giá trị nếu chưa kiểm tra schema, truy vấn và test hiện có.
+- Verify coupon eligibility conditions in source code and approved business specs.
+- **Sign Convention Warning:** Per design notes, check amount sign conventions carefully—DB records may store negative values. NEVER flip signs or reinterpret values without checking `flyway-benefit` schema, queries, and existing tests.
 
-## Trạng thái cần xác minh
+## Unverified Items
 
-- Entity/schema và quy ước dấu của từng trường tiền tệ.
-- Điều kiện hợp lệ, giới hạn sử dụng và xử lý coupon hết hạn.
-- Hợp đồng của API `/apply`.
+- Entity/schema and sign conventions for every monetary column.
+- Validity conditions, usage limits, and expired coupon handling.
+- `/apply` API contract.

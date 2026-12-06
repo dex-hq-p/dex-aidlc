@@ -5,8 +5,10 @@ description: >
   approval checkpoint, implementation, code review, and code push.
 
 inputs:
-  task_id: string    # Identifier of the feature task (e.g., DEX‑123)
-  output_dir: string # Directory where step artifacts will be written
+  task_id: string           # Identifier of the feature task (e.g., DEX‑123)
+  task_input: prompt        # Text description, image/screenshot summary, or verbal task context
+  analysis_template: string # Template in .kiro/templates/analysis/ or "none" (ask user if empty)
+  output_dir: string        # Where to save work steps & docs (ask user; e.g., notes/<TASK-ID>/)
 
 steps:
   # -------------------------------------------------
@@ -17,8 +19,12 @@ steps:
     id: analyze
     agent: wf-planner
     prompt: |
-      Analyze the feature request.
+      Analyze the feature request from the user input (text, attached images/screenshots, or verbal context).
       • Task ID: {{task_id}}
+      • Input: {{task_input}}
+      • Before writing files, confirm with the user:
+        1. Which template in `.kiro/templates/analysis/` to use (currently: {{analysis_template}}), or "none" for freeform.
+        2. Where to save step artifacts (currently: {{output_dir}}, e.g., notes/{{task_id}}/).
       • Gather requirements, acceptance criteria, and existing code context.
       • Load domain context from project-ai-context/ following context-loading-protocol.
       Write the analysis to {{output_dir}}/01-analysis.md.
@@ -26,21 +32,26 @@ steps:
       analysis_report: "{{output_dir}}/01-analysis.md"
 
   # -------------------------------------------------
-  # STEP 2 – PROPOSE SOLUTION (Phase 2)
+  # STEP 2 – PROPOSE SOLUTION & CODE-EDIT PREVIEW (Phase 2)
   # Agent: solution-architect via wf-design
   # -------------------------------------------------
   - type: step
     id: propose_solution
     agent: wf-design
     prompt: |
-      Based on the analysis from the previous step, propose a concrete solution
-      (design, patterns, implementation approach). Include architectural impacts
-      and trade-off analysis.
+      Based on the confirmed analysis, first check if the user wants to publish the approved
+      analysis to Confluence (ask which template in `.kiro/templates/confluence/` or "none",
+      plus Space Key / Page Title). Keep offline if declined.
+
+      Then propose a concrete solution (design, patterns, implementation approach)
+      including architectural impacts, trade-off analysis, and an **Exact Code-Edit Preview**
+      listing every file, method/block, current behavior, and proposed change so the user
+      can review exact edits BEFORE any source file is modified.
 
       Analysis context:
       {{analyze.output}}
 
-      Write the proposal to {{output_dir}}/02-solution.md.
+      Write the proposal (including Code-Edit Preview) to {{output_dir}}/02-solution.md.
     artifacts:
       solution_proposal: "{{output_dir}}/02-solution.md"
 
@@ -52,18 +63,20 @@ steps:
     id: checkpoint_approve
     agent: wf-planner
     prompt: |
-      Present the solution proposal to the owner and request explicit approval.
+      Present the finalized solution and the exact Code-Edit Preview (files + code sections
+      to modify) to the owner and request explicit review and approval BEFORE modifying code.
 
-      Solution proposal:
+      Solution & Code-Edit Preview:
       {{propose_solution.output}}
 
       Display a clear summary including:
       • Task ID: {{task_id}}
       • Proposed solution overview
+      • Exact files and code sections to be edited
       • Potential impact and risks
       • Request explicit "APPROVED" confirmation from the engineer
 
-      IMPORTANT: Do NOT proceed without explicit human approval.
+      IMPORTANT: Do NOT edit source code without explicit human review & approval.
       When approved, write a confirmation note to {{output_dir}}/03-approval.md.
     artifacts:
       approval_note: "{{output_dir}}/03-approval.md"

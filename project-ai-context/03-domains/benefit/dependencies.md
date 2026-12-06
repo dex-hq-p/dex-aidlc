@@ -1,11 +1,11 @@
 # Dependencies: Benefit
 
-Các dependency dưới đây là định hướng theo thiết kế; chưa phải hợp đồng API đã xác nhận.
+Design-oriented dependencies below are NOT yet verified API contracts.
 
-| Thành phần | Mục đích dự kiến | Trạng thái |
+| Component | Expected Purpose | Status |
 |---|---|---|
-| Aggregation | Gọi Benefit để lấy dữ liệu/phúc lợi phục vụ frontend | Cần xác minh endpoint và schema |
-| Wage | Trao đổi dữ liệu liên quan lương/phúc lợi nếu nghiệp vụ yêu cầu | Cần xác minh có dependency trực tiếp hay không |
-| Authen | Xác thực/định danh hoặc lấy thông tin cần thiết | Cần xác minh cơ chế và ranh giới trách nhiệm |
+| Aggregation | Calls Benefit to fetch benefit data/actions for frontend | Verify endpoint and schema |
+| Wage | Exchanges wage/benefit data if required by business rules | Verify whether direct dependency exists |
+| Authen | Authentication/identity or user claim lookup | Verify mechanism and responsibility boundary |
 
-Không lưu URL nội bộ nhạy cảm, token hoặc credential tại đây.
+Never store sensitive internal URLs, tokens, or credentials here.
