@@ -9,7 +9,7 @@ inputs:
   task_id: string           # Identifier of the maintenance task (e.g., DEX-123)
   task_input: prompt        # Text description, screenshot/logs, or verbal task context
   analysis_template: string # Template in .kiro/templates/analysis/ or "none" (ask user if empty)
-  output_dir: string        # Where to save work steps & reports (ask user; e.g., notes/<TASK-ID>/)
+  output_dir: string        # Where to save step & skill outputs (default: output/<TASK-ID>/)
 
 steps:
   # -------------------------------------------------
@@ -22,12 +22,13 @@ steps:
       Gather all relevant information for the maintenance task (text, images/screenshots, logs, or verbal context).
       • Task ID: {{task_id}}
       • Input: {{task_input}}
-      • Confirm with user:
+      • Confirm with user before writing:
         1. Which template in `.kiro/templates/analysis/` to use (currently: {{analysis_template}}), or "none".
         2. Where to save step artifacts (currently: {{output_dir}}).
+        3. Any clarifying questions if symptoms, reproduction steps, or scope are unclear.
       • Symptoms, expected behavior, and observed behavior.
-      • Load domain context from project-ai-context/ following context-loading-protocol.
-      Write a concise context report to {{output_dir}}/01-context.md.
+      • Load domain context and tech stack from project-ai-context/ following context-loading-protocol.
+      Write a concise context report to {{output_dir}}/01-context.md and confirm scope with the user if any item is `UNVERIFIED` before moving to Step 2.
     artifacts:
       context: "{{output_dir}}/01-context.md"
 
@@ -45,14 +46,15 @@ steps:
       {{discover_context.output}}
 
       Tasks:
-      1. Reproduce or trace the issue through code paths.
-      2. Identify the exact root cause with evidence (file, line, snippet).
-      3. Assess impact scope and affected components.
-      4. Distinguish confirmed root cause from hypotheses.
+      1. Trace strictly ONE vertical call chain from the symptom's entry point (`Controller`/`Consumer`/`Job` -> `Service` -> `Repository`/`flyway-*`); avoid scanning unrelated modules.
+      2. Identify at most 2–3 ranked root causes with exact `file:line` evidence.
+      3. Assess impact scope and affected components (`service`, `jobs-*`, `flyway-*`).
+      4. Clearly distinguish confirmed root cause from `HYPOTHESIS`, and avoid unrelated refactoring proposals.
+      5. Keep the chat summary concise (<= 15 lines + <= 2 specific questions if missing evidence).
 
       Produce a structured analysis report at {{output_dir}}/02-cause-analysis.md.
-      Once user confirms the analysis is solid, ask whether to publish to Confluence
-      (and which template in `.kiro/templates/confluence/` or "none").
+      Present the findings, `HYPOTHESIS`/`UNVERIFIED` items, and clarifying questions to the user and **STOP for explicit user confirmation** BEFORE asking Confluence publish or moving to Step 3 (`propose_fix`).
+      Once confirmed, ask whether to publish to Confluence (and which template in `.kiro/templates/confluence/` or "none").
     artifacts:
       cause_report: "{{output_dir}}/02-cause-analysis.md"
 
@@ -122,10 +124,11 @@ steps:
       {{request_approval.output}}
 
       Tasks:
-      1. Apply the minimal fix as proposed.
-      2. Write targeted tests for the fix.
-      3. Run regression tests to verify no side effects.
-      4. Record all changes and test results.
+      1. If any behavior or edge case is unclear while applying the fix, STOP and ask the user before proceeding.
+      2. Apply the minimal fix as proposed.
+      3. Write targeted tests for the fix.
+      4. Run regression tests to verify no side effects.
+      5. Record all changes and test results.
 
       Write the implementation log to {{output_dir}}/05-implementation.md.
     artifacts:

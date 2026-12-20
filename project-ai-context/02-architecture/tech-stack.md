@@ -10,48 +10,51 @@ sources: []
 
 # Technology Stack & Versions
 
-Canonical baseline of languages, frameworks, core libraries, databases, and pinned versions across the repository estate. Verify exact versions from build files (`pom.xml`, `build.gradle`, `package.json`, `Dockerfile`, CI configs) before marking `verified`.
+Canonical **single source of truth** for all languages, frameworks, core libraries, databases, build/test/lint tools, cloud infrastructure, and pinned versions across the repository estate. Subagents in `team-ai-engineering/.kiro/agents/` do not define technologies; they read from this file and verify exact versions from build/config manifests (`pom.xml`, `build.gradle`, `package.json`, `Dockerfile`, CI configs) before marking `verified`.
 
-> If a specific repository differs from this baseline, record its override in `05-repositories/repository-catalog.yaml` (`technologies`).
+> - If a specific repository differs from this baseline, record its override in `05-repositories/repository-catalog.yaml` (`technologies`).
+> - For detailed runtime topology, cloud services, and pipeline configs, also check `09-infrastructure/`.
 
-## 1. Backend & Shared Library (`aggregation`, domain services, `jobs-*`, `be-library`)
+## 1. Backend & Shared Libraries (`aggregation`, domain services, `jobs-*`, `be-library`)
 
-| Layer / Tool | Technology | Version | Evidence (`pom.xml` / `build.gradle`) | Status |
-|---|---|---|---|---|
-| Language / JDK | TBD | TBD | TBD | unknown |
-| Framework | TBD | TBD | TBD | unknown |
-| Build Tool | TBD (Maven / Gradle) | TBD | TBD | unknown |
-| Persistence / ORM | TBD | TBD | TBD | unknown |
-| Validation / Mapping | TBD | TBD | TBD | unknown |
-| API Docs / Contract | TBD (OpenAPI) | TBD | TBD | unknown |
-| Testing | TBD (JUnit / Mockito) | TBD | TBD | unknown |
+| Layer / Tool | Technology | Version | Build / Test / Lint Command | Evidence (Manifest) | Status |
+|---|---|---|---|---|---|
+| Language / Runtime | TBD | TBD | TBD | TBD | unknown |
+| Framework | TBD | TBD | TBD | TBD | unknown |
+| Build Tool | TBD | TBD | TBD | TBD | unknown |
+| Persistence / ORM | TBD | TBD | — | TBD | unknown |
+| Validation / Mapping | TBD | TBD | — | TBD | unknown |
+| API Docs / Contract | TBD | TBD | — | TBD | unknown |
+| Testing & Linter | TBD | TBD | TBD | TBD | unknown |
 
 ## 2. Frontend
 
-| Layer / Tool | Technology | Version | Evidence (`package.json`) | Status |
-|---|---|---|---|---|
-| Node.js | TBD | TBD | TBD | unknown |
-| UI Framework | TBD | TBD | TBD | unknown |
-| Language | TBD (TypeScript) | TBD | TBD | unknown |
-| Bundler | TBD | TBD | TBD | unknown |
-| Component Library | TBD | TBD | TBD | unknown |
-| Server / Client State | TBD | TBD | TBD | unknown |
-| Linter / Testing | TBD | TBD | TBD | unknown |
+| Layer / Tool | Technology | Version | Build / Test / Lint Command | Evidence (Manifest) | Status |
+|---|---|---|---|---|---|
+| Runtime / Package Manager | TBD | TBD | TBD | TBD | unknown |
+| UI Framework | TBD | TBD | TBD | TBD | unknown |
+| Language & Type Checking | TBD | TBD | TBD | TBD | unknown |
+| Bundler | TBD | TBD | TBD | TBD | unknown |
+| Component Library & Styling | TBD | TBD | — | TBD | unknown |
+| Server / Client State & Forms | TBD | TBD | — | TBD | unknown |
+| Linter & Testing | TBD | TBD | TBD | TBD | unknown |
 
-## 3. Data, Cache & Messaging (`flyway-*`, databases, brokers)
+## 3. Data, Cache & Messaging
 
-| Component | Technology | Version | Evidence | Status |
-|---|---|---|---|---|
-| Relational DB | TBD (PostgreSQL) | TBD | TBD | unknown |
-| DB Migration | TBD (Flyway) | TBD | TBD | unknown |
-| Cache | TBD (Redis) | TBD | TBD | unknown |
-| Event Broker | TBD (Kafka) | TBD | TBD | unknown |
+| Component | Technology | Version | Migration / Schema Repo | Evidence | Status |
+|---|---|---|---|---|---|
+| Relational / Primary DB | TBD | TBD | TBD | TBD | unknown |
+| DB Migration Tool | TBD | TBD | TBD | TBD | unknown |
+| Cache | TBD | TBD | — | TBD | unknown |
+| Event Broker | TBD | TBD | — | TBD | unknown |
 
-## 4. Runtime, CI/CD & Quality
+## 4. Runtime, Infrastructure, CI/CD & Quality
 
-| Area | Technology | Version | Evidence | Status |
-|---|---|---|---|---|
-| Container Base Image | TBD | TBD | TBD | unknown |
-| Ingress / Proxy | TBD (Nginx) | TBD | TBD | unknown |
-| Compute / Orchestration | TBD (ECS / EKS) | TBD | TBD | unknown |
-| CI/CD & Quality Gate | TBD | TBD | TBD | unknown |
+| Area | Technology | Version | Config / Context Reference | Evidence | Status |
+|---|---|---|---|---|---|
+| Cloud Provider & Core Services | TBD | TBD | `09-infrastructure/` | TBD | unknown |
+| Containerization & Base Image | TBD | TBD | TBD | TBD | unknown |
+| Ingress / Reverse Proxy | TBD | TBD | TBD | TBD | unknown |
+| Compute / Orchestration | TBD | TBD | TBD | TBD | unknown |
+| CI/CD Pipeline | TBD | TBD | `09-infrastructure/devops-pipeline/` | TBD | unknown |
+| Code Quality / Static Analysis | TBD | TBD | TBD | TBD | unknown |

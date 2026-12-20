@@ -9,7 +9,7 @@ inputs:
   task_id: string           # Identifier of the refactoring task (e.g., DEX‑123)
   task_input: prompt        # Text description, screenshot/diagram, or verbal task context
   analysis_template: string # Template in .kiro/templates/analysis/ or "none" (ask user if empty)
-  output_dir: string        # Where to save work steps & docs (ask user; e.g., notes/<TASK-ID>/)
+  output_dir: string        # Where to save step & skill outputs (default: output/<TASK-ID>/)
 
 steps:
   # -------------------------------------------------
@@ -22,15 +22,17 @@ steps:
       Analyze the current state of the code targeted for refactoring (from text, images, or verbal context).
       • Task ID: {{task_id}}
       • Input: {{task_input}}
-      • Confirm with user:
+      • Confirm with user before writing:
         1. Which template in `.kiro/templates/analysis/` to use (currently: {{analysis_template}}), or "none".
         2. Where to save step artifacts (currently: {{output_dir}}).
-      • Load domain context from project-ai-context/ following context-loading-protocol.
+        3. Any clarifying questions if refactoring scope or target behavior is unclear.
+      • Load domain context and tech stack from project-ai-context/ following context-loading-protocol.
       • Identify code smells, complexity hotspots, duplication, and coupling issues.
       • Scan existing test coverage for the affected areas.
       • Document the current architecture and dependency graph.
 
-      Write the analysis to {{output_dir}}/01-analysis.md.
+      Write the analysis to {{output_dir}}/01-analysis.md (mark gaps as `UNVERIFIED`).
+      Present a concise summary + open questions / `UNVERIFIED` items to the user and STOP for explicit confirmation BEFORE moving to Step 2.
     artifacts:
       analysis_report: "{{output_dir}}/01-analysis.md"
 
@@ -41,10 +43,10 @@ steps:
     id: propose_refactoring
     agent: wf-design
     prompt: |
-      Once the user confirms the analysis is solid, ask whether to publish to Confluence
+      Once the user has explicitly confirmed the analysis is solid and open items are resolved, ask whether to publish to Confluence
       (and which template in `.kiro/templates/confluence/` or "none").
 
-      Based on the analysis, propose a refactoring strategy including an
+      Based on the confirmed analysis (asking the user to decide if multiple refactoring options exist), propose a refactoring strategy including an
       **Exact Code-Edit Preview** (files, methods/blocks, current -> planned change)
       so the user can review exact edits BEFORE any source file is modified.
 
@@ -106,11 +108,12 @@ steps:
       {{checkpoint_approve.output}}
 
       Rules:
-      1. Apply refactoring in small, verifiable increments.
-      2. Preserve ALL existing external behavior and API contracts.
-      3. Run existing tests after each increment to verify no regressions.
-      4. Write additional tests if coverage gaps are found.
-      5. Record all structural changes and test results.
+      1. If any behavior or side effect is unclear during refactoring, STOP and ask the user before continuing.
+      2. Apply refactoring in small, verifiable increments.
+      3. Preserve ALL existing external behavior and API contracts.
+      4. Run existing tests after each increment to verify no regressions.
+      5. Write additional tests if coverage gaps are found.
+      6. Record all structural changes and test results.
 
       Write the implementation log to {{output_dir}}/04-implementation.md.
     artifacts:

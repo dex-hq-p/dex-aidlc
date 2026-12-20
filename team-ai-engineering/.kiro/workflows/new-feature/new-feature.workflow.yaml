@@ -8,7 +8,7 @@ inputs:
   task_id: string           # Identifier of the feature task (e.g., DEX‑123)
   task_input: prompt        # Text description, image/screenshot summary, or verbal task context
   analysis_template: string # Template in .kiro/templates/analysis/ or "none" (ask user if empty)
-  output_dir: string        # Where to save work steps & docs (ask user; e.g., notes/<TASK-ID>/)
+  output_dir: string        # Where to save step & skill outputs (default: output/<TASK-ID>/)
 
 steps:
   # -------------------------------------------------
@@ -24,10 +24,12 @@ steps:
       • Input: {{task_input}}
       • Before writing files, confirm with the user:
         1. Which template in `.kiro/templates/analysis/` to use (currently: {{analysis_template}}), or "none" for freeform.
-        2. Where to save step artifacts (currently: {{output_dir}}, e.g., notes/{{task_id}}/).
+        2. Where to save step & skill outputs (currently: {{output_dir}}, default: output/{{task_id}}/).
+        3. Any immediate clarifying questions if the input is ambiguous (do NOT guess).
       • Gather requirements, acceptance criteria, and existing code context.
-      • Load domain context from project-ai-context/ following context-loading-protocol.
-      Write the analysis to {{output_dir}}/01-analysis.md.
+      • Load domain context and tech stack from project-ai-context/ following context-loading-protocol.
+      Write the analysis to {{output_dir}}/01-analysis.md (mark gaps as `UNVERIFIED`).
+      Present a concise summary + all open questions / `UNVERIFIED` items to the user and STOP for explicit confirmation BEFORE moving to Step 2.
     artifacts:
       analysis_report: "{{output_dir}}/01-analysis.md"
 
@@ -39,11 +41,11 @@ steps:
     id: propose_solution
     agent: wf-design
     prompt: |
-      Based on the confirmed analysis, first check if the user wants to publish the approved
+      Based on the user-confirmed analysis (if any open/unclear items remain, STOP and ask the user before designing), first check if the user wants to publish the confirmed
       analysis to Confluence (ask which template in `.kiro/templates/confluence/` or "none",
       plus Space Key / Page Title). Keep offline if declined.
 
-      Then propose a concrete solution (design, patterns, implementation approach)
+      Then propose a concrete solution (design, patterns, implementation approach—asking the user to decide if multiple viable options exist)
       including architectural impacts, trade-off analysis, and an **Exact Code-Edit Preview**
       listing every file, method/block, current behavior, and proposed change so the user
       can review exact edits BEFORE any source file is modified.
@@ -99,10 +101,11 @@ steps:
       {{checkpoint_approve.output}}
 
       Tasks:
-      1. Implement code changes according to the approved solution.
-      2. Write unit tests for all new/modified business logic.
-      3. Run targeted tests to verify implementation.
-      4. Record the implementation details, changed files and test results.
+      1. If any requirement, edge case, or existing code behavior is unclear during coding, STOP and ask the user before proceeding.
+      2. Implement code changes according to the approved solution.
+      3. Write unit tests for all new/modified business logic.
+      4. Run targeted tests to verify implementation.
+      5. Record the implementation details, changed files and test results.
 
       Write the implementation log to {{output_dir}}/04-implementation.md.
     artifacts:

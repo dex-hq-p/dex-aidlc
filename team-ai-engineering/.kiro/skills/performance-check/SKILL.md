@@ -55,7 +55,7 @@ Define local/staging benchmark and regression verification.
 
 ## 7. Output and Artifacts
 
-- Report (`Symptom -> Root Cause -> Proposal -> Verification`) with expected metric deltas.
+- Report (`Symptom -> Root Cause -> Proposal -> Verification`) with expected metric deltas (saved to `output/<TASK-ID>/performance-report.md` or `output/_adhoc/performance-report.md` when file output is requested).
 
 ## 8. Quality and Validation
 

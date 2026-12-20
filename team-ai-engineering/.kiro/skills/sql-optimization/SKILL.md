@@ -1,8 +1,8 @@
 ---
 name: sql-optimization
 description: >
-  Optimize PostgreSQL 14+ SQL queries, design Composite/Partial/GIN indexes,
-  rewrite inefficient predicates, and tune batch operations safely.
+  Optimize SQL queries, design Composite/Partial/GIN indexes, rewrite inefficient
+  predicates, and tune batch operations safely per the DB engine in project-ai-context/02-architecture/tech-stack.md.
 ---
 
 # SQL Optimization
@@ -23,7 +23,7 @@ Optimize PostgreSQL queries and index strategies while preserving 100% query sem
 
 ## 3. Inputs and Preconditions
 
-- Original SQL, optional `EXPLAIN (ANALYZE, BUFFERS)`, schema/index DDL, and `database-design.md` (PostgreSQL 14+).
+- Original SQL, optional `EXPLAIN (ANALYZE, BUFFERS)`, schema/index DDL, `project-ai-context/02-architecture/tech-stack.md`, and `database-design.md`.
 
 ## 4. Execution Workflow
 
@@ -53,7 +53,7 @@ Package index changes in safe Flyway migration (`CREATE INDEX CONCURRENTLY IF NO
 
 ## 7. Output and Artifacts
 
-- Rewritten SQL, safe index DDL, and trade-off/expected-gain summary.
+- Rewritten SQL, safe index DDL, and trade-off/expected-gain summary (saved to `output/<TASK-ID>/sql-optimization.md` or `output/_adhoc/sql-optimization.md` when file output is requested).
 
 ## 8. Quality and Validation
 

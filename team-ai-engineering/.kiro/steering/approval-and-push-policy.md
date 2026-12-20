@@ -12,7 +12,7 @@ Enforce strict human-in-the-loop control over external deliveries (Git remotes, 
 
 - **Applies to:** All agents, especially Task Coordinator, Backend, Frontend, Full-Stack, and DevOps Engineers.
 - **Covers:** `git commit`, `git push`, PR creation, and Confluence MCP publishing.
-- **Excludes:** Local artifact storage inside the user-selected folder (e.g., `notes/<TASK-ID>/`).
+- **Excludes:** Local artifact storage inside the user-selected folder (default: `output/<TASK-ID>/`).
 - **Dependencies:** Enforced by `.kiro/hooks/before-git-push.json` and `.kiro/hooks/require_push_approval.py`.
 
 ## 3. Context
@@ -35,7 +35,7 @@ To prevent unauthorized pushes, delivery uses a 2-layer Push Gate: explicit inte
   - Which template in `.kiro/templates/confluence/` to use (or no template).
   - Exact Space Key, Page Title (or target URL), and explicit publish approval.
 - **MUST NOT:** Call Confluence MCP without explicit consent and concrete target metadata.
-- **MUST:** Keep docs offline in the user-selected folder (default suggestion: `notes/<TASK-ID>/`) if declined, unanswered, or MCP is unconfigured.
+- **MUST:** Keep docs offline in the user-selected folder (default: `output/<TASK-ID>/`) if declined, unanswered, or MCP is unconfigured.
 
 ### 5.2 Git Commit & Push Control
 

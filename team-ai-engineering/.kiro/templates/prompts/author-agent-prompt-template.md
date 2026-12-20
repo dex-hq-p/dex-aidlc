@@ -20,7 +20,7 @@ Your task is to analyze the requested role and create a production-ready Custom 
 {{KEY_RESPONSIBILITIES}}
 - Out-of-Scope Responsibilities:
 {{OUT_OF_SCOPE}}
-- Target Tech Stack & Components: {{TARGET_TECH_STACK}}
+- Tech Stack Reference: Read from `project-ai-context/02-architecture/tech-stack.md` (and `05-repositories/repository-catalog.yaml`) — do NOT hardcode languages/versions inside the agent prompt.
 - Required Tool Capabilities: {{REQUIRED_TOOLS}} (e.g., read, write, shell, @mcp)
 - Specific Domain / Context Constraints: {{DOMAIN_CONSTRAINTS}}
 
@@ -62,7 +62,7 @@ Tools:
 ==================================================
 
 1. Single Responsibility: One Agent has one clearly defined primary role.
-2. Separation of Concerns: Separate Agent persona from Steering rules and Skill procedures.
+2. Separation of Concerns: Separate Agent persona from Steering rules, Skill procedures, and project tech stack (`project-ai-context/02-architecture/tech-stack.md`). Never hardcode tech stack versions or tools inside an agent definition.
 3. Least Privilege: Provide only the tools, skills, and steering files strictly required.
 4. Context Efficiency: Avoid token bloat; keep instructions sharp, concise, and actionable.
 5. Reusability: Ensure the agent works reliably across tasks within its domain.

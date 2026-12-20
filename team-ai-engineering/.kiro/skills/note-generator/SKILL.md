@@ -1,8 +1,8 @@
 ---
 name: note-generator
 description: >
-  Create and maintain offline task notes and audit trails in the user-chosen storage
-  folder (default suggestion: notes/<TASK-ID>/) using selected or freeform templates.
+  Create and maintain unified offline outputs and audit trails in `output/<TASK-ID>/`
+  (or user-chosen folder) using selected or freeform templates.
 ---
 
 # Note Generator
@@ -14,7 +14,7 @@ Standardize offline task notes and audit trails (analysis, solution, approval, p
 ## 2. Scope and Boundaries
 
 ### In Scope
-- Ask user (in Vietnamese) where to save step artifacts (`notes/<TASK-ID>/`, `.kiro/specs/<TASK-ID>/`, or custom path).
+- Ask user (in Vietnamese) where to save step & skill outputs (default: `output/<TASK-ID>/`, or `.kiro/specs/<TASK-ID>/` / custom path; use `output/_adhoc/` if no Task ID).
 - Generate Markdown notes using the user-selected template (e.g., `.kiro/templates/notes/task-note-template.md`, `.kiro/templates/analysis/`) or freeform if no template is desired.
 - Write sequential files (`01-analysis.md`, `02-solution.md`, `03-approval.md`, `04-push-log.md`).
 
@@ -25,14 +25,14 @@ Standardize offline task notes and audit trails (analysis, solution, approval, p
 ## 3. Inputs and Preconditions
 
 - **Task ID**, **Note type** (`analysis`, `solution`, `approval`, `push-log`), **Storage directory**, **Template choice** (or none), and **Content**.
-- `notes/` is gitignored when used as storage.
+- `output/` is gitignored when used as default storage.
 
 ## 4. Execution Workflow
 
 ### Step 1: Confirm Task, Storage Path & Template
 Ask the user (in Vietnamese):
 1. Task ID (e.g., `DEX-123`).
-2. Storage directory for step artifacts (default suggestion: `notes/<TASK-ID>/`).
+2. Storage directory for step & skill outputs (default: `output/<TASK-ID>/`, or `output/_adhoc/`).
 3. Template choice (or no template) and note type.
 
 ### Step 2: Prepare Directory & Filename
@@ -58,7 +58,7 @@ Confirm created file path to the user (in Vietnamese).
 
 ## 7. Output and Artifacts
 
-- Markdown files in the user-chosen folder (default `notes/<TASK-ID>/`).
+- Markdown files in `output/<TASK-ID>/` (or user-chosen folder).
 
 ## 8. Quality and Validation
 

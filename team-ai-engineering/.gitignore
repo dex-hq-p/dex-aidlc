@@ -1,4 +1,4 @@
-# Task notes and one-time local push approval are not committed by default.
-notes/*
-!notes/README.md
+# Skill/task outputs and one-time local push approval are not committed by default.
+output/*
+!output/README.md
 .kiro/local/

@@ -49,7 +49,7 @@ Report exact issues, coverage, and Quality Gate status; if tooling/config is mis
 
 ## 7. Output and Artifacts
 
-- Summary of scan scope, Quality Gate verdict, and blockers.
+- Summary of scan scope, Quality Gate verdict, and blockers (saved to `output/<TASK-ID>/sonarqube-report.md` or `output/_adhoc/sonarqube-report.md` when file output is requested).
 
 ## 8. Quality and Validation
 

@@ -40,7 +40,7 @@ Compare class/test overhead against a simple function/conditional.
 Present chosen pattern, concise sample, rationale, and misuse risks.
 
 ### Step 5: Await Confirmation
-Include proposal in `<output_dir>/02-solution.md` and wait for approval before implementing.
+Include proposal in `output/<TASK-ID>/02-solution.md` (or agreed output folder) and wait for approval before implementing.
 
 ## 5. Tools and Integrations
 
@@ -55,7 +55,7 @@ Include proposal in `<output_dir>/02-solution.md` and wait for approval before i
 
 ## 7. Output and Artifacts
 
-- Pattern trade-off matrix and type-safe sample snippet.
+- Pattern trade-off matrix and type-safe sample snippet (saved in `output/<TASK-ID>/02-solution.md` when file output is requested).
 
 ## 8. Quality and Validation
 

@@ -48,12 +48,12 @@ Verify backward-compatible API contracts and zero-downtime Expand/Contract migra
 Verify appropriate log levels, zero sensitive log fields, and clean error handling.
 
 ### Step 7: Build Checklist & Report
-Output `[CRITICAL | WARNING | INFO] file:line - issue -> fix` summary; save to `<output_dir>/05-review.md` if requested.
+Output `[CRITICAL | WARNING | INFO] file:line - issue -> fix` summary; save to `output/<TASK-ID>/05-review.md` if requested.
 
 ## 5. Tools and Integrations
 
 - `read`: Inspect steering, `02-solution.md`, and changed files.
-- `write`: Optionally save review report to `<output_dir>/05-review.md`.
+- `write`: Optionally save review report to `output/<TASK-ID>/05-review.md`.
 
 ## 6. Processing Rules and Guidelines
 
@@ -62,7 +62,7 @@ Output `[CRITICAL | WARNING | INFO] file:line - issue -> fix` summary; save to `
 
 ## 7. Output and Artifacts
 
-- Markdown checklist + `[SEVERITY] file:line - issue -> fix` table (optionally saved as `<output_dir>/05-review.md`).
+- Markdown checklist + `[SEVERITY] file:line - issue -> fix` table (saved as `output/<TASK-ID>/05-review.md` when file output is requested).
 
 ## 8. Quality and Validation
 

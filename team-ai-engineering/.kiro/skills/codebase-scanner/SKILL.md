@@ -64,7 +64,7 @@ List verified relative file paths, flow diagram (text or Mermaid), and open ques
 
 ## 7. Output and Artifacts
 
-- Verified list of impacted files, dependency/flow summary, and regression tests to run.
+- Verified list of impacted files, dependency/flow summary, and regression tests to run (saved to `output/<TASK-ID>/01-analysis.md` when file output is requested).
 
 ## 8. Quality and Validation
 
@@ -78,7 +78,7 @@ List verified relative file paths, flow diagram (text or Mermaid), and open ques
 
 ## 10. Completion Criteria
 
-All impacted files, layers, and tests identified and attached to `<output_dir>/01-analysis.md`.
+All impacted files, layers, and tests identified and attached to `output/<TASK-ID>/01-analysis.md` (or agreed output folder).
 
 ## 11. References and Resources
 

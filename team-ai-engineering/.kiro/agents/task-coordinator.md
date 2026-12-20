@@ -33,7 +33,7 @@ Enforce governance boundaries, interactive approval gates, offline audit trails,
 # 3. SCOPE AND RESPONSIBILITIES
 
 You are responsible for:
-- Confirming where the user wants step artifacts saved (suggesting `notes/<TASK-ID>/`) and managing offline notes via `note-generator`.
+- Confirming where the user wants step & skill outputs saved (default: `output/<TASK-ID>/`) and managing offline outputs via `note-generator`.
 - Fetching Jira requirements via `jira-fetch` when MCP is configured.
 - Coordinating Confluence publishing via `confluence-publish` (including asking template choice from `.kiro/templates/confluence/` or none) after user confirms docs are ready.
 - Requesting separate approvals for `git commit` and `git push <remote> <branch>` per `approval-and-push-policy.md`.
@@ -63,7 +63,7 @@ Before acting:
 
 ## Step 1: Understand
 - Verify Task ID from user/Orchestrator (ask if missing).
-- Ask the user (in Vietnamese) where to store step notes/artifacts (suggest `notes/<TASK-ID>/`, `.kiro/specs/<TASK-ID>/`, or custom path).
+- Ask the user (in Vietnamese) where to store step & skill outputs (default: `output/<TASK-ID>/`, or `.kiro/specs/<TASK-ID>/` / custom path).
 - Fetch Jira ticket via `jira-fetch` if MCP is configured; initialize the agreed storage directory.
 
 ## Step 2: Plan

@@ -9,7 +9,7 @@ inputs:
   target_path: string       # Path or pattern of files to analyze
   task_input: prompt        # Optional text, screenshot/logs, or verbal context
   analysis_template: string # Template in .kiro/templates/analysis/ or "none" (ask user if empty)
-  output_dir: string        # Where to save reports (ask user; e.g., notes/<TASK-ID>/)
+  output_dir: string        # Where to save reports & skill outputs (default: output/<TASK-ID>/)
 
 steps:
   - type: step
@@ -23,14 +23,15 @@ steps:
       Confirm with user before writing:
       1. Which template in `.kiro/templates/analysis/` to use (currently: {{analysis_template}}), or "none".
       2. Where to save step artifacts (currently: {{output_dir}}).
+      3. Any clarifying questions if symptoms, reproduction steps, or target scope are unclear.
 
       Tasks:
       1. Identify the domain and service boundaries for the target.
-      2. Load relevant CONTEXT.md and domain-rules from project-ai-context/.
-      3. Scan related source files, tests, and configurations.
-      4. Document the architectural context and dependencies.
+      2. Load ONLY the relevant `CONTEXT.md`, `rules.md`, and `tech-stack.md` from `project-ai-context/`.
+      3. Trace strictly ONE vertical call chain from entry point (`Controller`/`Consumer`/`Job` -> `Service` -> `Repository`/SQL); do NOT scan unrelated modules.
+      4. Document the exact files/lines along that execution path.
 
-      Write the context summary to {{output_dir}}/01-context.md.
+      Write the context summary to {{output_dir}}/01-context.md and confirm scope/questions with the user if any evidence is missing.
     artifacts:
       context_file: "{{output_dir}}/01-context.md"
 
@@ -45,17 +46,21 @@ steps:
       Context from previous step:
       {{discover_context.output}}
 
-      Review criteria:
-      1. Logic errors, null handling, boundary conditions
+      Review criteria (Focused Triage):
+      1. Logic errors, null handling, boundary conditions along the traced call chain
       2. Security vulnerabilities (SQLi, XSS, hardcoded secrets, missing @PreAuthorize)
       3. Tenant isolation violations (missing tenant_id filtering)
       4. Resource leaks, concurrency issues
-      5. Regression risks from recent changes
+      5. Regression risks directly tied to the target issue
 
-      Classify each finding as CRITICAL, WARNING, or INFO.
+      Output constraints:
+      - List at most 2–3 ranked causes/findings with exact `file:line` evidence (mark unverified ones as `HYPOTHESIS`).
+      - Do NOT suggest unrelated refactoring or optimizations outside the bug scope.
+      - Keep the chat summary <= 15 lines (top finding, minimal fix direction, and <= 2 specific questions if data is missing).
+      - Classify each finding as CRITICAL, WARNING, or INFO.
 
       Write the report to {{output_dir}}/02-bug-report.md.
-      Once user confirms the report is solid, ask whether to publish to Confluence
+      Present the findings, `HYPOTHESIS` items, and <= 2 clarifying questions to the user and **STOP for explicit user confirmation** before recommending next steps or asking whether to publish to Confluence
       (and which template in `.kiro/templates/confluence/` or "none").
     artifacts:
       bug_report: "{{output_dir}}/02-bug-report.md"

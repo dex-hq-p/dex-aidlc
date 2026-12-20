@@ -7,7 +7,7 @@ Shared Kiro configuration for AI agents supporting AIDLC analysis, design, devel
 1. Read [Project Design Overview](./docs/project-design-overview.md).
 2. Select the appropriate agent and workflow for the task.
 3. Configure MCP per [integrations/](./integrations/) and keep credentials outside the repo.
-4. Provide a Task ID and choose where to store step artifacts (default suggestion: `notes/<TASK-ID>/`).
+4. Provide a Task ID and confirm where to store step & skill outputs (default: `output/<TASK-ID>/`).
 5. Never publish docs or push code without explicit user approval and destination.
 
 ## Structure
@@ -19,7 +19,7 @@ Shared Kiro configuration for AI agents supporting AIDLC analysis, design, devel
 - `.kiro/skills/`: Reusable domain and tooling procedures.
 - `.kiro/templates/`: Analysis, Confluence, solution, approval, task note, steering, agent, hook, and skill templates.
 - `profiles/`: Team-specific extensions.
-- `notes/`: Offline task notes (gitignored by default).
+- `output/`: Unified task & skill output folder (`output/<TASK-ID>/`, gitignored by default).
 
 ## Version
 

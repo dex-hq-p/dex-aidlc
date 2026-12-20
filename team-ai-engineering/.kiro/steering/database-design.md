@@ -18,7 +18,7 @@ Standardize PostgreSQL schema design, SQL style, query optimization, and Flyway 
 
 ## 3. Context
 
-PostgreSQL 14+ with row-level multi-tenancy (`tenant_id`). Schema changes must be backward-compatible because domain services and `jobs-*` batch repos often share the same database, and migrations may reside in dedicated `flyway-<domain>` repositories (check `project-ai-context/05-repositories/`).
+Relational database with row-level multi-tenancy (`tenant_id`); verify exact engine, version, and migration tool in `project-ai-context/02-architecture/tech-stack.md`. Schema changes must be backward-compatible because domain services and `jobs-*` batch repos often share the same database, and migrations may reside in dedicated `db-migration` repositories (check `project-ai-context/05-repositories/repository-catalog.yaml`).
 
 ## 4. Principles
 
@@ -101,6 +101,7 @@ drop table old_benefits; -- bad: destructive DDL
 
 ## 10. References
 
+- [tech-stack.md](../../../project-ai-context/02-architecture/tech-stack.md)
 - [sql-optimization skill](../skills/sql-optimization/SKILL.md)
 - [query-analyzer skill](../skills/query-analyzer/SKILL.md)
 - [security-policy.md](./security-policy.md)

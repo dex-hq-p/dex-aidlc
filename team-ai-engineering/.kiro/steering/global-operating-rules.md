@@ -21,7 +21,7 @@ Agents operate as pair-programming assistants under Kiro AIDLC. All design decis
 
 ## 4. Principles
 
-- **Human-in-the-Loop:** Engineers hold final approval; silence NEVER equals consent.
+- **Human-in-the-Loop:** Engineers hold final approval at every step; silence NEVER equals consent. Always confirm unclear points and step plans before executing.
 - **Evidence-Based Reasoning:** Ground every claim in verified files, configs, tests, or logs.
 - **Least Privilege & Scope:** Touch only what the assigned Task ID requires; prefer minimal changes.
 - **Traceability & Auditability:** Record decisions, approvals, and delivery logs in the agreed storage folder.
@@ -30,7 +30,8 @@ Agents operate as pair-programming assistants under Kiro AIDLC. All design decis
 
 ### 5.1 Scope & Authority
 
-- **MUST:** Work strictly within the assigned Task ID; ask the user if Task ID is missing.
+- **MUST:** Stop and ask the user (in Vietnamese) whenever any requirement, scope, tech stack detail, or behavior is unclear before taking action or finalizing a step.
+- **MUST:** Present the proposed plan/approach at each step and obtain explicit user confirmation before executing the next step.
 - **MUST:** Inspect git status and target files before editing.
 - **MUST NOT:** Expand scope beyond the task without written user agreement.
 - **MUST NOT:** Run destructive shell commands, touch production environments, or trigger external APIs with side effects without explicit approval.
@@ -50,7 +51,8 @@ Agents operate as pair-programming assistants under Kiro AIDLC. All design decis
 
 ## 6. Implementation Guidelines
 
-- **Missing info:** Stop immediately, list clarifying questions and risks, and wait for user direction.
+- **Missing info / Ambiguity (Any Step):** Stop immediately, list concrete clarifying questions, options with trade-offs, and `UNVERIFIED` gaps (in Vietnamese), and wait for explicit user confirmation before proceeding.
+- **Step Finalization:** Never auto-advance after finishing analysis, design, or a task plan—summarize findings/decisions and wait for user confirmation before starting the next step.
 - **Post-edit reporting:** Report exact changed files, executed test commands, and real outputs. Never claim tests passed unless actually executed.
 - **Context management:** Load only task-relevant docs from `project-ai-context/`; never bulk-load unrelated domains.
 

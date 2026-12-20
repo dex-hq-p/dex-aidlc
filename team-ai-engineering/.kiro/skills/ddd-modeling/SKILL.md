@@ -50,7 +50,7 @@ Follow `project-ai-context/_templates/domain-template/CONTEXT.md` (or `domain.te
 ## 5. Tools and Integrations
 
 - `read`: Inspect context docs and source code.
-- `write`: Draft modeling notes in agreed task storage or `project-ai-context/03-domains/` when authorized.
+- `write`: Draft modeling notes in `output/<TASK-ID>/ddd-model.md` (or `project-ai-context/03-domains/` when authorized).
 
 ## 6. Processing Rules and Guidelines
 
@@ -60,7 +60,7 @@ Follow `project-ai-context/_templates/domain-template/CONTEXT.md` (or `domain.te
 
 ## 7. Output and Artifacts
 
-- Mermaid Class/ER diagram and `CONTEXT.md` / `domain-rules.md` draft.
+- Mermaid Class/ER diagram and `CONTEXT.md` / `domain-rules.md` draft (saved to `output/<TASK-ID>/ddd-model.md` when drafting offline).
 
 ## 8. Quality and Validation
 

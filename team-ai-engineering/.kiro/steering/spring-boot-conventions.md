@@ -7,7 +7,7 @@ fileMatchPattern: "**/*.java"
 
 ## 1. Purpose
 
-Define mandatory layered architecture, DTO isolation, transaction, security, and testing conventions for Java 17 / Spring Boot 3.x backend services.
+Define mandatory layered architecture, DTO isolation, transaction, security, and testing conventions for Spring Boot backend services (see `project-ai-context/02-architecture/tech-stack.md` for pinned JDK, Spring Boot, and build tool versions).
 
 ## 2. Scope
 
@@ -18,7 +18,7 @@ Define mandatory layered architecture, DTO isolation, transaction, security, and
 
 ## 3. Context
 
-Backend services use Java 17 and Spring Boot 3.x organized around DDD bounded contexts with strict 4-layer separation: `Controller -> Service -> Repository -> Entity`.
+Backend services using Spring Boot (pinned JDK/framework versions in `project-ai-context/02-architecture/tech-stack.md`) are organized around DDD bounded contexts with strict 4-layer separation: `Controller -> Service -> Repository -> Entity`.
 
 ## 4. Principles
 
@@ -114,6 +114,7 @@ public class BadBenefitController {
 
 ## 10. References
 
+- [tech-stack.md](../../../project-ai-context/02-architecture/tech-stack.md)
 - [architecture-overview.md](../../../project-ai-context/02-architecture/architecture-overview.md)
 - [spring-boot skill](../skills/spring-boot/SKILL.md)
 - [security-policy.md](./security-policy.md)

@@ -49,6 +49,7 @@ steps:
       {{output_dir}}/01-architecture-context.md
 
       Return a concise summary with evidence and file references.
+      If critical review scope, workload, or constraints are unclear, STOP and confirm with the user BEFORE running Step 2 reviews.
 
     artifacts:
       architecture_context: "{{output_dir}}/01-architecture-context.md"

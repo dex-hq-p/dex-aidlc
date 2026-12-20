@@ -1,8 +1,8 @@
 ---
 name: query-analyzer
 description: >
-  Analyze PostgreSQL 14+ SQL syntax, EXPLAIN ANALYZE execution plans, index usage,
-  cardinality, and lock contention risks.
+  Analyze SQL syntax, EXPLAIN ANALYZE execution plans, index usage, cardinality,
+  and lock contention risks for the relational DB engine in project-ai-context/02-architecture/tech-stack.md.
 ---
 
 # Query Analyzer
@@ -23,7 +23,7 @@ Inspect PostgreSQL queries and `EXPLAIN (ANALYZE, BUFFERS)` plans to evaluate in
 
 ## 3. Inputs and Preconditions
 
-- SQL query, optional `EXPLAIN (ANALYZE, BUFFERS)` output, and table DDL/index list (PostgreSQL 14+).
+- SQL query, optional `EXPLAIN (ANALYZE, BUFFERS)` output, table DDL/index list, and `project-ai-context/02-architecture/tech-stack.md` (DB engine/version).
 
 ## 4. Execution Workflow
 
@@ -53,7 +53,7 @@ Provide rewritten SQL and/or safe `CREATE INDEX` DDL.
 
 ## 7. Output and Artifacts
 
-- Execution plan breakdown + optimized SQL / index DDL.
+- Execution plan breakdown + optimized SQL / index DDL (saved to `output/<TASK-ID>/query-analysis.md` or `output/_adhoc/query-analysis.md` when file output is requested).
 
 ## 8. Quality and Validation
 

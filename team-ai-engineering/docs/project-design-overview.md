@@ -46,7 +46,7 @@ Silence, missing Task ID, missing destination, or unreviewed code-edit plans NEV
 
 ## 4. Push Gate & Notes Control
 
-- **Docs:** Ask whether to publish to Confluence; require template choice (or none), Space Key/Page Title/URL, and explicit approval. Otherwise keep offline in user-selected storage (e.g., `notes/<TASK-ID>/`).
+- **Docs:** Ask whether to publish to Confluence; require template choice (or none), Space Key/Page Title/URL, and explicit approval. Otherwise keep offline in `output/<TASK-ID>/` (or user-selected storage).
 - **Code:** Request separate approval for `git commit` and `git push <remote> <branch>`.
 - `.kiro/hooks/before-git-push.json` enforces single-use, time-bound approval via `.kiro/hooks/require_push_approval.py`.
 - Hooks supplement—never replace—PR reviews, branch protection, or explicit developer confirmation.

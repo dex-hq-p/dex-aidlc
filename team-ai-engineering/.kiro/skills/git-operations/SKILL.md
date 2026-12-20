@@ -57,7 +57,7 @@ Run exact `git push <remote> <branch>` (no `-u` or `-C` flags so `.kiro/hooks/be
 
 ## 7. Output and Artifacts
 
-- Actual commit hash, push verification output, and `04-push-log.md` (or `06-push-log.md`) in agreed folder.
+- Actual commit hash, push verification output, and `output/<TASK-ID>/06-push-log.md` (in agreed output folder).
 
 ## 8. Quality and Validation
 

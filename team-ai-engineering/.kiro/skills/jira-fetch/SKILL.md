@@ -40,7 +40,7 @@ Extract Summary, Description, Acceptance Criteria, Status, Priority, Linked Issu
 Present clean Markdown summary; flag missing Acceptance Criteria explicitly instead of inventing them.
 
 ### Step 5: Log
-Attach summary to `<output_dir>/01-analysis.md` if authorized.
+Attach summary to `output/<TASK-ID>/01-analysis.md` (or agreed output folder) if authorized.
 
 ## 5. Tools and Integrations
 
@@ -52,7 +52,7 @@ Attach summary to `<output_dir>/01-analysis.md` if authorized.
 
 ## 7. Output and Artifacts
 
-- Structured issue summary (optionally saved in `<output_dir>/01-analysis.md`).
+- Structured issue summary (saved in `output/<TASK-ID>/01-analysis.md` when file output is requested).
 
 ## 8. Quality and Validation
 

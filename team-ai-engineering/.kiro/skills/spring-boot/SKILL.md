@@ -1,15 +1,15 @@
 ---
 name: spring-boot
 description: >
-  Develop and test Java 17 / Spring Boot 3.x services using 4-layer architecture
-  (Controller, Service, Repository, Entity), @Transactional, RBAC, and JUnit 5/Mockito.
+  Develop and test Spring Boot services (pinned versions in project-ai-context/02-architecture/tech-stack.md)
+  using 4-layer architecture (Controller, Service, Repository, Entity), @Transactional, RBAC, and unit tests.
 ---
 
 # Spring Boot Development
 
 ## 1. Purpose
 
-Guide implementation and testing of Java 17 / Spring Boot 3.x backend services with strict layering, transaction safety, and RBAC enforcement.
+Guide implementation and testing of Spring Boot backend services (checking `project-ai-context/02-architecture/tech-stack.md` for pinned JDK, Spring Boot, mapper, and test tool versions) with strict layering, transaction safety, and RBAC enforcement.
 
 ## 2. Scope and Boundaries
 
@@ -23,7 +23,7 @@ Guide implementation and testing of Java 17 / Spring Boot 3.x backend services w
 
 ## 3. Inputs and Preconditions
 
-- Approved `02-solution.md` + Code-Edit Preview, DTO/DB schemas, Task ID, and `spring-boot-conventions.md` + `security-policy.md`.
+- Approved `02-solution.md` + Code-Edit Preview, DTO/DB schemas, Task ID, `project-ai-context/02-architecture/tech-stack.md`, and `spring-boot-conventions.md` + `security-policy.md`.
 
 ## 4. Execution Workflow
 

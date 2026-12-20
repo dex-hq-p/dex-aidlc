@@ -7,7 +7,7 @@ fileMatchPattern: "**/*.{ts,tsx}"
 
 ## 1. Purpose
 
-Define React 18 and TypeScript standards ensuring strict static typing, clean UI/data separation, render performance, and frontend security.
+Define React and TypeScript standards ensuring strict static typing, clean UI/data separation, render performance, and frontend security (see `project-ai-context/02-architecture/tech-stack.md` for pinned versions).
 
 ## 2. Scope
 
@@ -18,7 +18,7 @@ Define React 18 and TypeScript standards ensuring strict static typing, clean UI
 
 ## 3. Context
 
-Frontend web apps use React 18, Vite, Ant Design, and TypeScript Strict Mode as a presentation layer consuming Aggregation BFF APIs—never duplicating backend business rules.
+Frontend web apps using React and TypeScript Strict Mode (see `project-ai-context/02-architecture/tech-stack.md` for pinned React, bundler, UI component library, and state management versions) act as a presentation layer consuming Aggregation BFF APIs—never duplicating backend business rules.
 
 ## 4. Principles
 
@@ -113,6 +113,7 @@ export default function BenefitItem(props: any) { // bad: any
 
 ## 10. References
 
+- [tech-stack.md](../../../project-ai-context/02-architecture/tech-stack.md)
 - [react skill](../skills/react/SKILL.md)
 - [eslint-check skill](../skills/eslint-check/SKILL.md)
 - [security-policy.md](./security-policy.md)

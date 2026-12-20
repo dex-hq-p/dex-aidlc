@@ -1,15 +1,15 @@
 ---
 name: react
 description: >
-  Build and test React 18 + TypeScript UIs with Ant Design, React Query,
-  Zustand, and React Testing Library without client-side business logic.
+  Build and test React + TypeScript UIs (pinned versions and UI/state libraries in
+  project-ai-context/02-architecture/tech-stack.md) without client-side business logic.
 ---
 
 # React Development
 
 ## 1. Purpose
 
-Standardize React 18 / TypeScript / Ant Design component development, type safety, server/client state separation, and component testing.
+Standardize React / TypeScript component development, type safety, server/client state separation, and component testing according to pinned libraries/versions in `project-ai-context/02-architecture/tech-stack.md`.
 
 ## 2. Scope and Boundaries
 
@@ -24,7 +24,7 @@ Standardize React 18 / TypeScript / Ant Design component development, type safet
 
 ## 3. Inputs and Preconditions
 
-- UI spec/wireframe, BFF/Backend API contract, Task ID, and `react-typescript-conventions.md`.
+- UI spec/wireframe, BFF/Backend API contract, Task ID, `project-ai-context/02-architecture/tech-stack.md`, and `react-typescript-conventions.md`.
 
 ## 4. Execution Workflow
 

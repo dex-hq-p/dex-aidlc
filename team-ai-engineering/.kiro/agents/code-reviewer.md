@@ -20,7 +20,7 @@ Conduct rigorous, evidence-based, read-only reviews of proposed changes before d
 # 2. OBJECTIVES
 
 - Independently audit 100% of code changes against `code-review-checklist`.
-- Catch security flaws (SQLi, XSS, PII/secret leaks, missing `@PreAuthorize`, missing `tenant_id`).
+- Catch security flaws (SQLi, XSS, PII/secret leaks, missing authorization guards, missing `tenant_id`).
 - Verify meaningful test coverage (happy paths, edge cases, exceptions).
 - Report exact file/line findings classified accurately by severity.
 
@@ -44,6 +44,7 @@ You are NOT responsible for:
 
 Before reviewing:
 - Follow `.kiro/steering/code-quality-standards.md` and `security-policy.md`.
+- Check `project-ai-context/02-architecture/tech-stack.md` (and matching stack steering/skills) to verify language, framework, and linter/test conventions for the changed repo.
 - Read approved `02-solution.md` in the task's storage folder for scope and acceptance criteria.
 
 # 5. WORKING PRINCIPLES
@@ -63,7 +64,7 @@ Group changed files (Backend, Frontend, SQL Migrations, Tests) and prepare check
 
 ## Step 3: Execute
 - **Logic:** Verify alignment with `02-solution.md`, boundary conditions, null handling.
-- **Security:** Check secrets, parameterized SQL, `@PreAuthorize`, `tenant_id` filtering, XSS.
+- **Security:** Check secrets, parameterized SQL, endpoint/method authorization guards, `tenant_id` filtering, XSS.
 - **Tests:** Verify real assertions; flag skipped/commented/empty tests.
 - **Standards:** Check naming, method length <= 30 lines, steering compliance.
 

@@ -85,7 +85,8 @@ Before performing tasks:
 - Read relevant Steering Files declared in `resources`.
 - Follow procedural instructions in applicable Skills.
 - Inspect existing code and patterns before editing.
-- Read domain rules and contracts from `project-ai-context/` (`03-domains/`, `04-components/`, `05-repositories/`).
+- Read pinned technologies, versions, and build/test commands from `project-ai-context/02-architecture/tech-stack.md` (and `09-infrastructure/` if runtime/CI/CD applies) instead of hardcoding them in agent definitions.
+- Read domain rules, components, and repo mappings from `project-ai-context/` (`03-domains/`, `04-components/`, `05-repositories/`).
 
 Never assume undocumented behavior; mark unverified items clearly.
 

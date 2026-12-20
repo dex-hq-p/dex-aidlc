@@ -19,7 +19,7 @@ Kiro Multi-Root Workspace (*.code-workspace)
 
 ```text
 Input (Text / Ảnh / Jira)
-  └─▶ Hỏi chọn Analysis Template & Nơi lưu (notes/ hoặc .kiro/specs/)
+  └─▶ Hỏi chọn Analysis Template & Nơi lưu (output/ hoặc .kiro/specs/)
         └─▶ Phân tích ──▶ Hỏi publish Confluence (chọn template hoặc giữ offline)
               └─▶ Đề xuất Solution + Code-Edit Preview (file & đoạn sẽ sửa)
                     └─▶ Developer Duyệt ──▶ Code & Test ──▶ Review ──▶ Xin quyền Commit & Push riêng
@@ -28,4 +28,4 @@ Input (Text / Ảnh / Jira)
 ## Khởi chạy nhanh
 
 - Mở [`dex-aidlc.code-workspace`](./dex-aidlc.code-workspace) trong VS Code / Kiro IDE (hoặc mount thêm cụm repo domain `service` + `jobs-*` + `flyway-*` vào cùng workspace).
-- Chi tiết: [Project Design Overview](./team-ai-engineering/docs/project-design-overview.md) · [Integration Guide](./INTEGRATION-GUIDE.md) · [Kiro Structure Review](./kiro-structure-review.md).
+- Chi tiết: [Project Design Overview](./team-ai-engineering/docs/project-design-overview.md) · [Integration Guide](./INTEGRATION-GUIDE.md) · [Adoption & Migration Guide](./ADOPTION-AND-MIGRATION-GUIDE.md) · [Kiro Structure Review](./kiro-structure-review.md).

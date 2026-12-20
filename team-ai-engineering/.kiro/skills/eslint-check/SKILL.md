@@ -41,7 +41,7 @@ Run `npx eslint <files>` and inspect errors/warnings.
 If fixable issues exist, ask the user (in Vietnamese) for explicit approval before running `npx eslint <files> --fix`.
 
 ### Step 5: Report
-Summarize file count, errors/warnings, and fixed files; optionally save to `<output_dir>/02-lint-report.md`.
+Summarize file count, errors/warnings, and fixed files; optionally save to `output/<TASK-ID>/eslint-report.md` (or `output/_adhoc/eslint-report.md`).
 
 ## 5. Tools and Integrations
 
@@ -55,7 +55,7 @@ Summarize file count, errors/warnings, and fixed files; optionally save to `<out
 
 ## 7. Output and Artifacts
 
-- Lint summary (exit code, errors, warnings) and optional `02-lint-report.md`.
+- Lint summary (exit code, errors, warnings) and optional `output/<TASK-ID>/eslint-report.md`.
 
 ## 8. Quality and Validation
 

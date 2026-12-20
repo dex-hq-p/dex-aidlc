@@ -63,7 +63,7 @@ Verify actual returned Page URL/ID and log result via `../note-generator/SKILL.m
 
 ## 7. Output and Artifacts
 
-- Verified Page URL/ID or offline note (`04-push-log.md` in agreed storage folder).
+- Verified Page URL/ID or offline log (`output/<TASK-ID>/06-push-log.md`).
 
 ## 8. Quality and Validation
 

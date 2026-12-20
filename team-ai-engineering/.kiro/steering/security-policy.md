@@ -32,7 +32,7 @@ The system processes sensitive employee, payroll, tax, and benefit data in a Mul
 
 - **MUST:** Load secrets, passwords, keys, and tokens via environment variables or AWS Secrets Manager.
 - **MUST NOT:** Hardcode secrets, JWT keys, or credentials in code, configs, git history, or `.kiro/settings/mcp.json`.
-- **MUST NOT:** Write full tokens, session IDs, passwords, or bank accounts into logs or `notes/<TASK-ID>/`.
+- **MUST NOT:** Write full tokens, session IDs, passwords, or bank accounts into logs or `output/<TASK-ID>/`.
 
 ### 5.2 Authentication, RBAC & Multi-Tenancy
 

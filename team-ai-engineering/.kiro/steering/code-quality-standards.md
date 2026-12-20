@@ -2,9 +2,9 @@
 inclusion: auto
 name: code-quality-standards
 description: >
-  Code quality, targeted linting (ESLint), unit/integration testing, SonarQube consent,
+  Code quality, targeted linting, unit/integration testing, external scanner consent,
   and diff review severity tiers (CRITICAL/WARNING/INFO). Apply when writing, editing,
-  testing, or reviewing Java, TypeScript, React, or SQL code.
+  testing, or reviewing code or SQL across the stacks in project-ai-context/02-architecture/tech-stack.md.
 ---
 
 # Code Quality Standards
@@ -16,7 +16,7 @@ Establish coding quality standards, targeted linting/testing practices, and stru
 ## 2. Scope
 
 - **Applies to:** Backend, Frontend, Full-Stack, DBA, and Code Reviewer agents.
-- **Covers:** Java, TypeScript, React, SQL, automated tests, linters, and SonarQube scans.
+- **Covers:** Application code, database scripts, automated tests, linters, and static-analysis scans per `project-ai-context/02-architecture/tech-stack.md`.
 - **Excludes:** Server-side CI/CD quality gates.
 - **Dependencies:** Works with `.kiro/hooks/after-file-edit.json` and `.kiro/skills/code-review-checklist/SKILL.md`.
 
@@ -35,7 +35,7 @@ AI-generated edits must stay minimal, well-tested, and formatted locally without
 
 ### 5.1 Formatting & Linting
 
-- **MUST:** Run relevant linters on changed files (ESLint for React/TS, Checkstyle if configured for Java).
+- **MUST:** Run the project's configured linters on changed files (see `project-ai-context/02-architecture/tech-stack.md` and repo config).
 - **MUST NOT:** Run repo-wide formatters for localized edits.
 - **SHOULD:** Use `after-file-edit` hook to lint saved frontend files; run `--fix` ONLY after explicit user approval.
 
@@ -57,9 +57,7 @@ AI-generated edits must stay minimal, well-tested, and formatted locally without
 
 ## 6. Implementation Guidelines
 
-- **Targeted Tests:**
-  - Backend (Maven): `mvn test -Dtest=BenefitServiceTest`
-  - Frontend (Vitest/Jest): `npm test src/components/BenefitCard.test.tsx`
+- **Targeted Tests:** Run the scoped backend/frontend test commands defined in `project-ai-context/02-architecture/tech-stack.md` and the repo manifest (e.g., `mvn test -Dtest=BenefitServiceTest` for Maven or `npm test src/components/BenefitCard.test.tsx` for JS/TS).
 - **Review Severity Tiers:**
   - **CRITICAL:** Blocks merge/push (security bugs, logic defects, broken contracts).
   - **WARNING:** Should fix before merge (missing edge-case tests, naming issues).

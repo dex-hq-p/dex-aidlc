@@ -66,7 +66,7 @@ Dùng prompt tại [`project-ai-context-bootstrap-prompt.md`](./project-ai-conte
 1. **MCP (Jira / Confluence / Bitbucket):**
    - Khai báo server trong [`.kiro/settings/mcp.json`](./team-ai-engineering/.kiro/settings/mcp.json) hoặc user settings của Kiro (chỉ dùng biến môi trường / secret manager, **không** commit token).
    - Khi có tên server thật (vd: `@jira`, `@confluence`), thêm vào `tools` của [`task-coordinator.md`](./team-ai-engineering/.kiro/agents/task-coordinator.md) (và [`solution-architect.md`](./team-ai-engineering/.kiro/agents/solution-architect.md) nếu cần).
-   - *(Nếu chưa có MCP ngay, vẫn chạy bình thường bằng copy/paste Jira + lưu offline tại `notes/<TASK-ID>/`.)*
+   - *(Nếu chưa có MCP ngay, vẫn chạy bình thường bằng copy/paste Jira + lưu offline tại `output/<TASK-ID>/`.)*
 2. **Kiểm thử Hook Push Gate trên Multi-Root Workspace:**
    - Thử chạy một lệnh `git push` chưa có `.kiro/local/push-approval.json` khi đang làm ở repo product (vd: `attendance/`) để kiểm tra [`before-git-push.json`](./team-ai-engineering/.kiro/hooks/before-git-push.json) có chặn đúng CWD không.
    - Nếu Kiro chạy hook theo CWD của repo product, cài thêm hook push guard ở cấp user (`~/.kiro/hooks/`) và luôn bật **branch protection** trên Git server.
